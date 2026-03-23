@@ -186,12 +186,12 @@ impl<'i> QueryCondition<'i> for StyleQuery<'i> {
   ) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let property_id = PropertyId::parse(input)?;
     if input.try_parse(|input| input.expect_colon()).is_ok() {
+      Ok(Self::Property(property_id))
+    } else {
       input.skip_whitespace();
       let feature = Self::Declaration(Property::parse(property_id, input, options)?);
       let _ = input.try_parse(|input| parse_important(input));
       Ok(feature)
-    } else {
-      Ok(Self::Property(property_id))
     }
   }
 
