@@ -173,9 +173,9 @@ impl<'i> Parse<'i> for Circle {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let radius = input.try_parse(ShapeRadius::parse).unwrap_or_default();
     let position = if input.try_parse(|input| input.expect_ident_matching("at")).is_ok() {
-      Position::parse(input)?
-    } else {
       Position::center()
+    } else {
+      Position::parse(input)?
     };
 
     Ok(Circle { radius, position })
