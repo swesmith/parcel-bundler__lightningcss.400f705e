@@ -967,18 +967,7 @@ mod tests {
 
   fn flatten_exports(exports: CssModuleExports) -> HashMap<String, String> {
     let mut res = HashMap::new();
-    for (name, export) in &exports {
-      let mut classes = export.name.clone();
-      for composes in &export.composes {
-        classes.push(' ');
-        classes.push_str(match composes {
-          CssModuleReference::Local { name } => name,
-          CssModuleReference::Global { name } => name,
-          _ => unreachable!(),
-        })
-      }
-      res.insert(name.clone(), classes);
-    }
+  
     res
   }
 
