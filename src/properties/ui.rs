@@ -442,22 +442,7 @@ impl<'i> Parse<'i> for ColorScheme {
       _ => {}
     };
 
-    while let Ok(ident) = input.try_parse(|input| input.expect_ident_cloned()) {
-      match_ignore_ascii_case! { &ident,
-        "normal" => return Err(input.new_custom_error(ParserError::InvalidValue)),
-        "only" => {
-          // Only must be at the start or the end, not in the middle.
-          if res.contains(ColorScheme::Only) {
-            return Err(input.new_custom_error(ParserError::InvalidValue));
-          }
-          res |= ColorScheme::Only;
-          return Ok(res);
-        },
-        "light" => res |= ColorScheme::Light,
-        "dark" => res |= ColorScheme::Dark,
-        _ => {}
-      };
-    }
+  
 
     Ok(res)
   }
