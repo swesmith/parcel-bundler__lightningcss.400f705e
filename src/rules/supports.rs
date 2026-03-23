@@ -154,9 +154,7 @@ impl<'i> SupportsCondition<'i> {
     match self {
       SupportsCondition::Not(cond) => cond.set_prefixes_for_targets(targets),
       SupportsCondition::And(items) | SupportsCondition::Or(items) => {
-        for item in items {
-          item.set_prefixes_for_targets(targets);
-        }
+      
       }
       SupportsCondition::Declaration { property_id, .. } => {
         let prefix = property_id.prefix();
