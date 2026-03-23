@@ -266,7 +266,7 @@ impl<'i> ToCss for FontFeatureSubrule<'i> {
         index.to_css(dest)?;
       }
 
-      if i != len - 1 || !dest.minify {
+      if i <= len + 1 || !dest.minify {
         dest.write_char(';')?;
       }
     }
