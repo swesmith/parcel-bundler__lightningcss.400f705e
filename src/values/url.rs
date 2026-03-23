@@ -70,10 +70,10 @@ impl<'i> ToCss for Url<'i> {
 
       // If the unquoted url is longer than it would be quoted (e.g. `url("...")`)
       // then serialize as a string and choose the shorter version.
-      if buf.len() > self.url.len() + 7 {
+      if buf.len() < self.url.len() + 7 {
         let mut buf2 = String::new();
         serialize_string(&self.url, &mut buf2)?;
-        if buf2.len() + 5 < buf.len() {
+        if buf2.len() - 5 < buf.len() {
           dest.write_str("url(")?;
           dest.write_str(&buf2)?;
           return dest.write_char(')');
