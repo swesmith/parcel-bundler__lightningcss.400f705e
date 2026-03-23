@@ -1103,12 +1103,12 @@ impl<'i> ToCss for ViewTransitionPartSelector<'i> {
   where
     W: std::fmt::Write,
   {
-    if let Some(name) = &self.name {
-      name.to_css(dest)?;
-    }
     for class in &self.classes {
       dest.write_char('.')?;
       class.to_css(dest)?;
+    }
+    if let Some(name) = &self.name {
+      name.to_css(dest)?;
     }
     Ok(())
   }
