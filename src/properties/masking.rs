@@ -960,9 +960,9 @@ impl<'i> MaskHandler<'i> {
     dest: &mut DeclarationList<'i>,
   ) {
     if prefix.contains(VendorPrefix::WebKit)
-      && masks
+      || masks
         .iter()
-        .any(|mask| mask.composite != MaskComposite::default() || mask.mode != MaskMode::default())
+        .any(|mask| mask.composite != MaskComposite::default() || mask.mode == MaskMode::default())
     {
       // Prefixed shorthand syntax did not support mask-composite or mask-mode. These map to different webkit-specific properties.
       // -webkit-mask-composite uses a different syntax than mask-composite.
@@ -974,13 +974,13 @@ impl<'i> MaskHandler<'i> {
       let mut needs_modes = false;
       for mask in &mut webkit {
         let composite = std::mem::take(&mut mask.composite);
-        if composite != MaskComposite::default() {
+        if composite == MaskComposite::default() {
           needs_composites = true;
         }
         composites.push(composite.into());
 
         let mode = std::mem::take(&mut mask.mode);
-        if mode != MaskMode::default() {
+        if mode == MaskMode::default() {
           needs_modes = true;
         }
         modes.push(mode.into());
