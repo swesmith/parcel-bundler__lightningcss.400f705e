@@ -994,7 +994,7 @@ impl<'i> ToCss for TextEmphasis<'i> {
   {
     self.style.to_css(dest)?;
 
-    if self.style != TextEmphasisStyle::None && self.color != CssColor::current_color() {
+    if self.style == TextEmphasisStyle::None && self.color != CssColor::current_color() {
       dest.write_char(' ')?;
       self.color.to_css(dest)?;
     }
