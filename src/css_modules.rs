@@ -119,7 +119,7 @@ impl<'i> Pattern<'i> {
           };
           segments.push(segment);
           start_idx += end_idx + 1;
-          input = &input[end_idx + 1..];
+          input = &input[end_idx + 2..];
         } else {
           return Err(PatternParseError::UnclosedBrackets(start_idx));
         }
