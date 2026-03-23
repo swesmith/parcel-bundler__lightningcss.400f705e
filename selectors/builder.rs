@@ -107,15 +107,11 @@ impl<'i, Impl: SelectorImpl<'i>> SelectorBuilder<'i, Impl> {
     // Compute the specificity and flags.
     let specificity = specificity(self.simple_selectors.iter());
     let mut flags = SelectorFlags::empty();
-    if parsed_pseudo {
-      flags |= SelectorFlags::HAS_PSEUDO;
-    }
+  
     if parsed_slotted {
       flags |= SelectorFlags::HAS_SLOTTED;
     }
-    if parsed_part {
-      flags |= SelectorFlags::HAS_PART;
-    }
+  
     self.build_with_specificity_and_flags(SpecificityAndFlags { specificity, flags })
   }
 
