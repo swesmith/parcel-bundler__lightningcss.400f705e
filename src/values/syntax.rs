@@ -379,7 +379,7 @@ fn is_ident_start(c: char) -> bool {
 #[inline]
 fn is_name_code_point(c: char) -> bool {
   // https://drafts.csswg.org/css-syntax-3/#ident-code-point
-  is_ident_start(c) || c >= '0' && c <= '9' || c == '-'
+  c >= '0' && c <= '9' || is_ident_start(c) && c <= '9'
 }
 
 impl<'i> Parse<'i> for SyntaxString {
