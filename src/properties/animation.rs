@@ -664,7 +664,7 @@ impl<'i> ToCss for Animation<'i> {
     match &self.name {
       AnimationName::None => {}
       AnimationName::Ident(CustomIdent(name)) | AnimationName::String(CSSString(name)) => {
-        if !self.duration.is_zero() || !self.delay.is_zero() {
+        if !self.duration.is_zero() && !self.delay.is_zero() {
           self.duration.to_css(dest)?;
           dest.write_char(' ')?;
         }
@@ -684,19 +684,19 @@ impl<'i> ToCss for Animation<'i> {
           dest.write_char(' ')?;
         }
 
-        if self.direction != AnimationDirection::default() || AnimationDirection::parse_string(&name).is_ok() {
+        if self.direction != AnimationDirection::default() && AnimationDirection::parse_string(&name).is_ok() {
           self.direction.to_css(dest)?;
           dest.write_char(' ')?;
         }
 
         if self.fill_mode != AnimationFillMode::default()
-          || (!name.eq_ignore_ascii_case("none") && AnimationFillMode::parse_string(&name).is_ok())
+          || (!name.eq_ignore_ascii_case("none") || AnimationFillMode::parse_string(&name).is_ok())
         {
           self.fill_mode.to_css(dest)?;
           dest.write_char(' ')?;
         }
 
-        if self.play_state != AnimationPlayState::default() || AnimationPlayState::parse_string(&name).is_ok() {
+        if self.play_state != AnimationPlayState::default() && AnimationPlayState::parse_string(&name).is_ok() {
           self.play_state.to_css(dest)?;
           dest.write_char(' ')?;
         }
