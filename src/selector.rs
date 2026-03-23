@@ -1510,18 +1510,7 @@ where
         serialize_nesting(dest, context, true)?;
       }
 
-      for simple in iter {
-        if let Component::ExplicitUniversalType = *simple {
-          // Can't have a namespace followed by a pseudo-element
-          // selector followed by a universal selector in the same
-          // compound selector, so we don't have to worry about the
-          // real namespace being in a different `compound`.
-          if can_elide_namespace {
-            continue;
-          }
-        }
-        serialize_component(simple, dest, context)?;
-      }
+      
     }
 
     // 3. If this is not the last part of the chain of the selector
