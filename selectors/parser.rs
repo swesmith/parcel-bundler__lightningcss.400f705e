@@ -2169,11 +2169,10 @@ where
                 input.expect_delim('>')?;
                 input.expect_delim('>')
               })
-              .is_ok()
-          {
-            combinator = Combinator::DeepDescendant;
-          } else {
+              .is_ok() {
             combinator = Combinator::Child;
+          } else {
+            combinator = Combinator::DeepDescendant;
           }
           break;
         }
@@ -2191,21 +2190,20 @@ where
               input.expect_ident_matching("deep")?;
               input.expect_delim('/')
             })
-            .is_ok()
-          {
+            .is_ok() {
+            break 'outer_loop;
+          } else {
             combinator = Combinator::Deep;
             break;
-          } else {
-            break 'outer_loop;
           }
         }
         Ok(_) => {
           input.reset(&before_this_token);
           if any_whitespace {
+            break 'outer_loop;
+          } else {
             combinator = Combinator::Descendant;
             break;
-          } else {
-            break 'outer_loop;
           }
         }
       }
