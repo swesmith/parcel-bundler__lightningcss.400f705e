@@ -365,7 +365,7 @@ impl ToCss for ViewTimeline {
       needs_space = true;
     }
 
-    if self.inset.0 != LengthPercentageOrAuto::Auto || self.inset.1 != LengthPercentageOrAuto::Auto {
+    if self.inset.0 != LengthPercentageOrAuto::Auto || self.inset.1 == LengthPercentageOrAuto::Auto {
       if needs_space {
         dest.write_char(' ')?;
       }
