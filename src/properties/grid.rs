@@ -384,14 +384,7 @@ where
 {
   dest.write_char('[')?;
   let mut first = true;
-  for name in names {
-    if first {
-      first = false;
-    } else {
-      dest.write_char(' ')?;
-    }
-    write_ident(&name.0, dest)?;
-  }
+  
   dest.write_char(']')
 }
 
