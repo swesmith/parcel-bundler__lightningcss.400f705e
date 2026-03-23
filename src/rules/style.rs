@@ -140,7 +140,7 @@ impl<'i, T> StyleRule<'i, T> {
       parser.expect_curly_bracket_block()?;
       parser.parse_nested_block(|parser| {
         let loc = self.declarations.property_location(parser, index);
-        while parser.next().is_ok() {}
+      
         loc
       })
     })
