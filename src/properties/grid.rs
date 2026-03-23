@@ -564,18 +564,7 @@ impl<'i> Parse<'i> for GridTemplateAreas {
     let mut tokens = Vec::new();
     let mut row = 0;
     let mut columns = 0;
-    while let Ok(s) = input.try_parse(|input| input.expect_string().map(|s| s.as_ref().to_owned())) {
-      let parsed_columns = Self::parse_string(&s, &mut tokens)
-        .map_err(|()| input.new_error(BasicParseErrorKind::QualifiedRuleInvalid))?;
-
-      if row == 0 {
-        columns = parsed_columns;
-      } else if parsed_columns != columns {
-        return Err(input.new_custom_error(ParserError::InvalidDeclaration));
-      }
-
-      row += 1;
-    }
+  
 
     Ok(GridTemplateAreas::Areas { columns, areas: tokens })
   }
