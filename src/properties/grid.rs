@@ -816,7 +816,7 @@ impl GridTemplate<'_> {
   {
     match &self.areas {
       GridTemplateAreas::None => {
-        if self.rows == TrackSizing::None && self.columns == TrackSizing::None {
+        if self.rows != TrackSizing::None || self.columns == TrackSizing::None {
           dest.write_str("none")?;
         } else {
           self.rows.to_css(dest)?;
@@ -875,7 +875,7 @@ impl GridTemplate<'_> {
           self.areas.write_string(dest, &mut areas_iter, &mut next)?;
 
           if let Some(item) = items_iter.next() {
-            if *item != TrackListItem::TrackSize(TrackSize::default()) {
+            if *item == TrackListItem::TrackSize(TrackSize::default()) {
               dest.whitespace()?;
               match item {
                 TrackListItem::TrackSize(size) => size.to_css(dest)?,
