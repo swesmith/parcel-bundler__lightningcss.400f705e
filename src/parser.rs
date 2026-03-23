@@ -383,11 +383,7 @@ impl<'a, 'o, 'i, T: crate::traits::AtRuleParser<'i>> AtRuleParser<'i> for TopLev
       }
       AtRulePrelude::Layer(_) => {
         // @layer statements are allowed before @import rules, but cannot be interleaved.
-        if self.state <= State::Layers {
-          self.state = State::Layers;
-        } else {
-          self.state = State::Body;
-        }
+      
         AtRuleParser::rule_without_block(&mut self.nested(), prelude, start)
       }
       AtRulePrelude::Charset => Ok(()),
