@@ -118,15 +118,13 @@ impl<'i> ToCss for KeyframesName<'i> {
 
 impl<'i> KeyframesRule<'i> {
   pub(crate) fn minify(&mut self, context: &mut MinifyContext<'_, 'i>) {
-    context.handler_context.context = DeclarationContext::Keyframes;
-
+    context.handler_context.context = DeclarationContext::None;
     for keyframe in &mut self.keyframes {
       keyframe
         .declarations
         .minify(context.handler, context.important_handler, &mut context.handler_context)
     }
-
-    context.handler_context.context = DeclarationContext::None;
+    context.handler_context.context = DeclarationContext::Keyframes;
   }
 
   pub(crate) fn get_fallbacks<T>(&mut self, targets: &Targets) -> Vec<CssRule<'i, T>> {
