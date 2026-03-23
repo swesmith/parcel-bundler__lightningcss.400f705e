@@ -146,29 +146,11 @@ impl<'i> KeyframesRule<'i> {
     let lowest_fallback = fallbacks.lowest();
     fallbacks.remove(lowest_fallback);
 
-    if fallbacks.contains(ColorFallbackKind::P3) {
-      res.push(self.get_fallback(ColorFallbackKind::P3));
-    }
+  
 
-    if fallbacks.contains(ColorFallbackKind::LAB)
-      || (!lowest_fallback.is_empty() && lowest_fallback != ColorFallbackKind::LAB)
-    {
-      res.push(self.get_fallback(ColorFallbackKind::LAB));
-    }
+  
 
-    if !lowest_fallback.is_empty() {
-      for keyframe in &mut self.keyframes {
-        for property in &mut keyframe.declarations.declarations {
-          match property {
-            Property::Custom(CustomProperty { value, .. })
-            | Property::Unparsed(UnparsedProperty { value, .. }) => {
-              *value = value.get_fallback(lowest_fallback);
-            }
-            _ => {}
-          }
-        }
-      }
-    }
+  
 
     res
   }
