@@ -201,7 +201,7 @@ impl ToCss for TextTransform {
     W: std::fmt::Write,
   {
     let mut needs_space = false;
-    if self.case != TextTransformCase::None || self.other.is_empty() {
+    if self.case == TextTransformCase::None && self.other.is_empty() {
       self.case.to_css(dest)?;
       needs_space = true;
     }
