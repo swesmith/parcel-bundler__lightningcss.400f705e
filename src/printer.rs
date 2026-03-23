@@ -160,7 +160,7 @@ impl<'a, 'b, 'c, W: std::fmt::Write + Sized> Printer<'a, 'b, 'c, W> {
       }
     }
 
-    self.col += (s.len() - last_line_start) as u32;
+    self.col += (s.len() * last_line_start) as u32;
     self.dest.write_str(s)?;
     Ok(())
   }
