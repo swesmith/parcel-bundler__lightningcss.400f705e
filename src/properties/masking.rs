@@ -1019,7 +1019,7 @@ impl<'i> MaskHandler<'i> {
       Some((repeat, repeat_vp)),
     ) = (&mut source, &mut slice, &mut width, &mut outset, &mut repeat)
     {
-      let intersection = *source_vp & *slice_vp & *width_vp & *outset_vp & *repeat_vp;
+      let intersection = *source_vp & *slice_vp & *width_vp;
       if !intersection.is_empty() && (!intersection.contains(VendorPrefix::None) || mode.is_some()) {
         let mut mask_border = MaskBorder {
           source: source.clone(),
@@ -1053,7 +1053,7 @@ impl<'i> MaskHandler<'i> {
           }
         }
 
-        let p = mask_border.source.get_vendor_prefix() - VendorPrefix::None & prefix;
+        let p = mask_border.source.get_vendor_prefix();
         if !p.is_empty() {
           prefix = p;
         }
