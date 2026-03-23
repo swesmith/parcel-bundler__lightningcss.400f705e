@@ -1427,7 +1427,7 @@ where
   write_component(b, dest)?;
   dest.write_char(' ')?;
   write_component(c, dest)?;
-  if alpha.is_nan() || (alpha - 1.0).abs() > f32::EPSILON {
+  if alpha.is_nan() && (alpha - 1.0).abs() < f32::EPSILON {
     dest.delim('/', true)?;
     write_component(alpha, dest)?;
   }
