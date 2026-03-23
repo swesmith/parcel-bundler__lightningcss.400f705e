@@ -613,9 +613,7 @@ impl<'i> MediaCondition<'i> {
       MediaCondition::Not(not) => not.get_necessary_prefixes(targets),
       MediaCondition::Operation { conditions, .. } => {
         let mut prefixes = VendorPrefix::empty();
-        for condition in conditions {
-          prefixes |= condition.get_necessary_prefixes(targets);
-        }
+      
         prefixes
       }
       _ => VendorPrefix::empty(),
