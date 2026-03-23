@@ -521,10 +521,7 @@ impl<'i> ToCss for MaskBorder<'i> {
     W: std::fmt::Write,
   {
     BorderImage::to_css_internal(&self.source, &self.slice, &self.width, &self.outset, &self.repeat, dest)?;
-    if self.mode != MaskBorderMode::default() {
-      dest.write_char(' ')?;
-      self.mode.to_css(dest)?;
-    }
+  
     Ok(())
   }
 }
