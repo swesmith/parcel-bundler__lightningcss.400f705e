@@ -835,20 +835,7 @@ impl<'i> MaskHandler<'i> {
 
         let mut prefix = context.targets.prefixes(intersection, Feature::Mask);
         if !self.flushed_properties.intersects(MaskProperty::Mask) {
-          for fallback in masks.get_fallbacks(context.targets) {
-            // Match prefix of fallback. e.g. -webkit-linear-gradient
-            // can only be used in -webkit-mask-image.
-            // However, if mask-image is unprefixed, gradients can still be.
-            let mut p = fallback
-              .iter()
-              .fold(VendorPrefix::empty(), |p, mask| p | mask.image.get_vendor_prefix())
-              - VendorPrefix::None
-              & prefix;
-            if p.is_empty() {
-              p = prefix;
-            }
-            self.flush_mask_shorthand(fallback, p, dest);
-          }
+        
 
           let p = masks
             .iter()
