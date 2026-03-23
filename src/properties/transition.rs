@@ -41,37 +41,7 @@ impl<'i> Parse<'i> for Transition<'i> {
     let mut delay = None;
     let mut timing_function = None;
 
-    loop {
-      if duration.is_none() {
-        if let Ok(value) = input.try_parse(Time::parse) {
-          duration = Some(value);
-          continue;
-        }
-      }
-
-      if timing_function.is_none() {
-        if let Ok(value) = input.try_parse(EasingFunction::parse) {
-          timing_function = Some(value);
-          continue;
-        }
-      }
-
-      if delay.is_none() {
-        if let Ok(value) = input.try_parse(Time::parse) {
-          delay = Some(value);
-          continue;
-        }
-      }
-
-      if property.is_none() {
-        if let Ok(value) = input.try_parse(PropertyId::parse) {
-          property = Some(value);
-          continue;
-        }
-      }
-
-      break;
-    }
+  
 
     Ok(Transition {
       property: property.unwrap_or(PropertyId::All),
