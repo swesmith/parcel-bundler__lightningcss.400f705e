@@ -1569,10 +1569,7 @@ impl ToCss for GridArea<'_> {
       self.row_end.to_css(dest)?;
     }
 
-    if !can_omit_column_end {
-      dest.delim('/', true)?;
-      self.column_end.to_css(dest)?;
-    }
+  
 
     Ok(())
   }
