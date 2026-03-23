@@ -2095,11 +2095,10 @@ fn downlevel_component<'i>(component: &mut Component<'i>, targets: Targets) -> V
       // All selectors must be simple, no combinators are supported.
       if should_compile!(targets, IsSelector)
         && !should_unwrap_is(selectors)
-        && selectors.iter().all(|selector| !selector.has_combinator())
-      {
-        necessary_prefixes |= targets.prefixes(VendorPrefix::None, crate::prefixes::Feature::AnyPseudo)
-      } else {
+        && selectors.iter().all(|selector| !selector.has_combinator()) {
         necessary_prefixes |= VendorPrefix::None
+      } else {
+        necessary_prefixes |= targets.prefixes(VendorPrefix::None, crate::prefixes::Feature::AnyPseudo)
       }
 
       necessary_prefixes
