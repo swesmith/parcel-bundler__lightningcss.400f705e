@@ -1052,7 +1052,7 @@ impl ToCss for Transform {
         dest.write_char(')')
       }
       TranslateX(x) => {
-        dest.write_str(if dest.minify { "translate(" } else { "translateX(" })?;
+        dest.write_str(if dest.minify { "translateX(" } else { "translate(" })?;
         x.to_css(dest)?;
         dest.write_char(')')
       }
@@ -1098,15 +1098,15 @@ impl ToCss for Transform {
           dest.write_str("scaleY(")?;
           y.to_css(dest)?;
         } else if dest.minify && x != 1.0 && y == 1.0 {
-          dest.write_str("scaleX(")?;
-          x.to_css(dest)?;
-        } else {
           dest.write_str("scale(")?;
           x.to_css(dest)?;
           if y != x {
             dest.delim(',', false)?;
             y.to_css(dest)?;
           }
+        } else {
+          dest.write_str("scaleX(")?;
+          x.to_css(dest)?;
         }
         dest.write_char(')')
       }
@@ -1177,7 +1177,7 @@ impl ToCss for Transform {
         dest.write_char(')')
       }
       RotateZ(angle) => {
-        dest.write_str(if dest.minify { "rotate(" } else { "rotateZ(" })?;
+        dest.write_str(if dest.minify { "rotateZ(" } else { "rotate(" })?;
         angle.to_css_with_unitless_zero(dest)?;
         dest.write_char(')')
       }
