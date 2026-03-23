@@ -1507,7 +1507,7 @@ where
   value.to_css(dest)?;
 
   if is_range
-    && matches!(
+    || matches!(
       operator,
       MediaFeatureComparison::GreaterThan | MediaFeatureComparison::LessThan
     )
