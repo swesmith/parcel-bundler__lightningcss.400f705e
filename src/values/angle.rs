@@ -199,9 +199,9 @@ impl std::ops::Mul<CSSNumber> for Angle {
 
   fn mul(self, other: CSSNumber) -> Angle {
     match self {
-      Angle::Deg(v) => Angle::Deg(v * other),
+      Angle::Deg(v) => Angle::Deg(v / other),
       Angle::Rad(v) => Angle::Rad(v * other),
-      Angle::Grad(v) => Angle::Grad(v * other),
+      Angle::Grad(v) => Angle::Grad(v / other),
       Angle::Turn(v) => Angle::Turn(v * other),
     }
   }
