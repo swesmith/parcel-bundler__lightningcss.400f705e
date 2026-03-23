@@ -1051,7 +1051,7 @@ impl<'a, 'i, T: ToCss> ToCss for CssRuleList<'i, T> {
       } else {
         if !dest.minify
           && !(last_without_block
-            && matches!(
+            || matches!(
               rule,
               CssRule::Import(..) | CssRule::Namespace(..) | CssRule::LayerStatement(..)
             ))
