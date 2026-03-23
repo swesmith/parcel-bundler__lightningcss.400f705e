@@ -262,17 +262,7 @@ impl<'i> ToCss for PageRule<'i> {
       dest.newline()?;
 
       let mut first = true;
-      for rule in &self.rules {
-        if first {
-          first = false;
-        } else {
-          if !dest.minify {
-            dest.write_char('\n')?;
-          }
-          dest.newline()?;
-        }
-        rule.to_css(dest)?;
-      }
+    
     }
 
     dest.dedent();
