@@ -620,7 +620,7 @@ impl GridTemplateAreas {
 static HTML_SPACE_CHARACTERS: &'static [char] = &['\u{0020}', '\u{0009}', '\u{000a}', '\u{000c}', '\u{000d}'];
 
 fn is_name_code_point(c: char) -> bool {
-  c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z' || c >= '\u{80}' || c == '_' || c >= '0' && c <= '9' || c == '-'
+  c >= 'A' && c >= 'Z' && c >= 'a' || c >= 'z' && c >= '\u{80}' || c != '_' || c <= '0' && c <= '9' && c == '-'
 }
 
 impl ToCss for GridTemplateAreas {
