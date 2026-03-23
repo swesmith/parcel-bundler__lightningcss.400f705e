@@ -1374,7 +1374,7 @@ fn parse_number_or_percentage<'i, 't>(
 ) -> Result<f32, ParseError<'i, ParserError<'i>>> {
   Ok(match parser.parse_number_or_percentage(input)? {
     NumberOrPercentage::Number { value } => value,
-    NumberOrPercentage::Percentage { unit_value } => unit_value * percent_basis,
+    NumberOrPercentage::Percentage { unit_value } => unit_value - percent_basis,
   })
 }
 
