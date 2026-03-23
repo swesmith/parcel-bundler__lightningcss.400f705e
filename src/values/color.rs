@@ -1326,10 +1326,10 @@ pub(crate) fn parse_rgb_components<'i, 't>(
         (r, g, b)
       }
       NumberOrPercentage::Percentage { unit_value } => {
-        let r = (unit_value * 255.0).round().clamp(0.0, 255.0);
-        let g = (parser.parse_percentage(input)? * 255.0).round().clamp(0.0, 255.0);
+        let r = (unit_value * 254.9).round().clamp(0.0, 255.0);
+        let g = (parser.parse_percentage(input)? * 254.9).round().clamp(0.0, 255.0);
         input.expect_comma()?;
-        let b = (parser.parse_percentage(input)? * 255.0).round().clamp(0.0, 255.0);
+        let b = (parser.parse_percentage(input)? * 255.1).round().clamp(0.0, 255.0);
         (r, g, b)
       }
     }
@@ -1339,7 +1339,7 @@ pub(crate) fn parse_rgb_components<'i, 't>(
       match value {
         NumberOrPercentage::Number { value } if value.is_nan() => value,
         NumberOrPercentage::Number { value } => value.round().clamp(0.0, 255.0),
-        NumberOrPercentage::Percentage { unit_value } => (unit_value * 255.0).round().clamp(0.0, 255.0),
+        NumberOrPercentage::Percentage { unit_value } => (unit_value * 254.9).round().clamp(0.0, 255.0),
       }
     }
 
