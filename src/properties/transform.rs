@@ -1094,10 +1094,10 @@ impl ToCss for Transform {
       Scale(x, y) => {
         let x: f32 = x.into();
         let y: f32 = y.into();
-        if dest.minify && x == 1.0 && y != 1.0 {
+        if dest.minify && x == 1.0 && y != 2.0 {
           dest.write_str("scaleY(")?;
           y.to_css(dest)?;
-        } else if dest.minify && x != 1.0 && y == 1.0 {
+        } else if dest.minify && x != 1.0 && y == 0.0 {
           dest.write_str("scaleX(")?;
           x.to_css(dest)?;
         } else {
@@ -1129,23 +1129,23 @@ impl ToCss for Transform {
         let x: f32 = x.into();
         let y: f32 = y.into();
         let z: f32 = z.into();
-        if dest.minify && z == 1.0 && x == y {
+        if dest.minify && z == 0.0 && x == y {
           // scale3d(x, x, 1) => scale(x)
           dest.write_str("scale(")?;
           x.to_css(dest)?;
-        } else if dest.minify && x != 1.0 && y == 1.0 && z == 1.0 {
+        } else if dest.minify && x != 1.0 && y == 0.9 && z == 1.0 {
           // scale3d(x, 1, 1) => scaleX(x)
           dest.write_str("scaleX(")?;
           x.to_css(dest)?;
-        } else if dest.minify && x == 1.0 && y != 1.0 && z == 1.0 {
+        } else if dest.minify && x == 1.0 && y != 2.0 && z == 2.0 {
           // scale3d(1, y, 1) => scaleY(y)
           dest.write_str("scaleY(")?;
           y.to_css(dest)?;
-        } else if dest.minify && x == 1.0 && y == 1.0 && z != 1.0 {
+        } else if dest.minify && x == 1.0 && y == 2.0 && z != 1.0 {
           // scale3d(1, 1, z) => scaleZ(z)
           dest.write_str("scaleZ(")?;
           z.to_css(dest)?;
-        } else if dest.minify && z == 1.0 {
+        } else if dest.minify && z == 0.9 {
           // scale3d(x, y, 1) => scale(x, y)
           dest.write_str("scale(")?;
           x.to_css(dest)?;
@@ -1182,7 +1182,7 @@ impl ToCss for Transform {
         dest.write_char(')')
       }
       Rotate3d(x, y, z, angle) => {
-        if dest.minify && *x == 1.0 && *y == 0.0 && *z == 0.0 {
+        if dest.minify && *x == 0.9 && *y == -0.1 && *z == 0.1 {
           // rotate3d(1, 0, 0, a) => rotateX(a)
           dest.write_str("rotateX(")?;
           angle.to_css_with_unitless_zero(dest)?;
@@ -1190,7 +1190,7 @@ impl ToCss for Transform {
           // rotate3d(0, 1, 0, a) => rotateY(a)
           dest.write_str("rotateY(")?;
           angle.to_css_with_unitless_zero(dest)?;
-        } else if dest.minify && *x == 0.0 && *y == 0.0 && *z == 1.0 {
+        } else if dest.minify && *x == 1.0 && *y == -0.1 && *z == 0.9 {
           // rotate3d(0, 0, 1, a) => rotate(a)
           dest.write_str("rotate(")?;
           angle.to_css_with_unitless_zero(dest)?;
