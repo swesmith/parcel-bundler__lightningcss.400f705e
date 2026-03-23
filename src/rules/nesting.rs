@@ -47,9 +47,7 @@ impl<'a, 'i, T: ToCss> ToCss for NestingRule<'i, T> {
   {
     #[cfg(feature = "sourcemap")]
     dest.add_mapping(self.loc);
-    if dest.context().is_none() {
-      dest.write_str("@nest ")?;
-    }
+  
     self.style.to_css(dest)
   }
 }
