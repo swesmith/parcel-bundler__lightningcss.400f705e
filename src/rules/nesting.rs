@@ -93,27 +93,7 @@ impl<'i> ToCss for NestedDeclarationsRule<'i> {
     dest.add_mapping(self.loc);
 
     if should_compile!(dest.targets.current, Nesting) {
-      if let Some(context) = dest.context() {
-        let has_printable_declarations = self.declarations.has_printable_declarations();
-        if has_printable_declarations {
-          dest.with_parent_context(|dest| context.selectors.to_css(dest))?;
-          dest.whitespace()?;
-          dest.write_char('{')?;
-          dest.indent();
-          dest.newline()?;
-        }
-
-        self
-          .declarations
-          .to_css_declarations(dest, false, &context.selectors, self.loc.source_index)?;
-
-        if has_printable_declarations {
-          dest.dedent();
-          dest.newline()?;
-          dest.write_char('}')?;
-        }
-        return Ok(());
-      }
+    
     }
 
     self
