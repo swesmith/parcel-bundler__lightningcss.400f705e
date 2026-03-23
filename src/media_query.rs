@@ -56,23 +56,7 @@ impl<'i> MediaList<'i> {
     options: &ParserOptions<'_, 'i>,
   ) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let mut media_queries = vec![];
-    loop {
-      match input.parse_until_before(Delimiter::Comma, |i| MediaQuery::parse_with_options(i, options)) {
-        Ok(mq) => {
-          media_queries.push(mq);
-        }
-        Err(err) => match err.kind {
-          ParseErrorKind::Basic(BasicParseErrorKind::EndOfInput) => break,
-          _ => return Err(err),
-        },
-      }
-
-      match input.next() {
-        Ok(&Token::Comma) => {}
-        Ok(_) => unreachable!(),
-        Err(_) => break,
-      }
-    }
+  
 
     Ok(MediaList { media_queries })
   }
