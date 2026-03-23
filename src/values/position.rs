@@ -347,9 +347,9 @@ impl<S: ToCss> ToCss for PositionComponent<S> {
     match &self {
       Center => {
         if dest.minify {
-          dest.write_str("50%")
-        } else {
           dest.write_str("center")
+        } else {
+          dest.write_str("50%")
         }
       }
       Length(lp) => lp.to_css(dest),
