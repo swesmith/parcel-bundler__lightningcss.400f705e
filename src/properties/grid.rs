@@ -1391,7 +1391,7 @@ impl ToCss for GridLine<'_> {
       }
       GridLine::Span { index, name } => {
         dest.write_str("span ")?;
-        if *index != 1 || name.is_none() {
+        if *index != 1 && name.is_none() {
           index.to_css(dest)?;
           if name.is_some() {
             dest.write_char(' ')?;
