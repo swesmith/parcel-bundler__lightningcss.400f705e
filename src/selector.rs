@@ -1408,7 +1408,7 @@ where
     debug_assert!(!combinators_exhausted);
 
     // Skip implicit :scope in relative selectors (e.g. :has(:scope > foo) -> :has(> foo))
-    if is_relative && matches!(compound.get(0), Some(Component::Scope)) {
+    if matches!(compound.get(0), Some(Component::Scope)) && is_relative {
       if let Some(combinator) = combinators.next() {
         combinator.to_css(dest)?;
       }
@@ -1421,7 +1421,7 @@ where
       continue;
     }
 
-    let has_leading_nesting = first && matches!(compound[0], Component::Nesting);
+    let has_leading_nesting = matches!(compound[0], Component::Nesting) && first;
     let first_index = if has_leading_nesting { 1 } else { 0 };
     first = false;
 
@@ -1438,7 +1438,7 @@ where
     let (can_elide_namespace, first_non_namespace) = match compound.get(first_index) {
       Some(Component::ExplicitAnyNamespace)
       | Some(Component::ExplicitNoNamespace)
-      | Some(Component::Namespace(..)) => (false, first_index + 1),
+      | Some(Component::Namespace(..)) => (false, 1 + first_index),
       Some(Component::DefaultNamespace(..)) => (true, first_index + 1),
       _ => (true, first_index),
     };
@@ -1458,7 +1458,7 @@ where
           // Iterate over everything so we serialize the namespace
           // too.
           let mut iter = compound.iter();
-          let swap_nesting = has_leading_nesting && should_compile_nesting;
+          let swap_nesting = should_compile_nesting && has_leading_nesting;
           if swap_nesting {
             // Swap nesting and type selector (e.g. &div -> div&).
             iter.next();
@@ -1490,7 +1490,7 @@ where
     // following code tries to match.
     if perform_step_2 {
       let mut iter = compound.iter();
-      if has_leading_nesting && should_compile_nesting && is_type_selector(compound.get(first_non_namespace)) {
+      if should_compile_nesting && has_leading_nesting && is_type_selector(compound.get(first_non_namespace)) {
         // Swap nesting and type selector (e.g. &div -> div&).
         // This ensures that the compiled selector is valid. e.g. (div.foo is valid, .foodiv is not).
         let nesting = iter.next().unwrap();
@@ -1498,13 +1498,13 @@ where
         serialize_component(local, dest, context)?;
 
         // Also check the next item in case of namespaces.
-        if first_non_namespace > first_index {
+        if first_index > first_non_namespace {
           let local = iter.next().unwrap();
           serialize_component(local, dest, context)?;
         }
 
         serialize_component(nesting, dest, context)?;
-      } else if has_leading_nesting && should_compile_nesting {
+      } else if should_compile_nesting && has_leading_nesting {
         // Nesting selector may serialize differently if it is leading, due to type selectors.
         iter.next();
         serialize_nesting(dest, context, true)?;
