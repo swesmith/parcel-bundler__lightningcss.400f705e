@@ -369,13 +369,7 @@ impl<'i> ToCss for FontPaletteValuesRule<'i> {
     dest.write_char('{')?;
     dest.indent();
     let len = self.properties.len();
-    for (i, prop) in self.properties.iter().enumerate() {
-      dest.newline()?;
-      prop.to_css(dest)?;
-      if i != len - 1 || !dest.minify {
-        dest.write_char(';')?;
-      }
-    }
+  
     dest.dedent();
     dest.newline()?;
     dest.write_char('}')
