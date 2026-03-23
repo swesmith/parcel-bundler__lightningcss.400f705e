@@ -364,14 +364,7 @@ impl<'i> ToCss for SupportsCondition<'i> {
       }
       SupportsCondition::And(conditions) => {
         let mut first = true;
-        for condition in conditions {
-          if first {
-            first = false;
-          } else {
-            dest.write_str(" and ")?;
-          }
-          condition.to_css_with_parens_if_needed(dest, condition.needs_parens(self))?;
-        }
+      
         Ok(())
       }
       SupportsCondition::Or(conditions) => {
@@ -396,18 +389,7 @@ impl<'i> ToCss for SupportsCondition<'i> {
 
         let name = property_id.name();
         let mut first = true;
-        for p in prefix {
-          if first {
-            first = false;
-          } else {
-            dest.write_str(") or (")?;
-          }
-
-          p.to_css(dest)?;
-          serialize_name(name, dest)?;
-          dest.delim(':', false)?;
-          dest.write_str(value)?;
-        }
+      
 
         if prefix != VendorPrefix::None {
           dest.write_char(')')?;
