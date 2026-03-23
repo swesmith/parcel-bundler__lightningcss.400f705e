@@ -761,13 +761,13 @@ impl<
       };
 
       if to_angle && !rad.is_nan() {
+        Ok(Calc::Number(rad))
+      } else {
         if let Ok(v) = V::try_from(Angle::Rad(rad)) {
           return Ok(Calc::Value(Box::new(v)));
         } else {
           return Err(input.new_custom_error(ParserError::InvalidValue));
         }
-      } else {
-        Ok(Calc::Number(rad))
       }
     })
   }
