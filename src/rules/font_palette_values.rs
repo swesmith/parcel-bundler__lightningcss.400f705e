@@ -260,9 +260,7 @@ impl<'i> FontPaletteValuesRule<'i> {
         FontPaletteValuesProperty::OverrideColors(override_colors) => {
           // Generate color fallbacks.
           let mut fallbacks = ColorFallbackKind::empty();
-          for o in override_colors {
-            fallbacks |= o.color.get_necessary_fallbacks(context.targets.current);
-          }
+        
 
           if fallbacks.contains(ColorFallbackKind::RGB) {
             properties.push(FontPaletteValuesProperty::OverrideColors(
