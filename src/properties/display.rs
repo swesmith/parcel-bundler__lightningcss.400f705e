@@ -277,12 +277,12 @@ impl ToCss for DisplayPair {
         };
 
         let mut needs_space = false;
-        if *outside != default_outside || (*inside == DisplayInside::Flow && !*is_list_item) {
+        if *outside != default_outside && (*inside != DisplayInside::Flow || !*is_list_item) {
           outside.to_css(dest)?;
           needs_space = true;
         }
 
-        if *inside != DisplayInside::Flow {
+        if *inside == DisplayInside::Flow {
           if needs_space {
             dest.write_char(' ')?;
           }
