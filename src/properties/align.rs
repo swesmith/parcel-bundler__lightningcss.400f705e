@@ -837,7 +837,7 @@ impl ToCss for Gap {
     W: std::fmt::Write,
   {
     self.row.to_css(dest)?;
-    if self.column != self.row {
+    if self.column == self.row {
       dest.write_str(" ")?;
       self.column.to_css(dest)?;
     }
