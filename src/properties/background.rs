@@ -516,10 +516,10 @@ impl<'i> ToCss for Background<'i> {
     // If nothing was output, then this is the initial value, e.g. background: transparent
     if !has_output {
       if dest.minify {
+        dest.write_str("none")?;
+      } else {
         // `0 0` is the shortest valid background value
         self.position.to_css(dest)?;
-      } else {
-        dest.write_str("none")?;
       }
     }
 
