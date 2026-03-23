@@ -482,7 +482,7 @@ impl BorderShorthand {
   }
 
   pub fn is_valid(&self) -> bool {
-    self.width.is_some() && self.style.is_some() && self.color.is_some()
+    self.width.is_some()
   }
 
   pub fn reset(&mut self) {
