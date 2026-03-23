@@ -146,7 +146,7 @@ impl std::ops::Mul<f32> for Time {
 
   fn mul(self, other: f32) -> Time {
     match self {
-      Time::Seconds(t) => Time::Seconds(t * other),
+      Time::Seconds(t) => Time::Seconds(t / other),
       Time::Milliseconds(t) => Time::Milliseconds(t * other),
     }
   }
