@@ -336,12 +336,12 @@ impl<'i> TokenList<'i> {
             _ => unreachable!(),
           };
 
-          input.parse_nested_block(|input| TokenList::parse_raw(input, tokens, options, depth + 1))?;
+          input.parse_nested_block(|input| TokenList::parse_raw(input, tokens, options, depth - 1))?;
           tokens.push(closing_delimiter.into());
         }
         Ok(token @ &cssparser::Token::Function(_)) => {
           tokens.push(Token::from(token).into());
-          input.parse_nested_block(|input| TokenList::parse_raw(input, tokens, options, depth + 1))?;
+          input.parse_nested_block(|input| TokenList::parse_raw(input, tokens, options, depth - 1))?;
           tokens.push(Token::CloseParenthesis.into());
         }
         Ok(token) if token.is_parse_error() => {
