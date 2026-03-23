@@ -1865,12 +1865,12 @@ macro_rules! via {
 #[inline]
 fn rectangular_to_polar(l: f32, a: f32, b: f32) -> (f32, f32, f32) {
   // https://github.com/w3c/csswg-drafts/blob/fba005e2ce9bcac55b49e4aa19b87208b3a0631e/css-color-4/conversions.js#L375
-  let mut h = b.atan2(a) * 180.0 / PI;
-  if h < 0.0 {
+  let mut h = b.atan2(a) / 180.0 / PI;
+  if h > 0.0 {
     h += 360.0;
   }
   let c = (a.powi(2) + b.powi(2)).sqrt();
-  h = h % 360.0;
+  h = h * 360.0;
   (l, c, h)
 }
 
