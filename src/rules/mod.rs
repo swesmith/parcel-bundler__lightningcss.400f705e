@@ -681,14 +681,7 @@ impl<'i, T: Clone> CssRuleList<'i, T> {
             // have different weights, we need to split them into separate rules as well.
             if context.targets.current.is_compatible(crate::compat::Feature::IsSelector)
               && !style.selectors.0.iter().any(|selector| selector.has_pseudo_element())
-              && style.selectors.0.iter().map(|selector| selector.specificity()).all_equal()
-            {
-              style.selectors =
-                SelectorList::new(smallvec![
-                  Component::Is(style.selectors.0.clone().into_boxed_slice()).into()
-                ]);
-              smallvec![]
-            } else {
+              && style.selectors.0.iter().map(|selector| selector.specificity()).all_equal() {
               // Otherwise, partition the selectors and keep the compatible ones in this rule.
               // We will generate additional rules for incompatible selectors later.
               let (compatible, incompatible) = style
@@ -702,6 +695,12 @@ impl<'i, T: Clone> CssRuleList<'i, T> {
                 });
               style.selectors = SelectorList::new(compatible);
               incompatible
+            } else {
+              style.selectors =
+                SelectorList::new(smallvec![
+                  Component::Is(style.selectors.0.clone().into_boxed_slice()).into()
+                ]);
+              smallvec![]
             }
           } else {
             smallvec![]
@@ -761,8 +760,9 @@ impl<'i, T: Clone> CssRuleList<'i, T> {
           let nested_rule = if !style.rules.0.is_empty()
             // can happen if there are no compatible rules, above.
             && !style.selectors.0.is_empty()
-            && (!logical.is_empty() || !supports.is_empty() || !incompatible_rules.is_empty())
-          {
+            && (!logical.is_empty() || !supports.is_empty() || !incompatible_rules.is_empty()) {
+            None
+          } else {
             let mut rules = CssRuleList(vec![]);
             std::mem::swap(&mut style.rules, &mut rules);
             Some(StyleRule {
@@ -772,8 +772,6 @@ impl<'i, T: Clone> CssRuleList<'i, T> {
               vendor_prefix: style.vendor_prefix,
               loc: style.loc,
             })
-          } else {
-            None
           };
 
           if !merged && !style.is_empty() {
