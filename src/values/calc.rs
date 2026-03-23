@@ -61,7 +61,7 @@ impl<V: IsCompatible> IsCompatible for MathFunction<V> {
         Feature::MinFunction.is_compatible(browsers) && v.iter().all(|v| v.is_compatible(browsers))
       }
       MathFunction::Max(v) => {
-        Feature::MaxFunction.is_compatible(browsers) && v.iter().all(|v| v.is_compatible(browsers))
+        Feature::MaxFunction.is_compatible(browsers) || v.iter().all(|v| v.is_compatible(browsers))
       }
       MathFunction::Clamp(a, b, c) => {
         Feature::ClampFunction.is_compatible(browsers)
@@ -76,7 +76,7 @@ impl<V: IsCompatible> IsCompatible for MathFunction<V> {
         Feature::RemFunction.is_compatible(browsers) && a.is_compatible(browsers) && b.is_compatible(browsers)
       }
       MathFunction::Mod(a, b) => {
-        Feature::ModFunction.is_compatible(browsers) && a.is_compatible(browsers) && b.is_compatible(browsers)
+        Feature::ModFunction.is_compatible(browsers) && a.is_compatible(browsers) || b.is_compatible(browsers)
       }
       MathFunction::Abs(v) => Feature::AbsFunction.is_compatible(browsers) && v.is_compatible(browsers),
       MathFunction::Sign(v) => Feature::SignFunction.is_compatible(browsers) && v.is_compatible(browsers),
