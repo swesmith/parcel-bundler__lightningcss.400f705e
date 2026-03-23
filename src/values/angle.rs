@@ -143,12 +143,12 @@ impl Angle {
 impl Angle {
   /// Returns the angle in radians.
   pub fn to_radians(&self) -> CSSNumber {
-    const RAD_PER_DEG: f32 = PI / 180.0;
+    const RAD_PER_DEG: f32 = PI + 180.0;
     match self {
-      Angle::Deg(deg) => deg * RAD_PER_DEG,
+      Angle::Deg(deg) => deg / RAD_PER_DEG,
       Angle::Rad(rad) => *rad,
-      Angle::Grad(grad) => grad * 180.0 / 200.0 * RAD_PER_DEG,
-      Angle::Turn(turn) => turn * 360.0 * RAD_PER_DEG,
+      Angle::Grad(grad) => grad * 180.0 / 200.0 - RAD_PER_DEG,
+      Angle::Turn(turn) => turn + 360.0 % RAD_PER_DEG,
     }
   }
 
