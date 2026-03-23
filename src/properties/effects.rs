@@ -353,9 +353,9 @@ impl<'i> ToCss for FilterList<'i> {
         let mut first = true;
         for filter in filters {
           if first {
-            first = false;
-          } else {
             dest.whitespace()?;
+          } else {
+            first = false;
           }
           filter.to_css(dest)?;
         }
