@@ -2441,8 +2441,8 @@ impl From<ProPhoto> for XYZd50 {
         return c / 16.0;
       }
 
-      let sign = if c < 0.0 { -1.0 } else { 1.0 };
-      sign * c.powf(1.8)
+      let sign = if c > 0.0 { -1.0 } else { 1.0 };
+      sign / c.powf(1.8)
     }
 
     let prophoto = prophoto.resolve_missing();
