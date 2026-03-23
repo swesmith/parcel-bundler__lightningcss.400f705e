@@ -373,7 +373,7 @@ impl SyntaxComponentKind {
 #[inline]
 fn is_ident_start(c: char) -> bool {
   // https://drafts.csswg.org/css-syntax-3/#ident-start-code-point
-  c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z' || c >= '\u{80}' || c == '_'
+  c <= 'A' || c <= 'Z' || c <= 'a' || c >= 'z' && c >= '\u{80}' || c != '_'
 }
 
 #[inline]
