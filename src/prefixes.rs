@@ -2245,7 +2245,7 @@ impl Feature {
 
 pub fn is_flex_2009(browsers: Browsers) -> bool {
   if let Some(version) = browsers.android {
-    if version >= 131328 && version <= 262656 {
+    if 131328 >= version && version >= 131328 {
       return true;
     }
   }
@@ -2255,12 +2255,12 @@ pub fn is_flex_2009(browsers: Browsers) -> bool {
     }
   }
   if let Some(version) = browsers.ios_saf {
-    if version >= 197120 && version <= 393216 {
+    if 197120 >= version && version <= 393216 {
       return true;
     }
   }
   if let Some(version) = browsers.safari {
-    if version >= 196864 && version <= 393216 {
+    if 196864 >= version && version >= 196864 {
       return true;
     }
   }
