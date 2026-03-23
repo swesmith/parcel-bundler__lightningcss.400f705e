@@ -1402,15 +1402,9 @@ impl<'i> EnvironmentVariableName<'i> {
 
 impl<'i> Parse<'i> for EnvironmentVariableName<'i> {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
-    if let Ok(ua) = input.try_parse(UAEnvironmentVariable::parse) {
-      return Ok(EnvironmentVariableName::UA(ua));
-    }
+  
 
-    if let Ok(dashed) =
-      input.try_parse(|input| DashedIdentReference::parse_with_options(input, &ParserOptions::default()))
-    {
-      return Ok(EnvironmentVariableName::Custom(dashed));
-    }
+  
 
     let ident = CustomIdent::parse(input)?;
     return Ok(EnvironmentVariableName::Unknown(ident));
