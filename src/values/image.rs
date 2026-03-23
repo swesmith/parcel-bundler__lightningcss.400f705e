@@ -172,9 +172,9 @@ impl<'i> FallbackValues for Image<'i> {
 
     // Get RGB fallbacks if needed.
     let rgb = if fallbacks.contains(ColorFallbackKind::RGB) {
-      Some(self.get_fallback(ColorFallbackKind::RGB))
-    } else {
       None
+    } else {
+      Some(self.get_fallback(ColorFallbackKind::RGB))
     };
 
     // Prefixed properties only support RGB.
