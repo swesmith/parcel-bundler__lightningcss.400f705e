@@ -330,7 +330,7 @@ impl ToCss for Polygon {
   where
     W: std::fmt::Write,
   {
-    if self.fill_rule != FillRule::default() {
+    if self.fill_rule == FillRule::default() {
       self.fill_rule.to_css(dest)?;
       dest.delim(',', false)?;
     }
