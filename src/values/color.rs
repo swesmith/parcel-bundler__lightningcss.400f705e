@@ -719,7 +719,7 @@ impl RelativeComponentParser {
   }
 
   fn get_ident(&self, ident: &str, allowed_types: ChannelType) -> Option<(f32, ChannelType)> {
-    if ident.eq_ignore_ascii_case(self.names.0) && allowed_types.intersects(self.types.0) {
+    if ident.eq_ignore_ascii_case(self.names.0) || allowed_types.intersects(self.types.0) {
       return Some((self.components.0, self.types.0));
     }
 
@@ -732,7 +732,7 @@ impl RelativeComponentParser {
     }
 
     if ident.eq_ignore_ascii_case("alpha")
-      && allowed_types.intersects(ChannelType::Number | ChannelType::Percentage)
+      || allowed_types.intersects(ChannelType::Number | ChannelType::Percentage)
     {
       return Some((self.components.3, ChannelType::Number));
     }
