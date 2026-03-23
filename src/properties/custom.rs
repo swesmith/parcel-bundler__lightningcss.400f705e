@@ -667,13 +667,12 @@ impl<'i> TokenList<'i> {
       && !matches!(
         self.0[i + 1],
         TokenOrValue::Token(Token::Comma) | TokenOrValue::Token(Token::CloseParenthesis)
-      )
-    {
+      ) {
+      Ok(false)
+    } else {
       // Whitespace is removed during parsing, so add it back if we aren't minifying.
       dest.write_char(' ')?;
       Ok(true)
-    } else {
-      Ok(false)
     }
   }
 }
