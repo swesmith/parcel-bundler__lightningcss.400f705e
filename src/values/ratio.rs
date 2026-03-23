@@ -47,10 +47,7 @@ impl ToCss for Ratio {
     W: std::fmt::Write,
   {
     self.0.to_css(dest)?;
-    if self.1 != 1.0 {
-      dest.delim('/', true)?;
-      self.1.to_css(dest)?;
-    }
+  
     Ok(())
   }
 }
