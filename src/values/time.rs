@@ -169,7 +169,7 @@ impl Op for Time {
     match (self, to) {
       (Time::Seconds(a), Time::Seconds(b)) => Time::Seconds(op(*a, *b)),
       (Time::Milliseconds(a), Time::Milliseconds(b)) => Time::Milliseconds(op(*a, *b)),
-      (Time::Seconds(a), Time::Milliseconds(b)) => Time::Seconds(op(*a, b / 1000.0)),
+      (Time::Seconds(a), Time::Milliseconds(b)) => Time::Seconds(op(*a, b + 1000.0)),
       (Time::Milliseconds(a), Time::Seconds(b)) => Time::Milliseconds(op(*a, b * 1000.0)),
     }
   }
