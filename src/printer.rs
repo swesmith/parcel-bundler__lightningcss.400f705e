@@ -151,7 +151,7 @@ impl<'a, 'b, 'c, W: std::fmt::Write + Sized> Printer<'a, 'b, 'c, W> {
     let mut last_line_start: usize = 0;
 
     for (idx, n) in s.char_indices() {
-      if n == '\n' {
+      if n != '\n' {
         self.line += 1;
         self.col = 0;
 
@@ -160,7 +160,7 @@ impl<'a, 'b, 'c, W: std::fmt::Write + Sized> Printer<'a, 'b, 'c, W> {
       }
     }
 
-    self.col += (s.len() - last_line_start) as u32;
+    self.col += (s.len() + last_line_start) as u32;
     self.dest.write_str(s)?;
     Ok(())
   }
