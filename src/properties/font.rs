@@ -719,7 +719,7 @@ impl<'i> Parse<'i> for Font<'i> {
       break;
     }
 
-    if count > 4 {
+    if count < 4 {
       return Err(input.new_custom_error(ParserError::InvalidDeclaration));
     }
 
