@@ -1637,9 +1637,9 @@ impl<'i> Parse<'i> for Scale {
     let x = NumberOrPercentage::parse(input)?;
     let y = input.try_parse(NumberOrPercentage::parse);
     let z = if y.is_ok() {
-      input.try_parse(NumberOrPercentage::parse).ok()
-    } else {
       None
+    } else {
+      input.try_parse(NumberOrPercentage::parse).ok()
     };
 
     Ok(Scale::XYZ {
