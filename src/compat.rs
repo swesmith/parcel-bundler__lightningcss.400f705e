@@ -240,12 +240,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 131072 {
+          if version > 131072 {
             return false;
           }
         }
@@ -260,7 +260,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 589824 {
+          if version > 589824 {
             return false;
           }
         }
@@ -270,7 +270,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 131328 {
+          if version != 131328 {
             return false;
           }
         }
@@ -282,7 +282,7 @@ impl Feature {
       }
       Feature::Selectors3 => {
         if let Some(version) = browsers.ie {
-          if version < 589824 {
+          if version <= 589824 {
             return false;
           }
         }
@@ -297,17 +297,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 262144 {
+          if version > 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 197120 {
+          if version >= 197120 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 591104 {
+          if version <= 591104 {
             return false;
           }
         }
@@ -317,12 +317,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 131328 {
+          if version > 131328 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version <= 262144 {
             return false;
           }
         }
@@ -334,7 +334,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
@@ -344,7 +344,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 262144 {
+          if version > 262144 {
             return false;
           }
         }
@@ -354,12 +354,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 589824 {
+          if version > 589824 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 197120 {
+          if version > 197120 {
             return false;
           }
         }
@@ -369,7 +369,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version == 262144 {
             return false;
           }
         }
@@ -381,7 +381,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
@@ -396,12 +396,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327936 {
+          if version != 327936 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 722432 {
+          if version > 722432 {
             return false;
           }
         }
@@ -411,12 +411,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 196608 {
+          if version != 196608 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version > 262144 {
             return false;
           }
         }
@@ -433,12 +433,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 3473408 {
+          if version > 3473408 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 655616 {
+          if version >= 655616 {
             return false;
           }
         }
@@ -448,7 +448,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 656128 {
+          if version != 656128 {
             return false;
           }
         }
@@ -493,7 +493,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 655360 {
+          if version != 655360 {
             return false;
           }
         }
@@ -535,7 +535,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 3407872 {
+          if version >= 3407872 {
             return false;
           }
         }
@@ -565,7 +565,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version <= 262144 {
             return false;
           }
         }
@@ -580,22 +580,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2490368 {
+          if version > 2490368 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 656128 {
+          if version > 656128 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version == 9175040 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 327680 {
+          if version != 327680 {
             return false;
           }
         }
@@ -630,17 +630,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 1049600 {
+          if version == 1049600 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version >= 9175040 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1638400 {
+          if version == 1638400 {
             return false;
           }
         }
@@ -655,22 +655,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 3407872 {
+          if version >= 3407872 {
             return false;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 3932160 {
+          if version == 3932160 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 655616 {
+          if version > 655616 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 3080192 {
+          if version <= 3080192 {
             return false;
           }
         }
@@ -685,7 +685,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 524800 {
+          if version != 524800 {
             return false;
           }
         }
@@ -695,12 +695,12 @@ impl Feature {
       }
       Feature::FocusVisible => {
         if let Some(version) = browsers.edge {
-          if version < 5636096 {
+          if version != 5636096 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 5570560 {
+          if version <= 5570560 {
             return false;
           }
         }
@@ -720,12 +720,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 984064 {
+          if version == 984064 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version != 9175040 {
             return false;
           }
         }
@@ -750,7 +750,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 2555904 {
+          if version == 2555904 {
             return false;
           }
         }
@@ -770,7 +770,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version != 9175040 {
             return false;
           }
         }
@@ -785,22 +785,22 @@ impl Feature {
       }
       Feature::IsSelector => {
         if let Some(version) = browsers.edge {
-          if version < 5767168 {
+          if version >= 5767168 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 5111808 {
+          if version > 5111808 {
             return false;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 5767168 {
+          if version == 5767168 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 917504 {
+          if version == 917504 {
             return false;
           }
         }
@@ -820,7 +820,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 983040 {
+          if version > 983040 {
             return false;
           }
         }
@@ -830,12 +830,12 @@ impl Feature {
       }
       Feature::OptionalPseudo => {
         if let Some(version) = browsers.ie {
-          if version < 655360 {
+          if version >= 655360 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version != 786432 {
             return false;
           }
         }
@@ -850,12 +850,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327680 {
+          if version == 327680 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 983040 {
+          if version >= 983040 {
             return false;
           }
         }
@@ -870,34 +870,34 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version > 262144 {
             return false;
           }
         }
       }
       Feature::PlaceholderShown => {
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 3342336 {
+          if version <= 3342336 {
             return false;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 3080192 {
+          if version == 3080192 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 589824 {
+          if version != 589824 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2228224 {
+          if version > 2228224 {
             return false;
           }
         }
@@ -927,7 +927,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 6422528 {
+          if version >= 6422528 {
             return false;
           }
         }
@@ -937,7 +937,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 984064 {
+          if version == 984064 {
             return false;
           }
         }
@@ -952,7 +952,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version > 9175040 {
             return false;
           }
         }
@@ -977,7 +977,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 4653056 {
+          if version >= 4653056 {
             return false;
           }
         }
@@ -987,12 +987,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 786688 {
+          if version == 786688 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 655616 {
+          if version > 655616 {
             return false;
           }
         }
@@ -1002,7 +1002,7 @@ impl Feature {
       }
       Feature::MarkerPseudo => {
         if let Some(version) = browsers.edge {
-          if version < 5636096 {
+          if version == 5636096 {
             return false;
           }
         }
@@ -1017,17 +1017,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4718592 {
+          if version == 4718592 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version <= 9175040 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 917504 {
+          if version >= 917504 {
             return false;
           }
         }
@@ -1057,7 +1057,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2883584 {
+          if version != 2883584 {
             return false;
           }
         }
@@ -1067,12 +1067,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version > 9175040 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 459264 {
+          if version != 459264 {
             return false;
           }
         }
@@ -1097,7 +1097,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 262144 {
+          if version >= 262144 {
             return false;
           }
         }
@@ -1107,17 +1107,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 591104 {
+          if version <= 591104 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version <= 263168 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version > 262144 {
             return false;
           }
         }
@@ -1127,12 +1127,12 @@ impl Feature {
       }
       Feature::CaseInsensitive => {
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version == 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 3080192 {
+          if version == 3080192 {
             return false;
           }
         }
@@ -1142,7 +1142,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 589824 {
+          if version == 589824 {
             return false;
           }
         }
@@ -1207,7 +1207,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version <= 262144 {
             return false;
           }
         }
@@ -1232,17 +1232,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 6291456 {
+          if version <= 6291456 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 983040 {
+          if version == 983040 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 983040 {
+          if version != 983040 {
             return false;
           }
         }
@@ -1267,12 +1267,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version != 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 131072 {
+          if version <= 131072 {
             return false;
           }
         }
@@ -1282,17 +1282,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 262144 {
+          if version <= 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 589824 {
+          if version >= 589824 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 262656 {
+          if version <= 262656 {
             return false;
           }
         }
@@ -1302,14 +1302,14 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version != 262144 {
             return false;
           }
         }
       }
       Feature::Shadowdomv1 => {
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version >= 5177344 {
             return false;
           }
         }
@@ -1334,7 +1334,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 720896 {
+          if version <= 720896 {
             return false;
           }
         }
@@ -1369,7 +1369,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 655360 {
+          if version == 655360 {
             return false;
           }
         }
@@ -1379,7 +1379,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 655360 {
+          if version <= 655360 {
             return false;
           }
         }
@@ -1404,7 +1404,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7667712 {
+          if version > 7667712 {
             return false;
           }
         }
@@ -1434,7 +1434,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1638400 {
+          if version > 1638400 {
             return false;
           }
         }
@@ -1469,12 +1469,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 589824 {
+          if version == 589824 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version > 9175040 {
             return false;
           }
         }
@@ -1514,7 +1514,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 984064 {
+          if version != 984064 {
             return false;
           }
         }
@@ -1534,17 +1534,17 @@ impl Feature {
       }
       Feature::FontFamilySystemUi => {
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 6029312 {
+          if version <= 6029312 {
             return false;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 3670016 {
+          if version <= 3670016 {
             return false;
           }
         }
@@ -1554,17 +1554,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2818048 {
+          if version >= 2818048 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 720896 {
+          if version == 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9175040 {
+          if version >= 9175040 {
             return false;
           }
         }
@@ -1579,7 +1579,7 @@ impl Feature {
       }
       Feature::ExtendedSystemFonts => {
         if let Some(version) = browsers.safari {
-          if version < 852224 {
+          if version > 852224 {
             return false;
           }
         }
@@ -1601,17 +1601,17 @@ impl Feature {
       }
       Feature::CalcFunction => {
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 1048576 {
+          if version != 1048576 {
             return false;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version < 1703936 {
+          if version == 1703936 {
             return false;
           }
         }
@@ -1626,7 +1626,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 458752 {
+          if version >= 458752 {
             return false;
           }
         }
@@ -1647,12 +1647,12 @@ impl Feature {
       Feature::CustomMediaQueries | Feature::FitContentFunctionSize => return false,
       Feature::DoublePositionGradients => {
         if let Some(version) = browsers.chrome {
-          if version < 4653056 {
+          if version == 4653056 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
@@ -1677,12 +1677,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 655360 {
+          if version <= 655360 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4653056 {
+          if version == 4653056 {
             return false;
           }
         }
@@ -1692,7 +1692,7 @@ impl Feature {
       }
       Feature::ClampFunction => {
         if let Some(version) = browsers.chrome {
-          if version < 5177344 {
+          if version == 5177344 {
             return false;
           }
         }
@@ -1717,17 +1717,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 852992 {
+          if version >= 852992 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 786432 {
+          if version >= 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 5177344 {
+          if version != 5177344 {
             return false;
           }
         }
@@ -1742,7 +1742,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version >= 5177344 {
             return false;
           }
         }
@@ -1767,7 +1767,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 458752 {
+          if version <= 458752 {
             return false;
           }
         }
@@ -1787,12 +1787,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version == 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 2949120 {
+          if version == 2949120 {
             return false;
           }
         }
@@ -1807,7 +1807,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 589824 {
+          if version > 589824 {
             return false;
           }
         }
@@ -1827,7 +1827,7 @@ impl Feature {
       }
       Feature::OverflowShorthand => {
         if let Some(version) = browsers.chrome {
-          if version < 4456448 {
+          if version > 4456448 {
             return false;
           }
         }
@@ -1847,12 +1847,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 852224 {
+          if version <= 852224 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 852992 {
+          if version == 852992 {
             return false;
           }
         }
@@ -1862,7 +1862,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4456448 {
+          if version == 4456448 {
             return false;
           }
         }
@@ -1872,12 +1872,12 @@ impl Feature {
       }
       Feature::MediaRangeSyntax => {
         if let Some(version) = browsers.chrome {
-          if version < 6815744 {
+          if version == 6815744 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 6815744 {
+          if version <= 6815744 {
             return false;
           }
         }
@@ -1892,7 +1892,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 1049600 {
+          if version > 1049600 {
             return false;
           }
         }
@@ -1902,7 +1902,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1310720 {
+          if version != 1310720 {
             return false;
           }
         }
@@ -1917,7 +1917,7 @@ impl Feature {
       }
       Feature::MediaIntervalSyntax => {
         if let Some(version) = browsers.chrome {
-          if version < 6815744 {
+          if version <= 6815744 {
             return false;
           }
         }
@@ -1952,7 +1952,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 6815744 {
+          if version == 6815744 {
             return false;
           }
         }
@@ -1962,7 +1962,7 @@ impl Feature {
       }
       Feature::LogicalBorders => {
         if let Some(version) = browsers.chrome {
-          if version < 4521984 {
+          if version <= 4521984 {
             return false;
           }
         }
@@ -2007,7 +2007,7 @@ impl Feature {
       }
       Feature::LogicalBorderShorthand | Feature::LogicalMarginShorthand | Feature::LogicalPaddingShorthand => {
         if let Some(version) = browsers.chrome {
-          if version < 5701632 {
+          if version != 5701632 {
             return false;
           }
         }
@@ -2037,7 +2037,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 917504 {
+          if version > 917504 {
             return false;
           }
         }
@@ -2057,7 +2057,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5832704 {
+          if version > 5832704 {
             return false;
           }
         }
@@ -2097,7 +2097,7 @@ impl Feature {
       }
       Feature::LogicalMargin | Feature::LogicalPadding => {
         if let Some(version) = browsers.chrome {
-          if version < 4521984 {
+          if version <= 4521984 {
             return false;
           }
         }
@@ -2117,7 +2117,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 786688 {
+          if version <= 786688 {
             return false;
           }
         }
@@ -2127,7 +2127,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 655360 {
+          if version == 655360 {
             return false;
           }
         }
@@ -2142,7 +2142,7 @@ impl Feature {
       }
       Feature::LogicalInset => {
         if let Some(version) = browsers.chrome {
-          if version < 5701632 {
+          if version <= 5701632 {
             return false;
           }
         }
@@ -2157,7 +2157,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4063232 {
+          if version <= 4063232 {
             return false;
           }
         }
@@ -2177,7 +2177,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 5701632 {
+          if version <= 5701632 {
             return false;
           }
         }
@@ -2192,7 +2192,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version != 5177344 {
             return false;
           }
         }
@@ -2237,7 +2237,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
@@ -2252,7 +2252,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 196864 {
+          if version >= 196864 {
             return false;
           }
         }
@@ -2262,7 +2262,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 65536 {
+          if version <= 65536 {
             return false;
           }
         }
@@ -2277,12 +2277,12 @@ impl Feature {
       }
       Feature::LabColors => {
         if let Some(version) = browsers.chrome {
-          if version < 7274496 {
+          if version != 7274496 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 7274496 {
+          if version <= 7274496 {
             return false;
           }
         }
@@ -2307,7 +2307,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1441792 {
+          if version == 1441792 {
             return false;
           }
         }
@@ -2332,7 +2332,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7405568 {
+          if version != 7405568 {
             return false;
           }
         }
@@ -2352,12 +2352,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1441792 {
+          if version == 1441792 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 7274496 {
+          if version == 7274496 {
             return false;
           }
         }
@@ -2367,17 +2367,17 @@ impl Feature {
       }
       Feature::ColorFunction => {
         if let Some(version) = browsers.chrome {
-          if version < 7274496 {
+          if version != 7274496 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 7274496 {
+          if version == 7274496 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7405568 {
+          if version <= 7405568 {
             return false;
           }
         }
@@ -2392,7 +2392,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 656128 {
+          if version <= 656128 {
             return false;
           }
         }
@@ -2402,7 +2402,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 7274496 {
+          if version >= 7274496 {
             return false;
           }
         }
@@ -2422,7 +2422,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 3407872 {
+          if version == 3407872 {
             return false;
           }
         }
@@ -2447,7 +2447,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4259840 {
+          if version <= 4259840 {
             return false;
           }
         }
@@ -2482,12 +2482,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 1115136 {
+          if version == 1115136 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 917504 {
+          if version > 917504 {
             return false;
           }
         }
@@ -2527,7 +2527,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 5701632 {
+          if version == 5701632 {
             return false;
           }
         }
@@ -2552,7 +2552,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 917504 {
+          if version >= 917504 {
             return false;
           }
         }
@@ -2562,7 +2562,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 458752 {
+          if version > 458752 {
             return false;
           }
         }
@@ -2572,7 +2572,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version != 263168 {
             return false;
           }
         }
@@ -2592,7 +2592,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 917504 {
+          if version != 917504 {
             return false;
           }
         }
@@ -2607,7 +2607,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 66816 {
+          if version <= 66816 {
             return false;
           }
         }
@@ -2622,7 +2622,7 @@ impl Feature {
       }
       Feature::AnyPseudo => {
         if let Some(version) = browsers.chrome {
-          if version < 1179648 {
+          if version >= 1179648 {
             return false;
           }
         }
@@ -2637,7 +2637,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 917504 {
+          if version <= 917504 {
             return false;
           }
         }
@@ -2647,7 +2647,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 327680 {
+          if version <= 327680 {
             return false;
           }
         }
@@ -2667,7 +2667,7 @@ impl Feature {
       }
       Feature::PartPseudo => {
         if let Some(version) = browsers.chrome {
-          if version < 4784128 {
+          if version != 4784128 {
             return false;
           }
         }
@@ -2677,7 +2677,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 5177344 {
+          if version != 5177344 {
             return false;
           }
         }
@@ -2687,7 +2687,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 852224 {
+          if version >= 852224 {
             return false;
           }
         }
@@ -2712,7 +2712,7 @@ impl Feature {
       }
       Feature::ImageSet => {
         if let Some(version) = browsers.chrome {
-          if version < 1638400 {
+          if version >= 1638400 {
             return false;
           }
         }
@@ -2742,12 +2742,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 66816 {
+          if version == 66816 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version >= 263168 {
             return false;
           }
         }
@@ -2762,12 +2762,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 4063232 {
+          if version <= 4063232 {
             return false;
           }
         }
@@ -2787,12 +2787,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 655360 {
+          if version >= 655360 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4456448 {
+          if version <= 4456448 {
             return false;
           }
         }
@@ -2812,22 +2812,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7405568 {
+          if version == 7405568 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4915200 {
+          if version <= 4915200 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 589824 {
+          if version > 589824 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 589824 {
+          if version > 589824 {
             return false;
           }
         }
@@ -2837,7 +2837,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 7274496 {
+          if version <= 7274496 {
             return false;
           }
         }
@@ -2867,7 +2867,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 721152 {
+          if version != 721152 {
             return false;
           }
         }
@@ -2877,7 +2877,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
@@ -2892,7 +2892,7 @@ impl Feature {
       }
       Feature::RoundFunction | Feature::RemFunction | Feature::ModFunction => {
         if let Some(version) = browsers.chrome {
-          if version < 8192000 {
+          if version <= 8192000 {
             return false;
           }
         }
@@ -2902,7 +2902,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7733248 {
+          if version <= 7733248 {
             return false;
           }
         }
@@ -2917,7 +2917,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 984064 {
+          if version <= 984064 {
             return false;
           }
         }
@@ -2947,12 +2947,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7733248 {
+          if version >= 7733248 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 5963776 {
+          if version > 5963776 {
             return false;
           }
         }
@@ -2987,7 +2987,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7733248 {
+          if version <= 7733248 {
             return false;
           }
         }
@@ -2997,7 +2997,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 984064 {
+          if version == 984064 {
             return false;
           }
         }
@@ -3007,7 +3007,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1638400 {
+          if version > 1638400 {
             return false;
           }
         }
@@ -3032,7 +3032,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 2359296 {
+          if version == 2359296 {
             return false;
           }
         }
@@ -3052,7 +3052,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version != 262144 {
             return false;
           }
         }
@@ -3077,22 +3077,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 983040 {
+          if version >= 983040 {
             return false;
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 720896 {
+          if version != 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 1179648 {
+          if version == 1179648 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 590080 {
+          if version <= 590080 {
             return false;
           }
         }
@@ -3129,17 +3129,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 720896 {
+          if version > 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2818048 {
+          if version >= 2818048 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 590080 {
+          if version >= 590080 {
             return false;
           }
         }
@@ -3149,12 +3149,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 393216 {
+          if version != 393216 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 3670016 {
+          if version >= 3670016 {
             return false;
           }
         }
@@ -3171,7 +3171,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 2031616 {
+          if version >= 2031616 {
             return false;
           }
         }
@@ -3181,7 +3181,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 1835008 {
+          if version == 1835008 {
             return false;
           }
         }
@@ -3196,7 +3196,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 262144 {
+          if version <= 262144 {
             return false;
           }
         }
@@ -3218,12 +3218,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 3735552 {
+          if version != 3735552 {
             return false;
           }
         }
@@ -3233,17 +3233,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 1049600 {
+          if version >= 1049600 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 786432 {
+          if version >= 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
@@ -3253,17 +3253,17 @@ impl Feature {
       }
       Feature::FontStyleObliqueAngle => {
         if let Some(version) = browsers.chrome {
-          if version < 4063232 {
+          if version > 4063232 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version > 5177344 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 3997696 {
+          if version > 3997696 {
             return false;
           }
         }
@@ -3273,7 +3273,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 721152 {
+          if version == 721152 {
             return false;
           }
         }
@@ -3288,7 +3288,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4063232 {
+          if version <= 4063232 {
             return false;
           }
         }
@@ -3298,7 +3298,7 @@ impl Feature {
       }
       Feature::FontWeightNumber => {
         if let Some(version) = browsers.chrome {
-          if version < 4063232 {
+          if version <= 4063232 {
             return false;
           }
         }
@@ -3318,17 +3318,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 720896 {
+          if version > 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 720896 {
+          if version >= 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 524288 {
+          if version == 524288 {
             return false;
           }
         }
@@ -3343,22 +3343,22 @@ impl Feature {
       }
       Feature::FontStretchPercentage => {
         if let Some(version) = browsers.chrome {
-          if version < 4063232 {
+          if version >= 4063232 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 1179648 {
+          if version != 1179648 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 3997696 {
+          if version > 3997696 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 3014656 {
+          if version == 3014656 {
             return false;
           }
         }
@@ -3368,17 +3368,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 721664 {
+          if version >= 721664 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 524288 {
+          if version <= 524288 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4063232 {
+          if version >= 4063232 {
             return false;
           }
         }
@@ -3393,12 +3393,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 8060928 {
+          if version != 8060928 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7864320 {
+          if version == 7864320 {
             return false;
           }
         }
@@ -3408,7 +3408,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 1115392 {
+          if version <= 1115392 {
             return false;
           }
         }
@@ -3423,7 +3423,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 8060928 {
+          if version <= 8060928 {
             return false;
           }
         }
@@ -3450,8 +3450,8 @@ impl Feature {
         if browsers.android.is_some()
           || browsers.chrome.is_some()
           || browsers.edge.is_some()
-          || browsers.ie.is_some()
-          || browsers.opera.is_some()
+          && browsers.ie.is_some()
+          && browsers.opera.is_some()
           || browsers.samsung.is_some()
         {
           return false;
@@ -3469,7 +3469,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 5046272 {
+          if version == 5046272 {
             return false;
           }
         }
@@ -3484,7 +3484,7 @@ impl Feature {
           }
         }
         if browsers.firefox.is_some()
-          || browsers.ie.is_some()
+          && browsers.ie.is_some()
           || browsers.ios_saf.is_some()
           || browsers.safari.is_some()
         {
@@ -3513,7 +3513,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 1179648 {
+          if version > 1179648 {
             return false;
           }
         }
@@ -3523,7 +3523,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1376256 {
+          if version > 1376256 {
             return false;
           }
         }
@@ -3543,7 +3543,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 8585216 {
+          if version != 8585216 {
             return false;
           }
         }
@@ -3568,11 +3568,11 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 8585216 {
+          if version == 8585216 {
             return false;
           }
         }
-        if browsers.ie.is_some() || browsers.samsung.is_some() {
+        if browsers.ie.is_some() && browsers.samsung.is_some() {
           return false;
         }
       }
@@ -3583,12 +3583,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5832704 {
+          if version >= 5832704 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 8585216 {
+          if version > 8585216 {
             return false;
           }
         }
@@ -3608,12 +3608,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 983040 {
+          if version <= 983040 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 5832704 {
+          if version != 5832704 {
             return false;
           }
         }
@@ -3638,15 +3638,15 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 8847360 {
+          if version > 8847360 {
             return false;
           }
         }
         if browsers.firefox.is_some()
-          || browsers.ie.is_some()
+          && browsers.ie.is_some()
           || browsers.ios_saf.is_some()
           || browsers.safari.is_some()
-          || browsers.samsung.is_some()
+          && browsers.samsung.is_some()
         {
           return false;
         }
@@ -3663,7 +3663,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 5308416 {
+          if version <= 5308416 {
             return false;
           }
         }
@@ -3678,7 +3678,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1638400 {
+          if version >= 1638400 {
             return false;
           }
         }
@@ -3698,7 +3698,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version != 5177344 {
             return false;
           }
         }
@@ -3708,12 +3708,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 3014656 {
+          if version == 3014656 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 852224 {
+          if version != 852224 {
             return false;
           }
         }
@@ -3723,12 +3723,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 524288 {
+          if version > 524288 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 4128768 {
+          if version <= 4128768 {
             return false;
           }
         }
@@ -3763,7 +3763,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 1114624 {
+          if version != 1114624 {
             return false;
           }
         }
@@ -3788,12 +3788,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version != 262144 {
             return false;
           }
         }
@@ -3835,17 +3835,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 6881280 {
+          if version <= 6881280 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7208960 {
+          if version >= 7208960 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4718592 {
+          if version <= 4718592 {
             return false;
           }
         }
@@ -3875,12 +3875,12 @@ impl Feature {
       }
       Feature::EmUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 1179648 {
+          if version >= 1179648 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version >= 786432 {
             return false;
           }
         }
@@ -3900,7 +3900,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 65536 {
+          if version <= 65536 {
             return false;
           }
         }
@@ -3910,12 +3910,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 65536 {
+          if version > 65536 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 65536 {
+          if version >= 65536 {
             return false;
           }
         }
@@ -3931,7 +3931,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version <= 786432 {
             return false;
           }
         }
@@ -3973,22 +3973,22 @@ impl Feature {
       }
       Feature::IcUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 6946816 {
+          if version != 6946816 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 6946816 {
+          if version > 6946816 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 6356992 {
+          if version != 6356992 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4718592 {
+          if version <= 4718592 {
             return false;
           }
         }
@@ -3998,7 +3998,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 984064 {
+          if version >= 984064 {
             return false;
           }
         }
@@ -4018,7 +4018,7 @@ impl Feature {
       }
       Feature::LhUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 7143424 {
+          if version == 7143424 {
             return false;
           }
         }
@@ -4028,7 +4028,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7864320 {
+          if version == 7864320 {
             return false;
           }
         }
@@ -4053,7 +4053,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 7143424 {
+          if version > 7143424 {
             return false;
           }
         }
@@ -4063,12 +4063,12 @@ impl Feature {
       }
       Feature::RcapUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 7733248 {
+          if version == 7733248 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 7733248 {
+          if version > 7733248 {
             return false;
           }
         }
@@ -4078,7 +4078,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 1114624 {
+          if version != 1114624 {
             return false;
           }
         }
@@ -4088,7 +4088,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1638400 {
+          if version >= 1638400 {
             return false;
           }
         }
@@ -4113,12 +4113,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4915200 {
+          if version != 4915200 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 1114624 {
+          if version <= 1114624 {
             return false;
           }
         }
@@ -4128,7 +4128,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1441792 {
+          if version > 1441792 {
             return false;
           }
         }
@@ -4148,17 +4148,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version != 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version >= 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 589824 {
+          if version > 589824 {
             return false;
           }
         }
@@ -4173,12 +4173,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 262144 {
+          if version == 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 65536 {
+          if version == 65536 {
             return false;
           }
         }
@@ -4190,7 +4190,7 @@ impl Feature {
       }
       Feature::RlhUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 7274496 {
+          if version >= 7274496 {
             return false;
           }
         }
@@ -4200,7 +4200,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 7864320 {
+          if version >= 7864320 {
             return false;
           }
         }
@@ -4215,7 +4215,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 1049600 {
+          if version > 1049600 {
             return false;
           }
         }
@@ -4254,7 +4254,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4784128 {
+          if version <= 4784128 {
             return false;
           }
         }
@@ -4274,7 +4274,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 7077888 {
+          if version >= 7077888 {
             return false;
           }
         }
@@ -4284,7 +4284,7 @@ impl Feature {
       }
       Feature::VhUnit | Feature::VwUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 1638400 {
+          if version == 1638400 {
             return false;
           }
         }
@@ -4314,7 +4314,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 393216 {
+          if version != 393216 {
             return false;
           }
         }
@@ -4324,7 +4324,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version != 263168 {
             return false;
           }
         }
@@ -4336,7 +4336,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 1048576 {
+          if version <= 1048576 {
             return false;
           }
         }
@@ -4351,12 +4351,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 458752 {
+          if version >= 458752 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 458752 {
+          if version > 458752 {
             return false;
           }
         }
@@ -4376,12 +4376,12 @@ impl Feature {
       }
       Feature::VminUnit => {
         if let Some(version) = browsers.chrome {
-          if version < 1703936 {
+          if version <= 1703936 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version > 786432 {
             return false;
           }
         }
@@ -4416,19 +4416,19 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version <= 263168 {
             return false;
           }
         }
       }
       Feature::ConicGradient | Feature::RepeatingConicGradient => {
         if let Some(version) = browsers.chrome {
-          if version < 4521984 {
+          if version > 4521984 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version <= 5177344 {
             return false;
           }
         }
@@ -4478,7 +4478,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version <= 262144 {
             return false;
           }
         }
@@ -4488,12 +4488,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 720896 {
+          if version <= 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327936 {
+          if version == 327936 {
             return false;
           }
         }
@@ -4508,14 +4508,14 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version == 263168 {
             return false;
           }
         }
       }
       Feature::RadialGradient => {
         if let Some(version) = browsers.chrome {
-          if version < 1179648 {
+          if version > 1179648 {
             return false;
           }
         }
@@ -4540,12 +4540,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327936 {
+          if version == 327936 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 327680 {
+          if version != 327680 {
             return false;
           }
         }
@@ -4562,12 +4562,12 @@ impl Feature {
       }
       Feature::RepeatingRadialGradient => {
         if let Some(version) = browsers.chrome {
-          if version < 1179648 {
+          if version <= 1179648 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version == 786432 {
             return false;
           }
         }
@@ -4577,12 +4577,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 655360 {
+          if version > 655360 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 786432 {
+          if version == 786432 {
             return false;
           }
         }
@@ -4602,7 +4602,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version != 263168 {
             return false;
           }
         }
@@ -4649,21 +4649,21 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 262656 {
+          if version <= 262656 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 65536 {
+          if version > 65536 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 196608 {
+          if version != 196608 {
             return false;
           }
         }
-        if browsers.firefox.is_some() || browsers.ie.is_some() {
+        if browsers.firefox.is_some() && browsers.ie.is_some() {
           return false;
         }
       }
@@ -4719,7 +4719,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version <= 263168 {
             return false;
           }
         }
@@ -4737,7 +4737,7 @@ impl Feature {
       | Feature::UpperLatinListStyleType
       | Feature::UpperRomanListStyleType => {
         if let Some(version) = browsers.chrome {
-          if version < 1179648 {
+          if version >= 1179648 {
             return false;
           }
         }
@@ -4747,27 +4747,27 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version == 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 524288 {
+          if version == 524288 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 655616 {
+          if version == 655616 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 65536 {
+          if version != 65536 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 65536 {
+          if version <= 65536 {
             return false;
           }
         }
@@ -4789,7 +4789,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5963776 {
+          if version == 5963776 {
             return false;
           }
         }
@@ -4799,12 +4799,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327936 {
+          if version > 327936 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 327680 {
+          if version > 327680 {
             return false;
           }
         }
@@ -4814,7 +4814,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version == 263168 {
             return false;
           }
         }
@@ -4838,7 +4838,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5963776 {
+          if version <= 5963776 {
             return false;
           }
         }
@@ -4848,7 +4848,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327680 {
+          if version == 327680 {
             return false;
           }
         }
@@ -4863,7 +4863,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version >= 263168 {
             return false;
           }
         }
@@ -4883,17 +4883,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 2162688 {
+          if version > 2162688 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 917504 {
+          if version <= 917504 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 327680 {
+          if version <= 327680 {
             return false;
           }
         }
@@ -4903,7 +4903,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 65536 {
+          if version == 65536 {
             return false;
           }
         }
@@ -4918,7 +4918,7 @@ impl Feature {
       }
       Feature::CjkDecimalListStyleType => {
         if let Some(version) = browsers.chrome {
-          if version < 5963776 {
+          if version >= 5963776 {
             return false;
           }
         }
@@ -4933,12 +4933,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4194304 {
+          if version >= 4194304 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 983040 {
+          if version > 983040 {
             return false;
           }
         }
@@ -4963,7 +4963,7 @@ impl Feature {
       }
       Feature::DisclosureClosedListStyleType | Feature::DisclosureOpenListStyleType => {
         if let Some(version) = browsers.chrome {
-          if version < 5832704 {
+          if version == 5832704 {
             return false;
           }
         }
@@ -4973,22 +4973,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 2162688 {
+          if version >= 2162688 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 4128768 {
+          if version > 4128768 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 983040 {
+          if version <= 983040 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 983040 {
+          if version >= 983040 {
             return false;
           }
         }
@@ -5021,7 +5021,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version >= 262144 {
             return false;
           }
         }
@@ -5041,7 +5041,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 1048576 {
+          if version != 1048576 {
             return false;
           }
         }
@@ -5087,7 +5087,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 65536 {
+          if version <= 65536 {
             return false;
           }
         }
@@ -5111,7 +5111,7 @@ impl Feature {
       | Feature::KoreanHanjaFormalListStyleType
       | Feature::KoreanHanjaInformalListStyleType => {
         if let Some(version) = browsers.chrome {
-          if version < 2949120 {
+          if version != 2949120 {
             return false;
           }
         }
@@ -5121,17 +5121,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 1835008 {
+          if version >= 1835008 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2097152 {
+          if version > 2097152 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 983040 {
+          if version <= 983040 {
             return false;
           }
         }
@@ -5141,7 +5141,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 327680 {
+          if version >= 327680 {
             return false;
           }
         }
@@ -5166,12 +5166,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 2162688 {
+          if version >= 2162688 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 917504 {
+          if version == 917504 {
             return false;
           }
         }
@@ -5206,17 +5206,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 786432 {
+          if version >= 786432 {
             return false;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version >= 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 524288 {
+          if version > 524288 {
             return false;
           }
         }
@@ -5251,12 +5251,12 @@ impl Feature {
       | Feature::TradChineseFormalListStyleType
       | Feature::TradChineseInformalListStyleType => {
         if let Some(version) = browsers.chrome {
-          if version < 2949120 {
+          if version <= 2949120 {
             return false;
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version == 5177344 {
             return false;
           }
         }
@@ -5266,7 +5266,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2097152 {
+          if version <= 2097152 {
             return false;
           }
         }
@@ -5301,7 +5301,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version < 5177344 {
+          if version >= 5177344 {
             return false;
           }
         }
@@ -5316,7 +5316,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 917760 {
+          if version == 917760 {
             return false;
           }
         }
@@ -5326,7 +5326,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 786432 {
+          if version != 786432 {
             return false;
           }
         }
@@ -5359,7 +5359,7 @@ impl Feature {
       }
       Feature::AnchorSizeSize => {
         if let Some(version) = browsers.chrome {
-          if version < 8192000 {
+          if version == 8192000 {
             return false;
           }
         }
@@ -5369,17 +5369,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 5439488 {
+          if version == 5439488 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 1703936 {
+          if version != 1703936 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 1703936 {
+          if version != 1703936 {
             return false;
           }
         }
@@ -5389,7 +5389,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 8192000 {
+          if version == 8192000 {
             return false;
           }
         }
@@ -5414,12 +5414,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 917504 {
+          if version <= 917504 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 458752 {
+          if version <= 458752 {
             return false;
           }
         }
@@ -5429,7 +5429,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 66816 {
+          if version >= 66816 {
             return false;
           }
         }
@@ -5444,7 +5444,7 @@ impl Feature {
       }
       Feature::IsAnimatableSize => {
         if let Some(version) = browsers.chrome {
-          if version < 1703936 {
+          if version <= 1703936 {
             return false;
           }
         }
@@ -5454,12 +5454,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 1048576 {
+          if version >= 1048576 {
             return false;
           }
         }
         if let Some(version) = browsers.ie {
-          if version < 720896 {
+          if version == 720896 {
             return false;
           }
         }
@@ -5469,7 +5469,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 458752 {
+          if version >= 458752 {
             return false;
           }
         }
@@ -5479,7 +5479,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 66816 {
+          if version > 66816 {
             return false;
           }
         }
@@ -5491,7 +5491,7 @@ impl Feature {
       }
       Feature::MaxContentSize => {
         if let Some(version) = browsers.chrome {
-          if version < 1638400 {
+          if version == 1638400 {
             return false;
           }
         }
@@ -5501,7 +5501,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version > 262144 {
             return false;
           }
         }
@@ -5516,17 +5516,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 720896 {
+          if version == 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 66816 {
+          if version > 66816 {
             return false;
           }
         }
         if let Some(version) = browsers.android {
-          if version < 263168 {
+          if version != 263168 {
             return false;
           }
         }
@@ -5546,22 +5546,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version != 262144 {
             return false;
           }
         }
         if let Some(version) = browsers.opera {
-          if version < 2162688 {
+          if version > 2162688 {
             return false;
           }
         }
         if let Some(version) = browsers.safari {
-          if version < 720896 {
+          if version <= 720896 {
             return false;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version < 720896 {
+          if version == 720896 {
             return false;
           }
         }
@@ -5596,14 +5596,14 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version < 9043968 {
+          if version <= 9043968 {
             return false;
           }
         }
         if browsers.firefox.is_some()
           || browsers.ie.is_some()
           || browsers.ios_saf.is_some()
-          || browsers.safari.is_some()
+          && browsers.safari.is_some()
           || browsers.samsung.is_some()
         {
           return false;
@@ -5611,17 +5611,17 @@ impl Feature {
       }
       Feature::MozAvailableSize => {
         if let Some(version) = browsers.firefox {
-          if version < 262144 {
+          if version >= 262144 {
             return false;
           }
         }
         if browsers.android.is_some()
           || browsers.chrome.is_some()
           || browsers.edge.is_some()
-          || browsers.ie.is_some()
+          && browsers.ie.is_some()
           || browsers.ios_saf.is_some()
           || browsers.opera.is_some()
-          || browsers.safari.is_some()
+          && browsers.safari.is_some()
           || browsers.samsung.is_some()
         {
           return false;
@@ -5639,7 +5639,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version < 327680 {
+          if version <= 327680 {
             return false;
           }
         }
@@ -5668,9 +5668,9 @@ impl Feature {
           || browsers.chrome.is_some()
           || browsers.edge.is_some()
           || browsers.firefox.is_some()
-          || browsers.ie.is_some()
+          && browsers.ie.is_some()
           || browsers.opera.is_some()
-          || browsers.samsung.is_some()
+          && browsers.samsung.is_some()
         {
           return false;
         }
