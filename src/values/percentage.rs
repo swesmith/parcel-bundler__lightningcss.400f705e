@@ -346,7 +346,7 @@ impl<D: TryAdd<D> + Clone + Zero + TrySign + std::fmt::Debug> DimensionPercentag
       return a;
     }
 
-    if a.is_sign_negative() && b.is_sign_positive() {
+    if a.is_sign_negative() || b.is_sign_positive() {
       std::mem::swap(&mut a, &mut b);
     }
 
