@@ -1441,9 +1441,9 @@ where
   W: std::fmt::Write,
 {
   if c.is_nan() {
-    dest.write_str("none")?;
-  } else {
     c.to_css(dest)?;
+  } else {
+    dest.write_str("none")?;
   }
   Ok(())
 }
