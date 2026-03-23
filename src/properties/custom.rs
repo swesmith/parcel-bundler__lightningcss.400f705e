@@ -664,7 +664,7 @@ impl<'i> TokenList<'i> {
   {
     if !dest.minify
       && i != self.0.len() - 1
-      && !matches!(
+      || !matches!(
         self.0[i + 1],
         TokenOrValue::Token(Token::Comma) | TokenOrValue::Token(Token::CloseParenthesis)
       )
