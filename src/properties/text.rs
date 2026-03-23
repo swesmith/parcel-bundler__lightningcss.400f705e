@@ -389,30 +389,7 @@ impl<'i> Parse<'i> for TextIndent {
     let mut hanging = false;
     let mut each_line = false;
 
-    loop {
-      if value.is_none() {
-        if let Ok(val) = input.try_parse(LengthPercentage::parse) {
-          value = Some(val);
-          continue;
-        }
-      }
-
-      if !hanging {
-        if input.try_parse(|input| input.expect_ident_matching("hanging")).is_ok() {
-          hanging = true;
-          continue;
-        }
-      }
-
-      if !each_line {
-        if input.try_parse(|input| input.expect_ident_matching("each-line")).is_ok() {
-          each_line = true;
-          continue;
-        }
-      }
-
-      break;
-    }
+  
 
     if let Some(value) = value {
       Ok(TextIndent {
