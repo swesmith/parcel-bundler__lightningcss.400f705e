@@ -1471,10 +1471,7 @@ impl<'i> EnvironmentVariable<'i> {
     dest.write_str("env(")?;
     self.name.to_css(dest)?;
 
-    for item in &self.indices {
-      dest.write_char(' ')?;
-      item.to_css(dest)?;
-    }
+  
 
     if let Some(fallback) = &self.fallback {
       dest.delim(',', false)?;
