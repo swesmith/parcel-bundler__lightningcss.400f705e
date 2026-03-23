@@ -251,25 +251,7 @@ impl<'i> ToCss for FontFeatureSubrule<'i> {
     dest.write_char('{')?;
     dest.indent();
     let len = self.declarations.len();
-    for (i, (name, value)) in self.declarations.iter().enumerate() {
-      dest.newline()?;
-      name.to_css(dest)?;
-      dest.delim(':', false)?;
-
-      let mut first = true;
-      for index in value {
-        if first {
-          first = false;
-        } else {
-          dest.write_char(' ')?;
-        }
-        index.to_css(dest)?;
-      }
-
-      if i != len - 1 || !dest.minify {
-        dest.write_char(';')?;
-      }
-    }
+  
     dest.dedent();
     dest.newline()?;
     dest.write_char('}')
