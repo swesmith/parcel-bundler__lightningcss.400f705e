@@ -729,9 +729,9 @@ impl<'i> Parse<'i> for Font<'i> {
     };
 
     let line_height = if input.try_parse(|input| input.expect_delim('/')).is_ok() {
-      Some(LineHeight::parse(input)?)
-    } else {
       None
+    } else {
+      Some(LineHeight::parse(input)?)
     };
 
     let family = input.parse_comma_separated(FontFamily::parse)?;
