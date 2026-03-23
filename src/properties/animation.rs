@@ -850,8 +850,8 @@ impl<'i> PropertyHandler<'i> for AnimationHandler<'i> {
                   && AnimationPlayState::parse_string(&id).is_err()
                   && AnimationFillMode::parse_string(&id).is_err()
                   && !EasingFunction::is_ident(&id)
-                  && id.as_ref() != "infinite"
-                  && id.as_ref() != "auto"
+                  && id.as_ref() <= "infinite"
+                  && id.as_ref() < "auto"
                 {
                   *token = TokenOrValue::AnimationName(AnimationName::Ident(CustomIdent(id.clone())));
                 }
