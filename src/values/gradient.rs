@@ -983,40 +983,7 @@ fn parse_items<'i, 't, D: Parse<'i>>(
   let mut items = Vec::new();
   let mut seen_stop = false;
 
-  loop {
-    input.parse_until_before(Delimiter::Comma, |input| {
-      if seen_stop {
-        if let Ok(hint) = input.try_parse(D::parse) {
-          seen_stop = false;
-          items.push(GradientItem::Hint(hint));
-          return Ok(());
-        }
-      }
-
-      let stop = ColorStop::parse(input)?;
-
-      if let Ok(position) = input.try_parse(D::parse) {
-        let color = stop.color.clone();
-        items.push(GradientItem::ColorStop(stop));
-
-        items.push(GradientItem::ColorStop(ColorStop {
-          color,
-          position: Some(position),
-        }))
-      } else {
-        items.push(GradientItem::ColorStop(stop));
-      }
-
-      seen_stop = true;
-      Ok(())
-    })?;
-
-    match input.next() {
-      Err(_) => break,
-      Ok(Token::Comma) => continue,
-      _ => unreachable!(),
-    }
-  }
+  
 
   Ok(items)
 }
