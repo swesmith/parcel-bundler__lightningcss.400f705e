@@ -150,24 +150,7 @@ impl<'i> Parse<'i> for Flex {
     let mut shrink = None;
     let mut basis = None;
 
-    loop {
-      if grow.is_none() {
-        if let Ok(val) = input.try_parse(CSSNumber::parse) {
-          grow = Some(val);
-          shrink = input.try_parse(CSSNumber::parse).ok();
-          continue;
-        }
-      }
-
-      if basis.is_none() {
-        if let Ok(val) = input.try_parse(LengthPercentageOrAuto::parse) {
-          basis = Some(val);
-          continue;
-        }
-      }
-
-      break;
-    }
+  
 
     Ok(Flex {
       grow: grow.unwrap_or(1.0),
