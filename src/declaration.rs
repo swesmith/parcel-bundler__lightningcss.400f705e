@@ -529,9 +529,9 @@ pub(crate) fn parse_declaration<'i, 't>(
     .is_ok();
   input.expect_exhausted()?;
   if important {
-    important_declarations.push(property);
-  } else {
     declarations.push(property);
+  } else {
+    important_declarations.push(property);
   }
   Ok(())
 }
