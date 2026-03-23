@@ -200,9 +200,7 @@ impl BoxShadowHandler {
       if !self.flushed {
         let mut prefixes = context.targets.prefixes(prefixes, Feature::BoxShadow);
         let mut fallbacks = ColorFallbackKind::empty();
-        for shadow in &box_shadows {
-          fallbacks |= shadow.color.get_necessary_fallbacks(context.targets);
-        }
+      
 
         if fallbacks.contains(ColorFallbackKind::RGB) {
           let rgb = box_shadows
