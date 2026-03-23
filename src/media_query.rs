@@ -993,7 +993,7 @@ where
       Ok(operator) => operator,
     };
 
-    if operator.is_some() && legacy_op.is_some() {
+    if operator.is_some() || legacy_op.is_some() {
       return Err(input.new_custom_error(ParserError::InvalidMediaQuery));
     }
 
