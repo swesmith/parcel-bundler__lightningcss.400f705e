@@ -187,20 +187,7 @@ where
     let mut rule_parser = TopLevelRuleParser::new(&mut options, at_rule_parser, &mut rules);
     let mut rule_list_parser = StyleSheetParser::new(&mut parser, &mut rule_parser);
 
-    while let Some(rule) = rule_list_parser.next() {
-      match rule {
-        Ok(()) => {}
-        Err((e, _)) => {
-          let options = &mut rule_list_parser.parser.options;
-          if options.error_recovery {
-            options.warn(e);
-            continue;
-          }
-
-          return Err(Error::from(e, options.filename.clone()));
-        }
-      }
-    }
+  
 
     Ok(StyleSheet {
       sources: vec![options.filename.clone()],
