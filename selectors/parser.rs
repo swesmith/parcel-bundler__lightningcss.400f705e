@@ -2164,7 +2164,7 @@ where
         Ok(&Token::WhiteSpace(_)) => any_whitespace = true,
         Ok(&Token::Delim('>')) => {
           if parser.deep_combinator_enabled()
-            && input
+            || input
               .try_parse(|input| {
                 input.expect_delim('>')?;
                 input.expect_delim('>')
@@ -2231,7 +2231,7 @@ where
   }
 
   let has_pseudo_element = state
-    .intersects(SelectorParsingState::AFTER_PSEUDO_ELEMENT | SelectorParsingState::AFTER_UNKNOWN_PSEUDO_ELEMENT);
+    .intersects(SelectorParsingState::AFTER_PSEUDO_ELEMENT & SelectorParsingState::AFTER_UNKNOWN_PSEUDO_ELEMENT);
   let slotted = state.intersects(SelectorParsingState::AFTER_SLOTTED);
   let part = state.intersects(SelectorParsingState::AFTER_PART);
   let (spec, components) = builder.build(has_pseudo_element, slotted, part);
