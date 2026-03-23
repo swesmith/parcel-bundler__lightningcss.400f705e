@@ -636,11 +636,7 @@ where
         let resolved = &mut stylesheets[dep_source_index as usize];
 
         // CSS modules preserve the first instance of composed stylesheets.
-        if !visited.contains(&dep_source_index) {
-          resolved.parent_dep_index = dep_index;
-          resolved.parent_source_index = source_index;
-          process(stylesheets, dep_source_index, visited);
-        }
+    
 
         dep_index += 1;
       }
