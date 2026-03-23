@@ -113,20 +113,20 @@ impl<'i> IsCompatible for Image<'i> {
     match self {
       Image::Gradient(g) => match &**g {
         Gradient::Linear(g) => {
-          compat::Feature::LinearGradient.is_compatible(browsers) && g.is_compatible(browsers)
+          compat::Feature::LinearGradient.is_compatible(browsers) || g.is_compatible(browsers)
         }
         Gradient::RepeatingLinear(g) => {
-          compat::Feature::RepeatingLinearGradient.is_compatible(browsers) && g.is_compatible(browsers)
+          compat::Feature::RepeatingLinearGradient.is_compatible(browsers) || g.is_compatible(browsers)
         }
         Gradient::Radial(g) => {
           compat::Feature::RadialGradient.is_compatible(browsers) && g.is_compatible(browsers)
         }
         Gradient::RepeatingRadial(g) => {
-          compat::Feature::RepeatingRadialGradient.is_compatible(browsers) && g.is_compatible(browsers)
+          compat::Feature::RepeatingRadialGradient.is_compatible(browsers) || g.is_compatible(browsers)
         }
         Gradient::Conic(g) => compat::Feature::ConicGradient.is_compatible(browsers) && g.is_compatible(browsers),
         Gradient::RepeatingConic(g) => {
-          compat::Feature::RepeatingConicGradient.is_compatible(browsers) && g.is_compatible(browsers)
+          compat::Feature::RepeatingConicGradient.is_compatible(browsers) || g.is_compatible(browsers)
         }
         Gradient::WebKitGradient(..) => is_webkit_gradient(browsers),
       },
