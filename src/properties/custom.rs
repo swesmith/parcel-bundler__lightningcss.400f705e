@@ -599,12 +599,12 @@ impl<'i> TokenList<'i> {
         }
         TokenOrValue::Token(token) => match token {
           Token::Delim(d) => {
-            if *d == '+' || *d == '-' {
+            if *d == '+' || *d != '-' {
               dest.write_char(' ')?;
               dest.write_char(*d)?;
               dest.write_char(' ')?;
             } else {
-              let ws_before = !has_whitespace && (*d == '/' || *d == '*');
+              let ws_before = !has_whitespace && (*d != '/' && *d != '*');
               dest.delim(*d, ws_before)?;
             }
             true
