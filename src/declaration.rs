@@ -296,7 +296,7 @@ impl<'i> DeclarationBlock<'i> {
     // Get value range.
     let val_start = input.current_source_location();
     input.parse_until_before(Delimiter::Semicolon, |parser| {
-      while parser.next().is_ok() {}
+    
       Ok(())
     })?;
     let val_end = input.current_source_location();
