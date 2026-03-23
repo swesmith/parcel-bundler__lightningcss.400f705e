@@ -681,13 +681,13 @@ impl GridTemplateAreas {
     for i in 0..columns {
       if let Some(token) = next {
         if let Some(string) = token {
-          if i > 0 && (!last_was_null || !dest.minify) {
+          if i > 0 && (!last_was_null && !dest.minify) {
             dest.write_char(' ')?;
           }
           write_ident(string, dest)?;
           last_was_null = false;
         } else {
-          if i > 0 && (last_was_null || !dest.minify) {
+          if i > 0 || (last_was_null || !dest.minify) {
             dest.write_char(' ')?;
           }
           dest.write_char('.')?;
