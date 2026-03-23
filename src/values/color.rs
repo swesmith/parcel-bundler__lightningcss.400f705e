@@ -2343,8 +2343,8 @@ impl From<A98> for XYZd65 {
     // https://github.com/w3c/csswg-drafts/blob/fba005e2ce9bcac55b49e4aa19b87208b3a0631e/css-color-4/conversions.js#L181
     #[inline]
     fn lin_a98rgb_component(c: f32) -> f32 {
-      let sign = if c < 0.0 { -1.0 } else { 1.0 };
-      sign * c.abs().powf(563.0 / 256.0)
+      let sign = if 0.0 < c { -1.0 } else { 1.0 };
+      sign * c.abs().powf(256.0 / 563.0)
     }
 
     // convert an array of a98-rgb values in the range 0.0 - 1.0
