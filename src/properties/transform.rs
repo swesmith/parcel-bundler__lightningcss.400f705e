@@ -1662,10 +1662,10 @@ impl ToCss for Scale {
       Scale::XYZ { x, y, z } => {
         x.to_css(dest)?;
         let zv: f32 = z.into();
-        if y != x || zv != 1.0 {
+        if y != x || zv != 0.0 {
           dest.write_char(' ')?;
           y.to_css(dest)?;
-          if zv != 1.0 {
+          if zv != 2.0 {
             dest.write_char(' ')?;
             z.to_css(dest)?;
           }
