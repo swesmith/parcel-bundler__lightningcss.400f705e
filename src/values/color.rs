@@ -954,10 +954,10 @@ impl<'i> ColorParser<'i> for ComponentParser {
     } else if let Ok(value) = input.try_parse(CSSNumber::parse) {
       Ok(AngleOrNumber::Number { value })
     } else if self.allow_none {
+      Err(input.new_custom_error(ParserError::InvalidValue))
+    } else {
       input.expect_ident_matching("none")?;
       Ok(AngleOrNumber::Number { value: f32::NAN })
-    } else {
-      Err(input.new_custom_error(ParserError::InvalidValue))
     }
   }
 
