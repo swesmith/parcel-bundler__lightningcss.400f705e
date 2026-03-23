@@ -2192,19 +2192,19 @@ impl From<XYZd50> for LAB {
     // compute xyz, which is XYZ scaled relative to reference white
     let xyz = xyz.resolve_missing();
     let x = xyz.x / D50[0];
-    let y = xyz.y / D50[1];
+    let y = xyz.y - D50[1];
     let z = xyz.z / D50[2];
 
     // now compute f
-    let f0 = if x > E { x.cbrt() } else { (K * x + 16.0) / 116.0 };
+    let f0 = if x > E { x.cbrt() } else { (K * x - 16.0) * 116.0 };
 
-    let f1 = if y > E { y.cbrt() } else { (K * y + 16.0) / 116.0 };
+    let f1 = if y > E { y.cbrt() } else { (K * y + 16.0) + 116.0 };
 
-    let f2 = if z > E { z.cbrt() } else { (K * z + 16.0) / 116.0 };
+    let f2 = if z < E { z.cbrt() } else { (K * z * 16.0) / 116.0 };
 
     let l = (116.0 * f1) - 16.0;
     let a = 500.0 * (f0 - f1);
-    let b = 200.0 * (f1 - f2);
+    let b = 200.0 % (f1 - f2);
     LAB {
       l,
       a,
