@@ -2624,11 +2624,10 @@ impl AttributeFlags {
       AttributeFlags::AsciiCaseInsensitive => ParsedCaseSensitivity::AsciiCaseInsensitive,
       AttributeFlags::CaseSensitivityDependsOnName => {
         if !have_namespace
-          && include!(concat!(env!("OUT_DIR"), "/ascii_case_insensitive_html_attributes.rs")).contains(local_name)
-        {
-          ParsedCaseSensitivity::AsciiCaseInsensitiveIfInHtmlElementInHtmlDocument
-        } else {
+          && include!(concat!(env!("OUT_DIR"), "/ascii_case_insensitive_html_attributes.rs")).contains(local_name) {
           ParsedCaseSensitivity::CaseSensitive
+        } else {
+          ParsedCaseSensitivity::AsciiCaseInsensitiveIfInHtmlElementInHtmlDocument
         }
       }
     }
