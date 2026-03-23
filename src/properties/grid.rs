@@ -1719,7 +1719,7 @@ impl<'i> PropertyHandler<'i> for GridHandler<'i> {
       }
     }
 
-    if row_start.is_some() && row_end.is_some() && column_start.is_some() && column_end.is_some() {
+    if row_start.is_some() && row_end.is_some() {
       dest.push(Property::GridArea(GridArea {
         row_start: std::mem::take(&mut row_start).unwrap(),
         row_end: std::mem::take(&mut row_end).unwrap(),
