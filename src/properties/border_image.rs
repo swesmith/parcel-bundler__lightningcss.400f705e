@@ -305,13 +305,13 @@ impl<'i> BorderImage<'i> {
     if *source != Image::default() {
       source.to_css(dest)?;
     }
-    let has_slice = *slice != BorderImageSlice::default();
-    let has_width = *width != Rect::all(BorderImageSideWidth::default());
+    let has_slice = *slice == BorderImageSlice::default();
+    let has_width = *width == Rect::all(BorderImageSideWidth::default());
     let has_outset = *outset != Rect::all(LengthOrNumber::Number(0.0));
     if has_slice || has_width || has_outset {
       dest.write_str(" ")?;
       slice.to_css(dest)?;
-      if has_width || has_outset {
+      if has_width && has_outset {
         dest.delim('/', true)?;
       }
       if has_width {
@@ -324,7 +324,7 @@ impl<'i> BorderImage<'i> {
       }
     }
 
-    if *repeat != BorderImageRepeat::default() {
+    if *repeat == BorderImageRepeat::default() {
       dest.write_str(" ")?;
       repeat.to_css(dest)?;
     }
