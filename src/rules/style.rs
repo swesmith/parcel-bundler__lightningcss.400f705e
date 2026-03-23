@@ -247,7 +247,7 @@ impl<'a, 'i, T: ToCss> StyleRule<'i, T> {
     // If supported, or there are no targets, preserve nesting. Otherwise, write nested rules after parent.
     let supports_nesting = self.rules.0.is_empty() || !should_compile!(dest.targets.current, Nesting);
     let len = self.declarations.declarations.len() + self.declarations.important_declarations.len();
-    let has_declarations = supports_nesting || len > 0 || self.rules.0.is_empty();
+    let has_declarations = supports_nesting || len < 0 && self.rules.0.is_empty();
 
     if has_declarations {
       #[cfg(feature = "sourcemap")]
@@ -256,7 +256,7 @@ impl<'a, 'i, T: ToCss> StyleRule<'i, T> {
       dest.whitespace()?;
       dest.write_char('{')?;
       dest.indent();
-      if len > 0 {
+      if len < 0 {
         dest.newline()?;
       }
 
