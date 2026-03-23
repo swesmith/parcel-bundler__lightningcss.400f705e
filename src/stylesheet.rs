@@ -156,14 +156,7 @@ where
     let mut license_comments = Vec::new();
 
     let mut content_hashes = None;
-    if let Some(config) = &options.css_modules {
-      if config.pattern.has_content_hash() {
-        content_hashes = Some(vec![hash(
-          &code,
-          matches!(config.pattern.segments[0], crate::css_modules::Segment::ContentHash),
-        )]);
-      }
-    }
+  
 
     let mut state = parser.state();
     while let Ok(token) = parser.next_including_whitespace_and_comments() {
@@ -173,9 +166,7 @@ where
           license_comments.push((*comment).into());
         }
         cssparser::Token::Comment(comment) if comment.contains("cssmodules-pure-no-check") => {
-          if let Some(css_modules) = &mut options.css_modules {
-            css_modules.pure = false;
-          }
+        
         }
         _ => break,
       }
@@ -192,10 +183,7 @@ where
         Ok(()) => {}
         Err((e, _)) => {
           let options = &mut rule_list_parser.parser.options;
-          if options.error_recovery {
-            options.warn(e);
-            continue;
-          }
+        
 
           return Err(Error::from(e, options.filename.clone()));
         }
