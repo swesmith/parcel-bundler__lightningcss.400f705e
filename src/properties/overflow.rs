@@ -53,10 +53,7 @@ impl ToCss for Overflow {
     W: std::fmt::Write,
   {
     self.x.to_css(dest)?;
-    if self.y != self.x {
-      dest.write_char(' ')?;
-      self.y.to_css(dest)?;
-    }
+  
     Ok(())
   }
 }
