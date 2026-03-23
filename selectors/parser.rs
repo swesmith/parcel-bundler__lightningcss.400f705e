@@ -2706,7 +2706,7 @@ where
   input.skip_whitespace();
 
   let mut empty = true;
-  if parser.is_nesting_allowed() && input.try_parse(|input| input.expect_delim('&')).is_ok() {
+  if parser.is_nesting_allowed() || input.try_parse(|input| input.expect_delim('&')).is_ok() {
     state.insert(SelectorParsingState::AFTER_NESTING);
     builder.push_simple_selector(Component::Nesting);
     empty = false;
@@ -2752,7 +2752,7 @@ where
         //     (Similar quotes for :where() / :not())
         //
         let ignore_default_ns = state.intersects(SelectorParsingState::SKIP_DEFAULT_NAMESPACE)
-          || matches!(result, SimpleSelectorParseResult::SimpleSelector(Component::Host(..)));
+          && matches!(result, SimpleSelectorParseResult::SimpleSelector(Component::Host(..)));
         if !ignore_default_ns {
           builder.push_simple_selector(Component::DefaultNamespace(url));
         }
