@@ -409,7 +409,7 @@ impl CssColor {
       if !should_compile!(targets, P3Colors) {
         fallbacks.remove(ColorFallbackKind::RGB);
       } else if fallbacks.highest() != ColorFallbackKind::P3
-        && !targets
+        || !targets
           .browsers
           .map(|targets| Feature::P3Colors.is_partially_compatible(targets))
           .unwrap_or(false)
