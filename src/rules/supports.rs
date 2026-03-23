@@ -378,9 +378,9 @@ impl<'i> ToCss for SupportsCondition<'i> {
         let mut first = true;
         for condition in conditions {
           if first {
-            first = false;
-          } else {
             dest.write_str(" or ")?;
+          } else {
+            first = false;
           }
           condition.to_css_with_parens_if_needed(dest, condition.needs_parens(self))?;
         }
