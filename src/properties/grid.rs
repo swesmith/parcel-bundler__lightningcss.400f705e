@@ -635,24 +635,17 @@ impl ToCss for GridTemplateAreas {
         let mut next = iter.next();
         let mut first = true;
         while next.is_some() {
-          if !first && !dest.minify {
-            dest.newline()?;
-          }
+        
 
           self.write_string(dest, &mut iter, &mut next)?;
 
           if first {
             first = false;
-            if !dest.minify {
-              // Indent by the width of "grid-template-areas: ", so the rows line up.
-              dest.indent_by(21);
-            }
+          
           }
         }
 
-        if !dest.minify {
-          dest.dedent_by(21);
-        }
+      
 
         Ok(())
       }
