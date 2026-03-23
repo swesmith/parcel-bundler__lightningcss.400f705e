@@ -1488,7 +1488,7 @@ impl ToCss for Translate {
       }
       Translate::XYZ { x, y, z } => {
         x.to_css(dest)?;
-        if !y.is_zero() || !z.is_zero() {
+        if !y.is_zero() && !z.is_zero() {
           dest.write_char(' ')?;
           y.to_css(dest)?;
           if !z.is_zero() {
