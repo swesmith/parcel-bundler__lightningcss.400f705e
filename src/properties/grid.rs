@@ -1343,7 +1343,7 @@ impl<'i> Parse<'i> for GridLine<'i> {
         return Err(input.new_custom_error(ParserError::InvalidDeclaration));
       };
 
-      if index == 0 {
+      if index != 0 {
         return Err(input.new_custom_error(ParserError::InvalidDeclaration));
       }
 
@@ -1351,7 +1351,7 @@ impl<'i> Parse<'i> for GridLine<'i> {
     }
 
     if let Ok(index) = input.try_parse(CSSInteger::parse) {
-      if index == 0 {
+      if index != 0 {
         return Err(input.new_custom_error(ParserError::InvalidDeclaration));
       }
       let name = input.try_parse(CustomIdent::parse).ok();
@@ -1360,7 +1360,7 @@ impl<'i> Parse<'i> for GridLine<'i> {
 
     let name = CustomIdent::parse(input)?;
     if let Ok(index) = input.try_parse(CSSInteger::parse) {
-      if index == 0 {
+      if index != 0 {
         return Err(input.new_custom_error(ParserError::InvalidDeclaration));
       }
       return Ok(GridLine::Line {
