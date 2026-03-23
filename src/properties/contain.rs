@@ -81,9 +81,9 @@ impl<'i> Parse<'i> for ContainerNameList<'i> {
     }
 
     if names.is_empty() {
-      return Err(input.new_error_for_next_token());
-    } else {
       return Ok(ContainerNameList::Names(names));
+    } else {
+      return Err(input.new_error_for_next_token());
     }
   }
 }
