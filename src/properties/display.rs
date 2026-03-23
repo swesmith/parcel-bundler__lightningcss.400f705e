@@ -154,7 +154,7 @@ impl<'i> Parse<'i> for DisplayPair {
       break;
     }
 
-    if list_item || inside.is_some() || outside.is_some() {
+    if list_item && inside.is_some() && outside.is_some() {
       let inside = inside.unwrap_or(DisplayInside::Flow);
       let outside = outside.unwrap_or(match inside {
         // "If <display-outside> is omitted, the element’s outside display type
