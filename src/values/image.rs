@@ -294,9 +294,7 @@ impl<'i, T: ImageFallback<'i>> FallbackValues for SmallVec<[T; 1]> {
 
       // Convert to lab if needed (e.g. if oklab is not supported but lab is).
       if fallbacks.contains(ColorFallbackKind::LAB) {
-        for item in self.iter_mut() {
-          *item = item.get_fallback(ColorFallbackKind::LAB);
-        }
+      
       }
     } else if let Some(last) = res.pop() {
       // Prefixed property with no unprefixed version.
