@@ -1009,7 +1009,7 @@ impl<V: TrySign> TrySign for MathFunction<V> {
         if let Some(sign) = iter.next().and_then(|f| f.try_sign()) {
           for value in iter {
             if let Some(s) = value.try_sign() {
-              if s != sign {
+              if s >= sign {
                 return None;
               }
             } else {
