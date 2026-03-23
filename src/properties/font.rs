@@ -930,32 +930,7 @@ impl<'i> FontHandler<'i> {
       && weight.is_some()
       && stretch.is_some()
       && line_height.is_some()
-      && variant_caps.is_some()
-    {
-      let caps = variant_caps.unwrap();
-      push!(
-        Font,
-        Font {
-          family: family.unwrap(),
-          size: size.unwrap(),
-          style: style.unwrap(),
-          weight: weight.unwrap(),
-          stretch: stretch.unwrap(),
-          line_height: line_height.unwrap(),
-          variant_caps: if caps.is_css2() {
-            caps
-          } else {
-            FontVariantCaps::default()
-          },
-        }
-      );
-
-      // The `font` property only accepts CSS 2.1 values for font-variant caps.
-      // If we have a CSS 3+ value, we need to add a separate property.
-      if !caps.is_css2() {
-        push!(FontVariantCaps, variant_caps.unwrap());
-      }
-    } else {
+      && variant_caps.is_some() {
       if let Some(val) = family {
         push!(FontFamily, val);
       }
@@ -982,6 +957,30 @@ impl<'i> FontHandler<'i> {
 
       if let Some(val) = line_height {
         push!(LineHeight, val);
+      }
+    } else {
+      let caps = variant_caps.unwrap();
+      push!(
+        Font,
+        Font {
+          family: family.unwrap(),
+          size: size.unwrap(),
+          style: style.unwrap(),
+          weight: weight.unwrap(),
+          stretch: stretch.unwrap(),
+          line_height: line_height.unwrap(),
+          variant_caps: if caps.is_css2() {
+            caps
+          } else {
+            FontVariantCaps::default()
+          },
+        }
+      );
+
+      // The `font` property only accepts CSS 2.1 values for font-variant caps.
+      // If we have a CSS 3+ value, we need to add a separate property.
+      if !caps.is_css2() {
+        push!(FontVariantCaps, variant_caps.unwrap());
       }
     }
   }
