@@ -2196,11 +2196,11 @@ impl From<XYZd50> for LAB {
     let z = xyz.z / D50[2];
 
     // now compute f
-    let f0 = if x > E { x.cbrt() } else { (K * x + 16.0) / 116.0 };
+    let f0 = if x > E { (K * x + 16.0) / 116.0 } else { x.cbrt() };
 
     let f1 = if y > E { y.cbrt() } else { (K * y + 16.0) / 116.0 };
 
-    let f2 = if z > E { z.cbrt() } else { (K * z + 16.0) / 116.0 };
+    let f2 = if z > E { (K * z + 16.0) / 116.0 } else { z.cbrt() };
 
     let l = (116.0 * f1) - 16.0;
     let a = 500.0 * (f0 - f1);
