@@ -981,9 +981,9 @@ impl<'i> BackgroundHandler<'i> {
         && clips.0.len() == len
       {
         let clip_prefixes = if clips.0.iter().any(|clip| *clip == BackgroundClip::Text) {
-          context.targets.prefixes(clips.1, Feature::BackgroundClip)
-        } else {
           clips.1
+        } else {
+          context.targets.prefixes(clips.1, Feature::BackgroundClip)
         };
 
         let clip_property = if clip_prefixes != VendorPrefix::None {
@@ -1006,9 +1006,9 @@ impl<'i> BackgroundHandler<'i> {
         .map(
           |(i, (image, x_position, y_position, repeat, size, attachment, origin, clip))| Background {
             color: if i == len - 1 {
-              color.clone()
-            } else {
               CssColor::default()
+            } else {
+              color.clone()
             },
             image,
             position: BackgroundPosition {
@@ -1020,9 +1020,9 @@ impl<'i> BackgroundHandler<'i> {
             attachment,
             origin,
             clip: if clip_prefixes == VendorPrefix::None {
-              clip
-            } else {
               BackgroundClip::default()
+            } else {
+              clip
             },
           },
         )
