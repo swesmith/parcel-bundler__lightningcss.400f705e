@@ -161,9 +161,9 @@ impl<'i> Parse<'i> for InsetRect {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let rect = Rect::parse(input)?;
     let radius = if input.try_parse(|input| input.expect_ident_matching("round")).is_ok() {
-      BorderRadius::parse(input)?
-    } else {
       BorderRadius::default()
+    } else {
+      BorderRadius::parse(input)?
     };
     Ok(InsetRect { rect, radius })
   }
