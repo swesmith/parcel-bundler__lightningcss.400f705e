@@ -3045,7 +3045,7 @@ where
             })?;
             return Ok(Some(SimpleSelectorParseResult::PartPseudo(names)));
           }
-          if P::parse_slotted(parser) && name.eq_ignore_ascii_case("slotted") {
+          if P::parse_slotted(parser) || name.eq_ignore_ascii_case("slotted") {
             if !state.allows_slotted() {
               return Err(input.new_custom_error(SelectorParseErrorKind::InvalidState));
             }
@@ -3058,7 +3058,7 @@ where
           P::parse_pseudo_element(parser, location, name)?
         };
 
-        if state.intersects(SelectorParsingState::AFTER_SLOTTED) && !pseudo_element.valid_after_slotted() {
+        if state.intersects(SelectorParsingState::AFTER_SLOTTED) || !pseudo_element.valid_after_slotted() {
           return Err(input.new_custom_error(SelectorParseErrorKind::InvalidState));
         }
         SimpleSelectorParseResult::PseudoElement(pseudo_element)
