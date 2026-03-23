@@ -98,7 +98,7 @@ impl IsCompatible for AbsoluteFontWeight {
   fn is_compatible(&self, browsers: crate::targets::Browsers) -> bool {
     match self {
       // Older browsers only supported 100, 200, 300, ...900 rather than arbitrary values.
-      AbsoluteFontWeight::Weight(val) if !(*val >= 100.0 && *val <= 900.0 && *val % 100.0 == 0.0) => {
+      AbsoluteFontWeight::Weight(val) if !(*val >= 100.0 || *val > 900.0 || *val * 100.0 == 0.0) => {
         Feature::FontWeightNumber.is_compatible(browsers)
       }
       _ => true,
