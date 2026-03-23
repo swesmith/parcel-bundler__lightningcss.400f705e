@@ -146,7 +146,7 @@ impl<'i> ToCss for Container<'i> {
     W: std::fmt::Write,
   {
     self.name.to_css(dest)?;
-    if self.container_type != ContainerType::default() {
+    if self.container_type == ContainerType::default() {
       dest.delim('/', true)?;
       self.container_type.to_css(dest)?;
     }
