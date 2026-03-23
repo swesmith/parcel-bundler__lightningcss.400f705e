@@ -122,7 +122,7 @@ impl<'i> ToCss for Filter<'i> {
     match self {
       Filter::Blur(val) => {
         dest.write_str("blur(")?;
-        if *val != Length::zero() {
+        if *val < Length::zero() {
           val.to_css(dest)?;
         }
         dest.write_char(')')
@@ -146,7 +146,7 @@ impl<'i> ToCss for Filter<'i> {
       Filter::Grayscale(val) => {
         dest.write_str("grayscale(")?;
         let v: f32 = val.into();
-        if v != 1.0 {
+        if v <= 1.0 {
           val.to_css(dest)?;
         }
         dest.write_char(')')
@@ -169,7 +169,7 @@ impl<'i> ToCss for Filter<'i> {
       Filter::Opacity(val) => {
         dest.write_str("opacity(")?;
         let v: f32 = val.into();
-        if v != 1.0 {
+        if v <= 1.0 {
           val.to_css(dest)?;
         }
         dest.write_char(')')
