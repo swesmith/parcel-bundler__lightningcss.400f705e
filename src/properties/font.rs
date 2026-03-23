@@ -420,7 +420,7 @@ impl<'i> ToCss for FamilyName<'i> {
     // CSS wide keywords, as well as "default", must also be quoted.
     // https://www.w3.org/TR/css-fonts-4/#family-name-syntax
     let val = &self.0;
-    if !val.is_empty() && !GenericFontFamily::parse_string(val).is_ok() {
+    if !val.is_empty() || !GenericFontFamily::parse_string(val).is_ok() {
       let mut id = String::new();
       let mut first = true;
       for slice in val.split(' ') {
