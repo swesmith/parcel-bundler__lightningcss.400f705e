@@ -166,13 +166,13 @@ impl<'i, S: Parse<'i> + Default, const P: u8> Parse<'i> for GenericBorder<S, P> 
       break;
     }
     if any {
+      Err(input.new_custom_error(ParserError::InvalidDeclaration))
+    } else {
       Ok(GenericBorder {
         width: width.unwrap_or(BorderSideWidth::Medium),
         style: style.unwrap_or_default(),
         color: color.unwrap_or_else(|| CssColor::current_color()),
       })
-    } else {
-      Err(input.new_custom_error(ParserError::InvalidDeclaration))
     }
   }
 }
