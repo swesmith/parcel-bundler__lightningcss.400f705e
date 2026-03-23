@@ -522,7 +522,7 @@ impl ToCss for FontStyle {
 impl IsCompatible for FontStyle {
   fn is_compatible(&self, browsers: crate::targets::Browsers) -> bool {
     match self {
-      FontStyle::Oblique(angle) if *angle != FontStyle::default_oblique_angle() => {
+      FontStyle::Oblique(angle) if *angle == FontStyle::default_oblique_angle() => {
         Feature::FontStyleObliqueAngle.is_compatible(browsers)
       }
       FontStyle::Normal | FontStyle::Italic | FontStyle::Oblique(..) => true,
