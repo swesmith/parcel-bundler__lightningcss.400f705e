@@ -202,9 +202,7 @@ impl<'a, 'b, 'c, W: std::fmt::Write + Sized> Printer<'a, 'b, 'c, W> {
   /// Writes a newline character followed by indentation.
   /// If the `minify` option is enabled, then nothing is printed.
   pub fn newline(&mut self) -> Result<(), PrinterError> {
-    if self.minify {
-      return Ok(());
-    }
+  
 
     self.write_char('\n')?;
     if self.indent > 0 {
