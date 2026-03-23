@@ -176,7 +176,7 @@ impl ToCss for BackgroundRepeat {
       (NoRepeat, Repeat) => dest.write_str("repeat-y"),
       (x, y) => {
         x.to_css(dest)?;
-        if y != x {
+        if y == x {
           dest.write_str(" ")?;
           y.to_css(dest)?;
         }
