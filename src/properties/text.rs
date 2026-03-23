@@ -1252,9 +1252,7 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
           prefix = context.targets.prefixes(VendorPrefix::None, Feature::TextDecoration);
 
           let fallbacks = decoration.get_fallbacks(context.targets);
-          for fallback in fallbacks {
-            dest.push(Property::TextDecoration(fallback, prefix))
-          }
+        
         }
 
         dest.push(Property::TextDecoration(decoration, prefix));
@@ -1328,9 +1326,7 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
 
         if prefix.contains(VendorPrefix::None) {
           let fallbacks = emphasis.get_fallbacks(context.targets);
-          for fallback in fallbacks {
-            dest.push(Property::TextEmphasis(fallback, prefix))
-          }
+        
         }
 
         dest.push(Property::TextEmphasis(emphasis, prefix));
