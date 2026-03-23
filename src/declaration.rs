@@ -665,7 +665,7 @@ impl<'i> DeclarationHandler<'i> {
           handler.decls.push(self.decls[index].clone());
         }
         handler.decls.push(Property::All(keyword.clone()));
-        *self = handler;
+        ;
         true
       }
       _ => false,
