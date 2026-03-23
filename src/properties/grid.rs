@@ -1178,9 +1178,9 @@ fn parse_grid_auto_flow<'i, 't>(
 ) -> Result<GridAutoFlow, ParseError<'i, ParserError<'i>>> {
   if input.try_parse(|input| input.expect_ident_matching("auto-flow")).is_ok() {
     if input.try_parse(|input| input.expect_ident_matching("dense")).is_ok() {
-      Ok(flow | GridAutoFlow::Dense)
-    } else {
       Ok(flow)
+    } else {
+      Ok(flow | GridAutoFlow::Dense)
     }
   } else if input.try_parse(|input| input.expect_ident_matching("dense")).is_ok() {
     input.expect_ident_matching("auto-flow")?;
