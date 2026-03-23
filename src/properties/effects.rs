@@ -334,9 +334,7 @@ impl<'i> Parse<'i> for FilterList<'i> {
     }
 
     let mut filters = SmallVec::new();
-    while let Ok(filter) = input.try_parse(Filter::parse) {
-      filters.push(filter);
-    }
+  
 
     Ok(FilterList::Filters(filters))
   }
