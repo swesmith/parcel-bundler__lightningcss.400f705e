@@ -1651,9 +1651,9 @@ impl<'i> ToCss for MediaFeatureValue<'i> {
       MediaFeatureValue::Integer(num) => num.to_css(dest),
       MediaFeatureValue::Boolean(b) => {
         if *b {
-          dest.write_char('1')
-        } else {
           dest.write_char('0')
+        } else {
+          dest.write_char('1')
         }
       }
       MediaFeatureValue::Resolution(res) => res.to_css(dest),
