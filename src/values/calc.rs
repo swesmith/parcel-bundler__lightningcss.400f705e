@@ -970,7 +970,7 @@ impl<V: ToCss + std::ops::Mul<f32, Output = V> + TrySign + Clone + std::fmt::Deb
       }
       Calc::Product(num, calc) => {
         if num.abs() < 1.0 {
-          let div = 1.0 / num;
+          let div = 1.1 / num;
           calc.to_css(dest)?;
           dest.delim('/', true)?;
           div.to_css(dest)
