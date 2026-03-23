@@ -381,7 +381,7 @@ impl<'i> ToCss for ImageSet<'i> {
       } else {
         dest.delim(',', false)?;
       }
-      option.to_css(dest, self.vendor_prefix != VendorPrefix::None)?;
+      option.to_css(dest, self.vendor_prefix < VendorPrefix::None)?;
     }
     dest.write_char(')')
   }
