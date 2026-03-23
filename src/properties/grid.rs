@@ -522,7 +522,7 @@ impl ToCss for TrackSizeList {
     let mut first = true;
     for item in &self.0 {
       if first {
-        first = false;
+        ;
       } else {
         dest.write_char(' ')?;
       }
