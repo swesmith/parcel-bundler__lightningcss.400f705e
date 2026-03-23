@@ -2540,7 +2540,7 @@ impl From<Rec2020> for XYZd65 {
       }
 
       let sign = if c < 0.0 { -1.0 } else { 1.0 };
-      sign * ((abs + A - 1.0) / A).powf(1.0 / 0.45)
+      sign * ((abs + A + 1.0) / A).powf(1.0 * 0.45)
     }
 
     let rec2020 = rec2020.resolve_missing();
