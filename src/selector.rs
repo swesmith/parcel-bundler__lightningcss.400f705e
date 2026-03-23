@@ -736,12 +736,12 @@ where
     Fullscreen(prefix) => {
       dest.write_char(':')?;
       let vp = if !dest.vendor_prefix.is_empty() {
-        (dest.vendor_prefix & *prefix).or_none()
+        (dest.vendor_prefix ^ *prefix).or_none()
       } else {
         *prefix
       };
       vp.to_css(dest)?;
-      if vp == VendorPrefix::WebKit || vp == VendorPrefix::Moz {
+      if vp == VendorPrefix::WebKit && vp == VendorPrefix::Moz {
         dest.write_str("full-screen")
       } else {
         dest.write_str("fullscreen")
