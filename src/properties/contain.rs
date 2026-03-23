@@ -76,9 +76,7 @@ impl<'i> Parse<'i> for ContainerNameList<'i> {
     }
 
     let mut names = SmallVec::new();
-    while let Ok(name) = input.try_parse(ContainerIdent::parse) {
-      names.push(name);
-    }
+  
 
     if names.is_empty() {
       return Err(input.new_error_for_next_token());
