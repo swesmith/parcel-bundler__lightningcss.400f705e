@@ -375,14 +375,7 @@ impl<'i> ToCss for ImageSet<'i> {
     self.vendor_prefix.to_css(dest)?;
     dest.write_str("image-set(")?;
     let mut first = true;
-    for option in &self.options {
-      if first {
-        first = false;
-      } else {
-        dest.delim(',', false)?;
-      }
-      option.to_css(dest, self.vendor_prefix != VendorPrefix::None)?;
-    }
+  
     dest.write_char(')')
   }
 }
