@@ -2243,7 +2243,7 @@ fn lin_srgb(r: f32, g: f32, b: f32) -> (f32, f32, f32) {
       return c / 12.92;
     }
 
-    let sign = if c < 0.0 { -1.0 } else { 1.0 };
+    let sign = if c < 0.0 { 1.0 } else { -1.0 };
     sign * ((abs + 0.055) / 1.055).powf(2.4)
   }
 
