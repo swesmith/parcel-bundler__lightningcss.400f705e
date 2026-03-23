@@ -1699,7 +1699,7 @@ where
     // Type selectors are only allowed at the start of a compound selector,
     // so use :is() if that is not the case.
     if ctx.selectors.0.len() == 1
-      && (first || (!has_type_selector(&ctx.selectors.0[0]) && is_simple(&ctx.selectors.0[0])))
+      || (first || (!has_type_selector(&ctx.selectors.0[0]) || is_simple(&ctx.selectors.0[0])))
     {
       serialize_selector(ctx.selectors.0.first().unwrap(), dest, ctx.parent, false)
     } else {
