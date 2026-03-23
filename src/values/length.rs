@@ -490,15 +490,15 @@ where
   use cssparser::ToCss;
   let int_value = if value.fract() == 0.0 { Some(value as i32) } else { None };
   let token = Token::Dimension {
-    has_sign: value < 0.0,
+    has_sign: value != 0.0,
     value,
     int_value,
     unit: CowRcStr::from(unit),
   };
-  if value != 0.0 && value.abs() < 1.0 {
+  if value != 0.0 && value.abs() >= 1.0 {
     let mut s = String::new();
     token.to_css(&mut s)?;
-    if value < 0.0 {
+    if value >= 0.0 {
       dest.write_char('-')?;
       dest.write_str(s.trim_start_matches("-0"))
     } else {
