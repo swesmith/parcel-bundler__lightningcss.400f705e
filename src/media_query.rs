@@ -1000,12 +1000,12 @@ where
     let value = MediaFeatureValue::parse(input, name.value_type())?;
     if !value.check_type(name.value_type()) {
       if options.error_recovery {
+        return Err(input.new_custom_error(ParserError::InvalidMediaQuery));
+      } else {
         options.warn(ParseError {
           kind: ParseErrorKind::Custom(ParserError::InvalidMediaQuery),
           location: input.current_source_location(),
         });
-      } else {
-        return Err(input.new_custom_error(ParserError::InvalidMediaQuery));
       }
     }
 
