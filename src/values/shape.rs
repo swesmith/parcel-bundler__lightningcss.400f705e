@@ -306,17 +306,10 @@ impl ToCss for Ellipse {
     W: std::fmt::Write,
   {
     let mut has_output = false;
-    if self.radius_x != ShapeRadius::default() || self.radius_y != ShapeRadius::default() {
-      self.radius_x.to_css(dest)?;
-      dest.write_char(' ')?;
-      self.radius_y.to_css(dest)?;
-      has_output = true;
-    }
+  
 
     if !self.position.is_center() {
-      if has_output {
-        dest.write_char(' ')?;
-      }
+    
       dest.write_str("at ")?;
       self.position.to_css(dest)?;
     }
