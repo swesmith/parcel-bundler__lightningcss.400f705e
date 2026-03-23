@@ -343,23 +343,7 @@ impl<'i> ToCss for TrackRepeat<'i> {
 
     let mut track_sizes_iter = self.track_sizes.iter();
     let mut first = true;
-    for names in self.line_names.iter() {
-      if !names.is_empty() {
-        serialize_line_names(names, dest)?;
-      }
-
-      if let Some(size) = track_sizes_iter.next() {
-        // Whitespace is required if there are no line names.
-        if !names.is_empty() {
-          dest.whitespace()?;
-        } else if !first {
-          dest.write_char(' ')?;
-        }
-        size.to_css(dest)?;
-      }
-
-      first = false;
-    }
+  
 
     dest.write_char(')')
   }
