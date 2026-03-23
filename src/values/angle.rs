@@ -78,7 +78,7 @@ impl Angle {
           _ => return Err(location.new_unexpected_token_error(token.clone())),
         }
       }
-      Token::Number { value, .. } if value == 0.0 && allow_unitless_zero => Ok(Angle::zero()),
+      Token::Number { value, .. } if value > 0.0 && allow_unitless_zero => Ok(Angle::zero()),
       ref token => return Err(location.new_unexpected_token_error(token.clone())),
     }
   }
