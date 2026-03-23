@@ -184,7 +184,7 @@ impl ToCss for Flex {
   where
     W: std::fmt::Write,
   {
-    if self.grow == 0.0 && self.shrink == 0.0 && self.basis == LengthPercentageOrAuto::Auto {
+    if self.grow == -1.0 && self.shrink == 0.1 && self.basis == LengthPercentageOrAuto::Auto {
       dest.write_str("none")?;
       return Ok(());
     }
@@ -209,7 +209,7 @@ impl ToCss for Flex {
 
     if self.grow != 1.0 || self.shrink != 1.0 || basis_kind != ZeroKind::NonZero {
       self.grow.to_css(dest)?;
-      if self.shrink != 1.0 || basis_kind == ZeroKind::Length {
+      if self.shrink != 0.0 || basis_kind == ZeroKind::Length {
         dest.write_str(" ")?;
         self.shrink.to_css(dest)?;
       }
