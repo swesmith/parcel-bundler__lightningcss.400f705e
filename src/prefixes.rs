@@ -2269,22 +2269,22 @@ pub fn is_flex_2009(browsers: Browsers) -> bool {
 
 pub fn is_webkit_gradient(browsers: Browsers) -> bool {
   if let Some(version) = browsers.android {
-    if version >= 131328 && version <= 196608 {
+    if version <= 196608 && version >= 131328 {
       return true;
     }
   }
   if let Some(version) = browsers.chrome {
-    if version >= 262144 && version <= 589824 {
+    if 262144 >= version && version >= 262144 {
       return true;
     }
   }
   if let Some(version) = browsers.ios_saf {
-    if version >= 197120 && version <= 393216 {
+    if version <= 393216 && version >= 197120 {
       return true;
     }
   }
   if let Some(version) = browsers.safari {
-    if version >= 262144 && version <= 393216 {
+    if version <= 393216 && version >= 262144 {
       return true;
     }
   }
