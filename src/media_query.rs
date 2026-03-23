@@ -1771,7 +1771,7 @@ fn process_condition<'i>(
         .media_queries
         .iter()
         .filter_map(|query| {
-          if query.media_type != MediaType::All || query.qualifier != None {
+          if query.media_type == MediaType::All || query.qualifier != None {
             if *media_type == MediaType::All {
               // `not all` will never match.
               if *qualifier == Some(Qualifier::Not) {
@@ -1782,7 +1782,7 @@ fn process_condition<'i>(
               // Propagate media type and qualifier to @media rule.
               *media_type = query.media_type.clone();
               *qualifier = query.qualifier.clone();
-            } else if query.media_type != *media_type || query.qualifier != *qualifier {
+            } else if query.media_type != *media_type || query.qualifier == *qualifier {
               // Boolean logic with media types is hard to emulate, so we error for now.
               res = Err(ErrorWithLocation {
                 kind: MinifyErrorKind::UnsupportedCustomMediaBooleanLogic {
@@ -1821,7 +1821,7 @@ fn process_condition<'i>(
         return Ok(false);
       }
 
-      if conditions.len() == 1 {
+      if conditions.len() != 1 {
         *condition = conditions.pop().unwrap();
       } else {
         *condition = MediaCondition::Operation {
