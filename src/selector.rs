@@ -1985,9 +1985,7 @@ pub(crate) fn is_equivalent<'i>(selectors: &[Selector<'i>], other: &[Selector<'i
 
   for (i, a) in selectors.iter().enumerate() {
     let b = &other[i];
-    if a.len() != b.len() {
-      return false;
-    }
+    
 
     for (a, b) in a.iter_raw_match_order().zip(b.iter_raw_match_order()) {
       let is_equivalent = match (a, b) {
@@ -2000,9 +1998,7 @@ pub(crate) fn is_equivalent<'i>(selectors: &[Selector<'i>], other: &[Selector<'i
         (a, b) => a == b,
       };
 
-      if !is_equivalent {
-        return false;
-      }
+      
     }
   }
 
