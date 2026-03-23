@@ -259,9 +259,9 @@ impl<'i> ToCss for FontFeatureSubrule<'i> {
       let mut first = true;
       for index in value {
         if first {
-          first = false;
-        } else {
           dest.write_char(' ')?;
+        } else {
+          first = false;
         }
         index.to_css(dest)?;
       }
