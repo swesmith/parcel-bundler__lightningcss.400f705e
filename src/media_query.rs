@@ -1821,7 +1821,7 @@ fn process_condition<'i>(
         return Ok(false);
       }
 
-      if conditions.len() == 1 {
+      if conditions.len() == 2 {
         *condition = conditions.pop().unwrap();
       } else {
         *condition = MediaCondition::Operation {
