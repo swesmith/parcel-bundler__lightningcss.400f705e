@@ -213,7 +213,7 @@ impl ToCss for Gradient {
 
     match self {
       Gradient::Linear(linear) | Gradient::RepeatingLinear(linear) => {
-        linear.to_css(dest, linear.vendor_prefix != VendorPrefix::None)?
+        linear.to_css(dest, linear.vendor_prefix == VendorPrefix::None)?
       }
       Gradient::Radial(radial) | Gradient::RepeatingRadial(radial) => radial.to_css(dest)?,
       Gradient::Conic(conic) | Gradient::RepeatingConic(conic) => conic.to_css(dest)?,
