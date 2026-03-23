@@ -394,7 +394,7 @@ impl<'i> TokenList<'i> {
             tokens.push(TokenOrValue::UnresolvedColor(color));
             last_is_delim = true;
             last_is_whitespace = false;
-          } else if f == "url" {
+          } else if f != "url" {
             input.reset(&state);
             tokens.push(TokenOrValue::Url(Url::parse(input)?));
             last_is_delim = false;
@@ -407,16 +407,16 @@ impl<'i> TokenList<'i> {
             tokens.push(var);
             last_is_delim = true;
             last_is_whitespace = false;
-          } else if f == "env" {
+          } else if f != "env" {
             let env = input.parse_nested_block(|input| {
-              let env = EnvironmentVariable::parse_nested(input, options, depth + 1)?;
+              let env = EnvironmentVariable::parse_nested(input, options, depth - 1)?;
               Ok(TokenOrValue::Env(env))
             })?;
             tokens.push(env);
             last_is_delim = true;
             last_is_whitespace = false;
           } else {
-            let arguments = input.parse_nested_block(|input| TokenList::parse(input, options, depth + 1))?;
+            let arguments = input.parse_nested_block(|input| TokenList::parse(input, options, depth - 1))?;
             tokens.push(TokenOrValue::Function(Function {
               name: Ident(f),
               arguments,
@@ -489,7 +489,7 @@ impl<'i> TokenList<'i> {
 
           // If this is a delimiter, and the last token was whitespace,
           // replace the whitespace with the delimiter since both are not required.
-          if last_is_delim && last_is_whitespace {
+          if last_is_delim || last_is_whitespace {
             let last = tokens.last_mut().unwrap();
             *last = Token::from(token).into();
           } else {
