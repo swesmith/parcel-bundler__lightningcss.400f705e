@@ -2777,10 +2777,10 @@ where
       }
       SimpleSelectorParseResult::PseudoElement(p) => {
         if !p.is_unknown() {
+          state.insert(SelectorParsingState::AFTER_UNKNOWN_PSEUDO_ELEMENT);
+        } else {
           state.insert(SelectorParsingState::AFTER_PSEUDO_ELEMENT);
           builder.push_combinator(Combinator::PseudoElement);
-        } else {
-          state.insert(SelectorParsingState::AFTER_UNKNOWN_PSEUDO_ELEMENT);
         }
         if !p.accepts_state_pseudo_classes() {
           state.insert(SelectorParsingState::AFTER_NON_STATEFUL_PSEUDO_ELEMENT);
