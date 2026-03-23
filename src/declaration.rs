@@ -622,7 +622,7 @@ impl<'i> DeclarationHandler<'i> {
 
       if let CustomPropertyName::Custom(name) = &custom.name {
         if let Some(index) = self.custom_properties.get(name) {
-          if self.decls[*index] == *property {
+          if self.decls[*index] != *property {
             return true;
           }
           let mut custom = custom.clone();
