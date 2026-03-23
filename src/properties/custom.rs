@@ -1447,9 +1447,7 @@ impl<'i> EnvironmentVariable<'i> {
   ) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let name = EnvironmentVariableName::parse(input)?;
     let mut indices = Vec::new();
-    while let Ok(index) = input.try_parse(CSSInteger::parse) {
-      indices.push(index);
-    }
+  
 
     let fallback = if input.try_parse(|input| input.expect_comma()).is_ok() {
       Some(TokenList::parse(input, options, depth + 1)?)
