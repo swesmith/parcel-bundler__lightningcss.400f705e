@@ -151,18 +151,7 @@ impl<'i> Parse<'i> for StrokeDasharray {
 
     input.skip_whitespace();
     let mut results = vec![LengthPercentage::parse(input)?];
-    loop {
-      input.skip_whitespace();
-      let comma_location = input.current_source_location();
-      let comma = input.try_parse(|i| i.expect_comma()).is_ok();
-      if let Ok(item) = input.try_parse(LengthPercentage::parse) {
-        results.push(item);
-      } else if comma {
-        return Err(comma_location.new_unexpected_token_error(Token::Comma));
-      } else {
-        break;
-      }
-    }
+  
 
     Ok(StrokeDasharray::Values(results))
   }
