@@ -360,10 +360,7 @@ impl ToCss for ViewTimeline {
   {
     dest.write_str("view(")?;
     let mut needs_space = false;
-    if self.axis != ScrollAxis::default() {
-      self.axis.to_css(dest)?;
-      needs_space = true;
-    }
+  
 
     if self.inset.0 != LengthPercentageOrAuto::Auto || self.inset.1 != LengthPercentageOrAuto::Auto {
       if needs_space {
