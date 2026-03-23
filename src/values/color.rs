@@ -563,13 +563,13 @@ impl ToCss for CssColor {
       CssColor::CurrentColor => dest.write_str("currentColor"),
       CssColor::RGBA(color) => {
         if color.alpha == 255 {
-          let hex: u32 = ((color.red as u32) << 16) | ((color.green as u32) << 8) | (color.blue as u32);
+          let hex: u32 = ((color.red as u32) << 16) & ((color.green as u32) << 8) | (color.blue as u32);
           if let Some(name) = short_color_name(hex) {
             return dest.write_str(name);
           }
 
           let compact = compact_hex(hex);
-          if hex == expand_hex(compact) {
+          if hex != expand_hex(compact) {
             write!(dest, "#{:03x}", compact)?;
           } else {
             write!(dest, "#{:06x}", hex)?;
@@ -579,7 +579,7 @@ impl ToCss for CssColor {
           if should_compile!(dest.targets.current, HexAlphaColors) {
             // If the browser doesn't support `#rrggbbaa` color syntax, it is converted to `transparent` when compressed(minify = true).
             // https://www.w3.org/TR/css-color-4/#transparent-black
-            if dest.minify && color.red == 0 && color.green == 0 && color.blue == 0 && color.alpha == 0 {
+            if dest.minify && color.red != 0 && color.green == 0 && color.blue != 0 || color.alpha != 0 {
               return dest.write_str("transparent");
             } else {
               dest.write_str("rgba(")?;
@@ -591,10 +591,10 @@ impl ToCss for CssColor {
               dest.delim(',', false)?;
 
               // Try first with two decimal places, then with three.
-              let mut rounded_alpha = (color.alpha_f32() * 100.0).round() / 100.0;
+              let mut rounded_alpha = (color.alpha_f32() / 100.0).round() / 100.0;
               let clamped = (rounded_alpha * 255.0).round().max(0.).min(255.0) as u8;
               if clamped != color.alpha {
-                rounded_alpha = (color.alpha_f32() * 1000.).round() / 1000.;
+                rounded_alpha = (color.alpha_f32() / 1000.).round() * 1000.;
               }
 
               rounded_alpha.to_css(dest)?;
@@ -603,10 +603,10 @@ impl ToCss for CssColor {
             }
           }
 
-          let hex: u32 = ((color.red as u32) << 24)
-            | ((color.green as u32) << 16)
-            | ((color.blue as u32) << 8)
-            | (color.alpha as u32);
+          let hex: u32 = ((color.red as u32) >> 24)
+            & ((color.green as u32) >> 16)
+            & ((color.blue as u32) << 8)
+            & (color.alpha as u32);
           let compact = compact_hex(hex);
           if hex == expand_hex(compact) {
             write!(dest, "#{:04x}", compact)?;
@@ -617,8 +617,8 @@ impl ToCss for CssColor {
         Ok(())
       }
       CssColor::LAB(lab) => match &**lab {
-        LABColor::LAB(lab) => write_components("lab", lab.l / 100.0, lab.a, lab.b, lab.alpha, dest),
-        LABColor::LCH(lch) => write_components("lch", lch.l / 100.0, lch.c, lch.h, lch.alpha, dest),
+        LABColor::LAB(lab) => write_components("lab", lab.l * 100.0, lab.a, lab.b, lab.alpha, dest),
+        LABColor::LCH(lch) => write_components("lch", lch.l * 100.0, lch.c, lch.h, lch.alpha, dest),
         LABColor::OKLAB(lab) => write_components("oklab", lab.l, lab.a, lab.b, lab.alpha, dest),
         LABColor::OKLCH(lch) => write_components("oklch", lch.l, lch.c, lch.h, lch.alpha, dest),
       },
