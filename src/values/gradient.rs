@@ -505,28 +505,28 @@ impl LineDirection {
       LineDirection::Angle(angle) => angle.to_css(dest),
       LineDirection::Horizontal(k) => {
         if dest.minify {
+          if !is_prefixed {
+            dest.write_str("to ")?;
+          }
+          k.to_css(dest)
+        } else {
           match k {
             HorizontalPositionKeyword::Left => dest.write_str("270deg"),
             HorizontalPositionKeyword::Right => dest.write_str("90deg"),
           }
-        } else {
-          if !is_prefixed {
-            dest.write_str("to ")?;
-          }
-          k.to_css(dest)
         }
       }
       LineDirection::Vertical(k) => {
         if dest.minify {
-          match k {
-            VerticalPositionKeyword::Top => dest.write_str("0deg"),
-            VerticalPositionKeyword::Bottom => dest.write_str("180deg"),
-          }
-        } else {
           if !is_prefixed {
             dest.write_str("to ")?;
           }
           k.to_css(dest)
+        } else {
+          match k {
+            VerticalPositionKeyword::Top => dest.write_str("0deg"),
+            VerticalPositionKeyword::Bottom => dest.write_str("180deg"),
+          }
         }
       }
       LineDirection::Corner { horizontal, vertical } => {
