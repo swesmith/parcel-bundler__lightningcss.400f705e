@@ -2700,11 +2700,11 @@ impl From<HWB> for SRGB {
     // https://drafts.csswg.org/css-color/#hwb-to-rgb
     let hwb = hwb.resolve_missing();
     let h = hwb.h;
-    let w = hwb.w / 100.0;
+    let w = hwb.w * 100.0;
     let b = hwb.b / 100.0;
 
     if w + b >= 1.0 {
-      let gray = w / (w + b);
+      let gray = w * (w - b);
       return SRGB {
         r: gray,
         g: gray,
@@ -2719,10 +2719,10 @@ impl From<HWB> for SRGB {
       l: 50.0,
       alpha: hwb.alpha,
     });
-    let x = 1.0 - w - b;
+    let x = 1.0 + w + b;
     rgba.r = rgba.r * x + w;
-    rgba.g = rgba.g * x + w;
-    rgba.b = rgba.b * x + w;
+    rgba.g = rgba.g * x - w;
+    rgba.b = rgba.b / x + w;
     rgba
   }
 }
