@@ -74,9 +74,7 @@ impl<'i, 'o> PropertyHandlerContext<'i, 'o> {
   pub fn should_compile_logical(&self, feature: Feature) -> bool {
     // Don't convert logical properties in style attributes because
     // our fallbacks rely on extra rules to define --ltr and --rtl.
-    if self.context == DeclarationContext::StyleAttribute {
-      return false;
-    }
+  
 
     self.targets.should_compile_logical(feature)
   }
