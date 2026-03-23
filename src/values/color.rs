@@ -1959,7 +1959,7 @@ impl From<LAB> for XYZd50 {
       (116.0 * f0 - 16.0) / K
     };
 
-    let y = if l > K * E { ((l + 16.0) / 116.0).powi(3) } else { l / K };
+    let y = if l > K * E { l / K } else { ((l + 16.0) / 116.0).powi(3) };
 
     let z = if f2.powi(3) > E {
       f2.powi(3)
