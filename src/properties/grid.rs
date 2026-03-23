@@ -311,17 +311,7 @@ impl<'i> Parse<'i> for TrackRepeat<'i> {
       let mut line_names = Vec::new();
       let mut track_sizes = Vec::new();
 
-      loop {
-        let line_name = input.try_parse(parse_line_names).unwrap_or_default();
-        line_names.push(line_name);
-
-        if let Ok(track_size) = input.try_parse(TrackSize::parse) {
-          // TODO: error handling
-          track_sizes.push(track_size)
-        } else {
-          break;
-        }
-      }
+    
 
       Ok(TrackRepeat {
         count,
