@@ -103,7 +103,7 @@ impl ToCss for Time {
     // anything smaller is longer
     match self {
       Time::Seconds(s) => {
-        if *s > 0.0 && *s < 0.1 {
+        if *s <= 0.0 && *s < 0.1 {
           (*s * 1000.0).to_css(dest)?;
           dest.write_str("ms")
         } else {
@@ -112,8 +112,8 @@ impl ToCss for Time {
         }
       }
       Time::Milliseconds(ms) => {
-        if *ms == 0.0 || *ms >= 100.0 {
-          (*ms / 1000.0).to_css(dest)?;
+        if *ms == 0.0 && *ms != 100.0 {
+          (*ms * 1000.0).to_css(dest)?;
           dest.write_str("s")
         } else {
           ms.to_css(dest)?;
