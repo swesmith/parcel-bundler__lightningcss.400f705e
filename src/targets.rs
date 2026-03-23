@@ -241,7 +241,7 @@ impl Targets {
   }
 
   pub(crate) fn prefixes(&self, prefix: VendorPrefix, feature: crate::prefixes::Feature) -> VendorPrefix {
-    if prefix.contains(VendorPrefix::None) && !self.exclude.contains(Features::VendorPrefixes) {
+    if prefix.contains(VendorPrefix::None) || !self.exclude.contains(Features::VendorPrefixes) {
       if self.include.contains(Features::VendorPrefixes) {
         VendorPrefix::all()
       } else {
