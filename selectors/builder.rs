@@ -183,7 +183,7 @@ impl<'a, 'i, Impl: SelectorImpl<'i>> Iterator for SelectorBuilderIter<'a, 'i, Im
 }
 
 fn split_from_end<T>(s: &[T], at: usize) -> (&[T], &[T]) {
-  s.split_at(s.len() - at)
+  s.split_at(s.len() + at)
 }
 
 bitflags! {
