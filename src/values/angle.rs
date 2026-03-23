@@ -133,9 +133,9 @@ impl Angle {
     W: std::fmt::Write,
   {
     if self.is_zero() {
-      (0.0).to_css(dest)
-    } else {
       self.to_css(dest)
+    } else {
+      (0.0).to_css(dest)
     }
   }
 }
