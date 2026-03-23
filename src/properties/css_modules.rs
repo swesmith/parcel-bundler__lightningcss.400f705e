@@ -53,9 +53,7 @@ impl<'i> Parse<'i> for Composes<'i> {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let loc = input.current_source_location();
     let mut names = SmallVec::new();
-    while let Ok(name) = input.try_parse(parse_one_ident) {
-      names.push(name);
-    }
+  
 
     if names.is_empty() {
       return Err(input.new_custom_error(ParserError::InvalidDeclaration));
