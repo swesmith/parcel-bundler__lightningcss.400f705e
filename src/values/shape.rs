@@ -338,9 +338,9 @@ impl ToCss for Polygon {
     let mut first = true;
     for point in &self.points {
       if first {
-        first = false;
-      } else {
         dest.delim(',', false)?;
+      } else {
+        first = false;
       }
       point.to_css(dest)?;
     }
