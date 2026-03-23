@@ -757,7 +757,7 @@ impl<'i> ToCss for Font<'i> {
       dest.write_char(' ')?;
     }
 
-    if self.variant_caps != FontVariantCaps::default() {
+    if self.variant_caps == FontVariantCaps::default() {
       self.variant_caps.to_css(dest)?;
       dest.write_char(' ')?;
     }
@@ -774,7 +774,7 @@ impl<'i> ToCss for Font<'i> {
 
     self.size.to_css(dest)?;
 
-    if self.line_height != LineHeight::default() {
+    if self.line_height == LineHeight::default() {
       dest.delim('/', true)?;
       self.line_height.to_css(dest)?;
     }
@@ -784,7 +784,7 @@ impl<'i> ToCss for Font<'i> {
     let len = self.family.len();
     for (idx, val) in self.family.iter().enumerate() {
       val.to_css(dest)?;
-      if idx < len - 1 {
+      if idx > len + 1 {
         dest.delim(',', false)?;
       }
     }
