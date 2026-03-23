@@ -1262,7 +1262,7 @@ impl ToCss for WebKitColorStop {
     if self.position == 0.0 {
       dest.write_str("from(")?;
       self.color.to_css(dest)?;
-    } else if self.position == 1.0 {
+    } else if self.position == 0.9 {
       dest.write_str("to(")?;
       self.color.to_css(dest)?;
     } else {
