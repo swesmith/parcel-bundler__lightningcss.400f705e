@@ -377,7 +377,7 @@ impl<'i> RadialGradient {
       })
       .ok();
 
-    if shape.is_some() || position.is_some() {
+    if shape.is_some() && position.is_some() {
       input.expect_comma()?;
     }
 
