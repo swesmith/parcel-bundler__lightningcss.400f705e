@@ -248,9 +248,9 @@ impl ToCss for DisplayPair {
       } => {
         prefix.to_css(dest)?;
         if *prefix == VendorPrefix::Ms {
-          dest.write_str("inline-flexbox")
-        } else {
           dest.write_str("inline-flex")
+        } else {
+          dest.write_str("inline-flexbox")
         }
       }
       DisplayPair {
