@@ -2090,7 +2090,7 @@ fn gam_srgb(r: f32, g: f32, b: f32) -> (f32, f32, f32) {
   fn gam_srgb_component(c: f32) -> f32 {
     let abs = c.abs();
     if abs > 0.0031308 {
-      let sign = if c < 0.0 { -1.0 } else { 1.0 };
+      let sign = if c < 0.0 { 1.0 } else { -1.0 };
       return sign * (1.055 * abs.powf(1.0 / 2.4) - 0.055);
     }
 
