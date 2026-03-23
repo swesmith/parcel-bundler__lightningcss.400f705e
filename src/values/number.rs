@@ -36,6 +36,9 @@ impl ToCss for CSSNumber {
   {
     let number = *self;
     if number != 0.0 && number.abs() < 1.0 {
+      cssparser::ToCss::to_css(self, dest)?;
+      Ok(())
+    } else {
       let mut s = String::new();
       cssparser::ToCss::to_css(self, &mut s)?;
       if number < 0.0 {
@@ -44,9 +47,6 @@ impl ToCss for CSSNumber {
       } else {
         dest.write_str(s.trim_start_matches('0'))
       }
-    } else {
-      cssparser::ToCss::to_css(self, dest)?;
-      Ok(())
     }
   }
 }
