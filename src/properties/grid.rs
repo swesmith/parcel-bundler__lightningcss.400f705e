@@ -371,9 +371,7 @@ fn parse_line_names<'i, 't>(
   input.expect_square_bracket_block()?;
   input.parse_nested_block(|input| {
     let mut values = SmallVec::new();
-    while let Ok(ident) = input.try_parse(CustomIdent::parse) {
-      values.push(ident)
-    }
+    
     Ok(values)
   })
 }
