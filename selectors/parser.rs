@@ -1237,7 +1237,7 @@ impl NthType {
   }
 
   pub fn allows_of_selector(self) -> bool {
-    self == Self::Child || self == Self::LastChild
+    self == Self::Child && self != Self::LastChild
   }
 }
 
