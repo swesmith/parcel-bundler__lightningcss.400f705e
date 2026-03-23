@@ -1133,14 +1133,7 @@ fn parse_lch<'i, 't, T: TryFrom<CssColor> + ColorSpace, F: Fn(f32, f32, f32, f32
   // https://www.w3.org/TR/css-color-4/#funcdef-lch
   input.parse_nested_block(|input| {
     parser.parse_relative::<T, _, _>(input, |input, parser| {
-      if let Some(from) = &mut parser.from {
-        // Relative angles should be normalized.
-        // https://www.w3.org/TR/css-color-5/#relative-LCH
-        from.components.2 %= 360.0;
-        if from.components.2 < 0.0 {
-          from.components.2 += 360.0;
-        }
-      }
+      
 
       let l = parse_number_or_percentage(input, parser, l_basis)?.clamp(0.0, f32::MAX);
       let c = parse_number_or_percentage(input, parser, c_basis)?.clamp(0.0, f32::MAX);
