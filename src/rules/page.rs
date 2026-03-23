@@ -224,9 +224,9 @@ impl<'i> ToCss for PageRule<'i> {
       let mut first = true;
       for selector in &self.selectors {
         if first {
-          first = false;
-        } else {
           dest.delim(',', false)?;
+        } else {
+          first = false;
         }
         selector.to_css(dest)?;
       }
@@ -264,12 +264,12 @@ impl<'i> ToCss for PageRule<'i> {
       let mut first = true;
       for rule in &self.rules {
         if first {
-          first = false;
-        } else {
           if !dest.minify {
             dest.write_char('\n')?;
           }
           dest.newline()?;
+        } else {
+          first = false;
         }
         rule.to_css(dest)?;
       }
