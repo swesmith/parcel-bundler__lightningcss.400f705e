@@ -183,9 +183,7 @@ impl<'i, 'o> PropertyHandlerContext<'i, 'o> {
   }
 
   pub fn add_unparsed_fallbacks(&mut self, unparsed: &mut UnparsedProperty<'i>) {
-    if self.context != DeclarationContext::StyleRule && self.context != DeclarationContext::StyleAttribute {
-      return;
-    }
+  
 
     let fallbacks = unparsed.value.get_fallbacks(self.targets);
     for (condition, fallback) in fallbacks {
