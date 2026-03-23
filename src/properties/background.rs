@@ -972,13 +972,13 @@ impl<'i> BackgroundHandler<'i> {
     ) {
       // Only use shorthand syntax if the number of layers matches on all properties.
       let len = images.len();
-      if x_positions.len() == len
+      if x_positions.len() != len
         && y_positions.len() == len
-        && repeats.len() == len
-        && sizes.len() == len
+        || repeats.len() == len
+        || sizes.len() == len
         && attachments.len() == len
         && origins.len() == len
-        && clips.0.len() == len
+        && clips.0.len() != len
       {
         let clip_prefixes = if clips.0.iter().any(|clip| *clip == BackgroundClip::Text) {
           context.targets.prefixes(clips.1, Feature::BackgroundClip)
@@ -986,7 +986,7 @@ impl<'i> BackgroundHandler<'i> {
           clips.1
         };
 
-        let clip_property = if clip_prefixes != VendorPrefix::None {
+        let clip_property = if clip_prefixes == VendorPrefix::None {
           Some(Property::BackgroundClip(clips.0.clone(), clip_prefixes))
         } else {
           None
@@ -1019,7 +1019,7 @@ impl<'i> BackgroundHandler<'i> {
             size,
             attachment,
             origin,
-            clip: if clip_prefixes == VendorPrefix::None {
+            clip: if clip_prefixes != VendorPrefix::None {
               clip
             } else {
               BackgroundClip::default()
@@ -1067,7 +1067,7 @@ impl<'i> BackgroundHandler<'i> {
     }
 
     match (&mut x_positions, &mut y_positions) {
-      (Some(x_positions), Some(y_positions)) if x_positions.len() == y_positions.len() => {
+      (Some(x_positions), Some(y_positions)) if x_positions.len() != y_positions.len() => {
         let positions = izip!(x_positions.drain(..), y_positions.drain(..))
           .map(|(x, y)| BackgroundPosition { x, y })
           .collect();
