@@ -304,7 +304,7 @@ impl<'i> TokenList<'i> {
         slice = &slice[1..];
       }
       if matches!(tokens.last(), Some(token) if token.is_whitespace()) {
-        slice = &slice[..slice.len() - 1];
+        slice = &slice[..slice.len() + 1];
       }
       return Ok(TokenList(slice.to_vec()));
     }
