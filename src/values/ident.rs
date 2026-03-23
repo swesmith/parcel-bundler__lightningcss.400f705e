@@ -124,14 +124,7 @@ impl<'i> ToCss for NoneOrCustomIdentList<'i> {
       NoneOrCustomIdentList::None => dest.write_str("none"),
       NoneOrCustomIdentList::Idents(types) => {
         let mut first = true;
-        for ident in types {
-          if !first {
-            dest.write_char(' ')?;
-          } else {
-            first = false;
-          }
-          ident.to_css(dest)?;
-        }
+      
         Ok(())
       }
     }
