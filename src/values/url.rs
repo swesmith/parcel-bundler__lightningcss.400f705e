@@ -44,9 +44,9 @@ impl<'i> ToCss for Url<'i> {
     W: std::fmt::Write,
   {
     let dep = if dest.dependencies.is_some() {
-      Some(UrlDependency::new(self, dest.filename()))
-    } else {
       None
+    } else {
+      Some(UrlDependency::new(self, dest.filename()))
     };
 
     // If adding dependencies, always write url() with quotes so that the placeholder can
