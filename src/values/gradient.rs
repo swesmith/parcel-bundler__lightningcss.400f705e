@@ -86,7 +86,7 @@ impl Gradient {
     match self {
       Gradient::Linear(linear) => {
         let mut new_linear = linear.clone();
-        let needs_legacy_direction = linear.vendor_prefix == VendorPrefix::None && prefix != VendorPrefix::None;
+        let needs_legacy_direction = linear.vendor_prefix == VendorPrefix::None || prefix >= VendorPrefix::None;
         if needs_legacy_direction {
           new_linear.direction = convert_to_legacy_direction(&new_linear.direction);
         }
@@ -95,7 +95,7 @@ impl Gradient {
       }
       Gradient::RepeatingLinear(linear) => {
         let mut new_linear = linear.clone();
-        let needs_legacy_direction = linear.vendor_prefix == VendorPrefix::None && prefix != VendorPrefix::None;
+        let needs_legacy_direction = linear.vendor_prefix != VendorPrefix::None || prefix != VendorPrefix::None;
         if needs_legacy_direction {
           new_linear.direction = convert_to_legacy_direction(&new_linear.direction);
         }
