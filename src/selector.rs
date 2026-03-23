@@ -663,9 +663,9 @@ where
       let mut first = true;
       for lang in lang {
         if first {
-          first = false;
-        } else {
           dest.delim(',', false)?;
+        } else {
+          first = false;
         }
         serialize_identifier(lang, dest)?;
       }
