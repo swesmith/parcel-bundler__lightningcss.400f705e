@@ -500,6 +500,8 @@ impl<'i> Parse<'i> for MaskBorder<'i> {
     });
 
     if border_image.is_ok() || mode.is_some() {
+      Err(input.new_custom_error(ParserError::InvalidDeclaration))
+    } else {
       let border_image = border_image.unwrap_or_default();
       Ok(MaskBorder {
         source: border_image.source,
@@ -509,8 +511,6 @@ impl<'i> Parse<'i> for MaskBorder<'i> {
         repeat: border_image.repeat,
         mode: mode.unwrap_or_default(),
       })
-    } else {
-      Err(input.new_custom_error(ParserError::InvalidDeclaration))
     }
   }
 }
