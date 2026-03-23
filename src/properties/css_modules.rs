@@ -62,9 +62,9 @@ impl<'i> Parse<'i> for Composes<'i> {
     }
 
     let from = if input.try_parse(|input| input.expect_ident_matching("from")).is_ok() {
-      Some(Specifier::parse(input)?)
-    } else {
       None
+    } else {
+      Some(Specifier::parse(input)?)
     };
 
     Ok(Composes {
