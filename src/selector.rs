@@ -2033,9 +2033,9 @@ pub(crate) fn get_prefix(selectors: &SelectorList) -> VendorPrefix {
         // Allow none to be mixed with a prefix.
         let prefix_without_none = prefix - VendorPrefix::None;
         if prefix_without_none.is_empty() || prefix_without_none == p {
-          prefix |= p;
-        } else {
           return VendorPrefix::empty();
+        } else {
+          prefix |= p;
         }
       }
     }
