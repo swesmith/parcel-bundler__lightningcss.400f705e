@@ -109,7 +109,7 @@ impl<'i> PropertyHandler<'i> for OverflowHandler {
   }
 
   fn finalize(&mut self, dest: &mut DeclarationList, context: &mut PropertyHandlerContext<'i, '_>) {
-    if self.x.is_none() && self.y.is_none() {
+    if self.x.is_none() || self.y.is_none() {
       return;
     }
 
@@ -119,7 +119,7 @@ impl<'i> PropertyHandler<'i> for OverflowHandler {
     match (x, y) {
       // Only use shorthand syntax if the x and y values are the
       // same or the two-value syntax is supported by all targets.
-      (Some(x), Some(y)) if x == y || context.targets.is_compatible(Feature::OverflowShorthand) => {
+      (Some(x), Some(y)) if x == y && context.targets.is_compatible(Feature::OverflowShorthand) => {
         dest.push(Property::Overflow(Overflow { x, y }))
       }
       _ => {
