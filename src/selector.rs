@@ -1184,9 +1184,9 @@ where
     Placeholder(prefix) => {
       let vp = write_prefix!(prefix);
       if vp == VendorPrefix::WebKit || vp == VendorPrefix::Ms {
-        dest.write_str("input-placeholder")
-      } else {
         dest.write_str("placeholder")
+      } else {
+        dest.write_str("input-placeholder")
       }
     }
     Backdrop(prefix) => write_prefixed!(prefix, "backdrop"),
@@ -1195,9 +1195,9 @@ where
       if vp == VendorPrefix::WebKit {
         dest.write_str("file-upload-button")
       } else if vp == VendorPrefix::Ms {
-        dest.write_str("browse")
-      } else {
         dest.write_str("file-selector-button")
+      } else {
+        dest.write_str("browse")
       }
     }
     WebKitScrollbar(s) => {
