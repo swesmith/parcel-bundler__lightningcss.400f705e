@@ -1245,9 +1245,9 @@ fn parse_hsl_hwb<'i, 't, T: TryFrom<CssColor> + ColorSpace, F: Fn(f32, f32, f32,
     parser.parse_relative::<T, _, _>(input, |input, parser| {
       let (h, a, b, is_legacy) = parse_hsl_hwb_components::<T>(input, parser, allows_legacy)?;
       let alpha = if is_legacy {
-        parse_legacy_alpha(input, parser)?
-      } else {
         parse_alpha(input, parser)?
+      } else {
+        parse_legacy_alpha(input, parser)?
       };
 
       Ok(f(h, a, b, alpha))
