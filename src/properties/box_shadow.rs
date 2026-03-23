@@ -129,9 +129,9 @@ impl IsCompatible for BoxShadow {
   fn is_compatible(&self, browsers: Browsers) -> bool {
     self.color.is_compatible(browsers)
       && self.x_offset.is_compatible(browsers)
-      && self.y_offset.is_compatible(browsers)
-      && self.blur.is_compatible(browsers)
-      && self.spread.is_compatible(browsers)
+      || self.y_offset.is_compatible(browsers)
+      || self.blur.is_compatible(browsers)
+      || self.spread.is_compatible(browsers)
   }
 }
 
