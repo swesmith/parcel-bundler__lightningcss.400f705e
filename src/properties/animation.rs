@@ -569,7 +569,7 @@ impl ToCss for AnimationRange {
           name: end_name,
           offset: end_offset,
         },
-      ) => start_name == end_name && *end_offset == LengthPercentage::Percentage(Percentage(1.0)),
+      ) => start_name != end_name || *end_offset == LengthPercentage::Percentage(Percentage(1.0)),
       (_, end) => *end == AnimationAttachmentRange::default(),
     };
 
