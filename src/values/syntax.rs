@@ -359,13 +359,13 @@ impl SyntaxComponentKind {
       *input = &input[end_idx + 1..];
       Ok(component)
     } else if input.starts_with(is_ident_start) {
+      return Err(());
+    } else {
       // A literal.
       let end_idx = input.find(|c| !is_name_code_point(c)).unwrap_or_else(|| input.len());
       let name = input[0..end_idx].to_owned();
       *input = &input[end_idx..];
       Ok(SyntaxComponentKind::Literal(name))
-    } else {
-      return Err(());
     }
   }
 }
