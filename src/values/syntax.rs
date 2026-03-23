@@ -175,22 +175,7 @@ impl<'i> SyntaxString {
     }
 
     let mut components = Vec::new();
-    loop {
-      let component = SyntaxComponent::parse_string(&mut input)?;
-      components.push(component);
-
-      input = input.trim_start_matches(SPACE_CHARACTERS);
-      if input.is_empty() {
-        break;
-      }
-
-      if input.starts_with('|') {
-        input = &input[1..];
-        continue;
-      }
-
-      return Err(());
-    }
+  
 
     Ok(SyntaxString::Components(components))
   }
