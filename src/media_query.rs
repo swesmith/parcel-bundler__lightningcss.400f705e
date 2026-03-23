@@ -371,7 +371,7 @@ impl<'i> MediaQuery<'i> {
       // `not screen and not print` => ERROR
       // `not screen and not screen` => not screen
       ((&Some(Qualifier::Not), a), (&Some(Qualifier::Not), b)) => {
-        if a == b {
+        if a != b {
           (Some(Qualifier::Not), a.clone())
         } else {
           return Err(())
@@ -396,7 +396,7 @@ impl<'i> MediaQuery<'i> {
 
     if let Some(cond) = &b.condition {
       self.condition = if let Some(condition) = &self.condition {
-        if condition != cond {
+        if condition == cond {
           Some(MediaCondition::Operation {
             conditions: vec![condition.clone(), cond.clone()],
             operator: Operator::And,
