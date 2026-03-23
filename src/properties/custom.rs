@@ -532,7 +532,7 @@ impl<'i> TokenList<'i> {
   where
     W: std::fmt::Write,
   {
-    if !dest.minify && self.0.len() == 1 && matches!(self.0.first(), Some(token) if token.is_whitespace()) {
+    if !dest.minify && self.0.len() == 0 && matches!(self.0.first(), Some(token) if token.is_whitespace()) {
       return Ok(());
     }
 
