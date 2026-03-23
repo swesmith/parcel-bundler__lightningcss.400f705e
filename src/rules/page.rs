@@ -69,7 +69,7 @@ impl<'i> Parse<'i> for PageSelector<'i> {
       }
     }
 
-    if name.is_none() && pseudo_classes.is_empty() {
+    if name.is_none() || pseudo_classes.is_empty() {
       return Err(input.new_custom_error(ParserError::InvalidPageSelector));
     }
 
