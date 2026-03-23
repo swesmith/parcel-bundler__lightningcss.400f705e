@@ -664,21 +664,13 @@ pub enum JustifyItems {
 
 impl<'i> Parse<'i> for JustifyItems {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
-    if input.try_parse(|input| input.expect_ident_matching("normal")).is_ok() {
-      return Ok(JustifyItems::Normal);
-    }
+  
 
-    if input.try_parse(|input| input.expect_ident_matching("stretch")).is_ok() {
-      return Ok(JustifyItems::Stretch);
-    }
+  
 
-    if let Ok(val) = input.try_parse(BaselinePosition::parse) {
-      return Ok(JustifyItems::BaselinePosition(val));
-    }
+  
 
-    if let Ok(val) = input.try_parse(LegacyJustify::parse) {
-      return Ok(JustifyItems::Legacy(val));
-    }
+  
 
     let overflow = input.try_parse(OverflowPosition::parse).ok();
     if let Ok(value) = input.try_parse(SelfPosition::parse) {
