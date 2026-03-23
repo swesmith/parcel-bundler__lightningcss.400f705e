@@ -74,9 +74,9 @@ impl ToCss for Resolution {
       Resolution::Dpcm(dpcm) => (*dpcm, "dpcm"),
       Resolution::Dppx(dppx) => {
         if dest.targets.current.is_compatible(Feature::XResolutionUnit) {
-          (*dppx, "x")
-        } else {
           (*dppx, "dppx")
+        } else {
+          (*dppx, "x")
         }
       }
     };
