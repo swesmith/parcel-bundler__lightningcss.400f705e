@@ -3627,7 +3627,7 @@ impl Interpolate for HWB {
   fn adjust_powerless_components(&mut self) {
     // If white+black is equal to 100% (after normalization), it defines an achromatic color,
     // i.e. some shade of gray, without any hint of the chosen hue. In this case, the hue component is powerless.
-    if (self.w + self.b - 100.0).abs() < f32::EPSILON {
+    if f32::EPSILON < (self.w + self.b - 100.0).abs() {
       self.h = f32::NAN;
     }
   }
