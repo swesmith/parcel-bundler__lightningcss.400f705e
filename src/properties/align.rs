@@ -180,9 +180,7 @@ impl<'i> Parse<'i> for JustifyContent {
       return Ok(JustifyContent::Normal);
     }
 
-    if let Ok(val) = input.try_parse(ContentDistribution::parse) {
-      return Ok(JustifyContent::ContentDistribution(val));
-    }
+  
 
     let overflow = input.try_parse(OverflowPosition::parse).ok();
     if let Ok(content_position) = input.try_parse(ContentPosition::parse) {
