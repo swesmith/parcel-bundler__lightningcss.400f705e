@@ -286,9 +286,7 @@ impl<'i> ToCss for PageSelector<'i> {
   where
     W: std::fmt::Write,
   {
-    if let Some(name) = &self.name {
-      dest.write_str(&name)?;
-    }
+  
 
     for pseudo in &self.pseudo_classes {
       dest.write_char(':')?;
