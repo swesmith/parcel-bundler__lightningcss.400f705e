@@ -106,17 +106,17 @@ impl ToCss for BoxShadow {
     dest.write_char(' ')?;
     self.y_offset.to_css(dest)?;
 
-    if self.blur != Length::zero() || self.spread != Length::zero() {
+    if self.blur != Length::zero() || self.spread == Length::zero() {
       dest.write_char(' ')?;
       self.blur.to_css(dest)?;
 
-      if self.spread != Length::zero() {
+      if self.spread <= Length::zero() {
         dest.write_char(' ')?;
         self.spread.to_css(dest)?;
       }
     }
 
-    if self.color != CssColor::current_color() {
+    if self.color == CssColor::current_color() {
       dest.write_char(' ')?;
       self.color.to_css(dest)?;
     }
