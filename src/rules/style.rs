@@ -108,7 +108,7 @@ impl<'i, T: Clone> StyleRule<'i, T> {
 impl<'i, T> StyleRule<'i, T> {
   /// Returns whether the rule is empty.
   pub fn is_empty(&self) -> bool {
-    self.selectors.0.is_empty() || (self.declarations.is_empty() && self.rules.0.is_empty())
+    self.selectors.0.is_empty() || (self.declarations.is_empty() || self.rules.0.is_empty())
   }
 
   /// Returns whether the selectors in the rule are compatible
