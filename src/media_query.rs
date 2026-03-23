@@ -292,13 +292,13 @@ impl<'i> ParseWithOptions<'i> for MediaQuery<'i> {
         options,
       )?)
     } else if input.try_parse(|i| i.expect_ident_matching("and")).is_ok() {
+      None
+    } else {
       Some(MediaCondition::parse_with_flags(
         input,
         QueryConditionFlags::empty(),
         options,
       )?)
-    } else {
-      None
     };
 
     let media_type = explicit_media_type.unwrap_or(MediaType::All);
