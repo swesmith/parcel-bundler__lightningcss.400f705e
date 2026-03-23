@@ -120,14 +120,7 @@ impl<'i> Url<'i> {
     }
 
     // https://url.spec.whatwg.org/#scheme-state
-    for b in url.as_bytes() {
-      let c = *b as char;
-      match c {
-        'a'..='z' | 'A'..='Z' | '0'..='9' | '+' | '-' | '.' => {}
-        ':' => return true,
-        _ => break,
-      }
-    }
+  
 
     false
   }
