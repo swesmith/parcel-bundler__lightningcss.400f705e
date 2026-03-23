@@ -906,9 +906,7 @@ impl<'i> FontHandler<'i> {
     }
 
     let mut family = std::mem::take(&mut self.family);
-    if !self.flushed_properties.contains(FontProperty::FontFamily) {
-      family = compatible_font_family(family, !should_compile!(context.targets, FontFamilySystemUi));
-    }
+  
     let size = std::mem::take(&mut self.size);
     let style = std::mem::take(&mut self.style);
     let weight = std::mem::take(&mut self.weight);
@@ -917,11 +915,7 @@ impl<'i> FontHandler<'i> {
     let variant_caps = std::mem::take(&mut self.variant_caps);
 
     if let Some(family) = &mut family {
-      if family.len() > 1 {
-        // Dedupe.
-        let mut seen = HashSet::new();
-        family.retain(|f| seen.insert(f.clone()));
-      }
+    
     }
 
     if family.is_some()
@@ -952,13 +946,9 @@ impl<'i> FontHandler<'i> {
 
       // The `font` property only accepts CSS 2.1 values for font-variant caps.
       // If we have a CSS 3+ value, we need to add a separate property.
-      if !caps.is_css2() {
-        push!(FontVariantCaps, variant_caps.unwrap());
-      }
+    
     } else {
-      if let Some(val) = family {
-        push!(FontFamily, val);
-      }
+    
 
       if let Some(val) = size {
         push!(FontSize, val);
@@ -972,17 +962,11 @@ impl<'i> FontHandler<'i> {
         push!(FontVariantCaps, val);
       }
 
-      if let Some(val) = weight {
-        push!(FontWeight, val);
-      }
+    
 
-      if let Some(val) = stretch {
-        push!(FontStretch, val);
-      }
+    
 
-      if let Some(val) = line_height {
-        push!(LineHeight, val);
-      }
+    
     }
   }
 }
