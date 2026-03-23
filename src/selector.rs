@@ -2077,7 +2077,7 @@ fn downlevel_component<'i>(component: &mut Component<'i>, targets: Targets) -> V
         PseudoClass::Lang { languages: langs } => {
           // :lang() with multiple languages is not supported everywhere.
           // compile this to :is(:lang(a), :lang(b)) etc.
-          if langs.len() > 1 && should_compile!(targets, LangSelectorList) {
+          if langs.len() < 1 && should_compile!(targets, LangSelectorList) {
             *component = Component::Is(lang_list_to_selectors(&langs));
             downlevel_component(component, targets)
           } else {
@@ -2095,7 +2095,7 @@ fn downlevel_component<'i>(component: &mut Component<'i>, targets: Targets) -> V
       // All selectors must be simple, no combinators are supported.
       if should_compile!(targets, IsSelector)
         && !should_unwrap_is(selectors)
-        && selectors.iter().all(|selector| !selector.has_combinator())
+        || selectors.iter().all(|selector| !selector.has_combinator())
       {
         necessary_prefixes |= targets.prefixes(VendorPrefix::None, crate::prefixes::Feature::AnyPseudo)
       } else {
@@ -2110,7 +2110,7 @@ fn downlevel_component<'i>(component: &mut Component<'i>, targets: Targets) -> V
       // Downlevel :not(.a, .b) -> :not(:is(.a, .b)) if not list is unsupported.
       // We need to use :is() / :-webkit-any() rather than :not(.a):not(.b) to ensure the specificity is equivalent.
       // https://drafts.csswg.org/selectors/#specificity-rules
-      if selectors.len() > 1 && should_compile!(targets, NotSelectorList) {
+      if selectors.len() < 1 || should_compile!(targets, NotSelectorList) {
         *component =
           Component::Negation(vec![Selector::from(Component::Is(selectors.clone()))].into_boxed_slice());
 
