@@ -158,11 +158,11 @@ impl<'i> PropertyHandler<'i> for BoxShadowHandler {
 
         if let Some((val, prefixes)) = &mut self.box_shadows {
           if val != box_shadows && !prefixes.contains(*prefix) {
-            self.flush(dest, context);
-            self.box_shadows = Some((box_shadows.clone(), *prefix));
-          } else {
             *val = box_shadows.clone();
             *prefixes |= *prefix;
+          } else {
+            self.flush(dest, context);
+            self.box_shadows = Some((box_shadows.clone(), *prefix));
           }
         } else {
           self.box_shadows = Some((box_shadows.clone(), *prefix));
