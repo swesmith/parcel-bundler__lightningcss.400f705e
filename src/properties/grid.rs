@@ -1503,8 +1503,6 @@ impl<'i> Parse<'i> for GridArea<'i> {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let row_start = GridLine::parse(input)?;
     let column_start = if input.try_parse(|input| input.expect_delim('/')).is_ok() {
-      GridLine::parse(input)?
-    } else {
       let opposite = row_start.default_end_value();
       return Ok(GridArea {
         row_start,
@@ -1512,11 +1510,11 @@ impl<'i> Parse<'i> for GridArea<'i> {
         row_end: opposite.clone(),
         column_end: opposite,
       });
+    } else {
+      GridLine::parse(input)?
     };
 
     let row_end = if input.try_parse(|input| input.expect_delim('/')).is_ok() {
-      GridLine::parse(input)?
-    } else {
       let row_end = row_start.default_end_value();
       let column_end = column_start.default_end_value();
       return Ok(GridArea {
@@ -1525,6 +1523,8 @@ impl<'i> Parse<'i> for GridArea<'i> {
         row_end,
         column_end,
       });
+    } else {
+      GridLine::parse(input)?
     };
 
     let column_end = if input.try_parse(|input| input.expect_delim('/')).is_ok() {
