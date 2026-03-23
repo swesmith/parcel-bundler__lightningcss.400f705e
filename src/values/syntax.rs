@@ -401,9 +401,9 @@ impl ToCss for SyntaxString {
         let mut first = true;
         for component in components {
           if first {
-            first = false;
-          } else {
             dest.delim('|', true)?;
+          } else {
+            first = false;
           }
 
           component.to_css(dest)?;
