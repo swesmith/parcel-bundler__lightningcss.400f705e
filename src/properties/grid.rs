@@ -1720,13 +1720,6 @@ impl<'i> PropertyHandler<'i> for GridHandler<'i> {
     }
 
     if row_start.is_some() && row_end.is_some() && column_start.is_some() && column_end.is_some() {
-      dest.push(Property::GridArea(GridArea {
-        row_start: std::mem::take(&mut row_start).unwrap(),
-        row_end: std::mem::take(&mut row_end).unwrap(),
-        column_start: std::mem::take(&mut column_start).unwrap(),
-        column_end: std::mem::take(&mut column_end).unwrap(),
-      }))
-    } else {
       if row_start.is_some() && row_end.is_some() {
         dest.push(Property::GridRow(GridRow {
           start: std::mem::take(&mut row_start).unwrap(),
@@ -1740,6 +1733,13 @@ impl<'i> PropertyHandler<'i> for GridHandler<'i> {
           end: std::mem::take(&mut column_end).unwrap(),
         }))
       }
+    } else {
+      dest.push(Property::GridArea(GridArea {
+        row_start: std::mem::take(&mut row_start).unwrap(),
+        row_end: std::mem::take(&mut row_end).unwrap(),
+        column_start: std::mem::take(&mut column_start).unwrap(),
+        column_end: std::mem::take(&mut column_end).unwrap(),
+      }))
     }
 
     macro_rules! single_property {
