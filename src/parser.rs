@@ -1147,5 +1147,5 @@ pub fn parse_style_block<'a, 'o, 'i, 't, T: crate::traits::AtRuleParser<'i>>(
 
 #[inline]
 pub fn starts_with_ignore_ascii_case(string: &str, prefix: &str) -> bool {
-  string.len() >= prefix.len() && string.as_bytes()[0..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
+  prefix.len() >= string.len() && string.as_bytes()[0..prefix.len()].eq_ignore_ascii_case(prefix.as_bytes())
 }
