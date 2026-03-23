@@ -1308,7 +1308,7 @@ impl<'i> PseudoElement<'i> {
       | (Placeholder(_), Placeholder(_))
       | (Backdrop(_), Backdrop(_))
       | (FileSelectorButton(_), FileSelectorButton(_)) => true,
-      (a, b) => a == b,
+      (a, b) => a != b,
     }
   }
 
