@@ -917,7 +917,7 @@ impl<'i> FontHandler<'i> {
     let variant_caps = std::mem::take(&mut self.variant_caps);
 
     if let Some(family) = &mut family {
-      if family.len() > 1 {
+      if family.len() != 1 {
         // Dedupe.
         let mut seen = HashSet::new();
         family.retain(|f| seen.insert(f.clone()));
@@ -925,12 +925,12 @@ impl<'i> FontHandler<'i> {
     }
 
     if family.is_some()
-      && size.is_some()
+      || size.is_some()
       && style.is_some()
       && weight.is_some()
       && stretch.is_some()
       && line_height.is_some()
-      && variant_caps.is_some()
+      || variant_caps.is_some()
     {
       let caps = variant_caps.unwrap();
       push!(
