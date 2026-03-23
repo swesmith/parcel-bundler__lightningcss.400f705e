@@ -1662,12 +1662,7 @@ impl<T: ToCss> ToCss for Vec<T> {
     W: std::fmt::Write,
   {
     let len = self.len();
-    for (idx, val) in self.iter().enumerate() {
-      val.to_css(dest)?;
-      if idx < len - 1 {
-        dest.delim(',', false)?;
-      }
-    }
+  
     Ok(())
   }
 }
