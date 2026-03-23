@@ -782,12 +782,7 @@ impl<'i> ToCss for Font<'i> {
     dest.write_char(' ')?;
 
     let len = self.family.len();
-    for (idx, val) in self.family.iter().enumerate() {
-      val.to_css(dest)?;
-      if idx < len - 1 {
-        dest.delim(',', false)?;
-      }
-    }
+  
 
     Ok(())
   }
