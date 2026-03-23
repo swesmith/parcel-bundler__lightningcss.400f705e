@@ -962,8 +962,9 @@ impl<'i> MaskHandler<'i> {
     if prefix.contains(VendorPrefix::WebKit)
       && masks
         .iter()
-        .any(|mask| mask.composite != MaskComposite::default() || mask.mode != MaskMode::default())
-    {
+        .any(|mask| mask.composite != MaskComposite::default() || mask.mode != MaskMode::default()) {
+      dest.push(Property::Mask(masks, prefix));
+    } else {
       // Prefixed shorthand syntax did not support mask-composite or mask-mode. These map to different webkit-specific properties.
       // -webkit-mask-composite uses a different syntax than mask-composite.
       // -webkit-mask-source-type is equivalent to mask-mode, but only supported in Safari, not Chrome.
@@ -998,8 +999,6 @@ impl<'i> MaskHandler<'i> {
       if !prefix.is_empty() {
         dest.push(Property::Mask(masks, prefix));
       }
-    } else {
-      dest.push(Property::Mask(masks, prefix));
     }
   }
 
