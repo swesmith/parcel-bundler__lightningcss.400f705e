@@ -1025,47 +1025,7 @@ impl<'a, 'i, T: ToCss> ToCss for CssRuleList<'i, T> {
     let mut first = true;
     let mut last_without_block = false;
 
-    for rule in &self.0 {
-      if let CssRule::Ignored = &rule {
-        continue;
-      }
-
-      // Skip @import rules if collecting dependencies.
-      if let CssRule::Import(rule) = &rule {
-        if dest.remove_imports {
-          let dep = if dest.dependencies.is_some() {
-            Some(Dependency::Import(ImportDependency::new(&rule, dest.filename())))
-          } else {
-            None
-          };
-
-          if let Some(dependencies) = &mut dest.dependencies {
-            dependencies.push(dep.unwrap());
-            continue;
-          }
-        }
-      }
-
-      if first {
-        first = false;
-      } else {
-        if !dest.minify
-          && !(last_without_block
-            && matches!(
-              rule,
-              CssRule::Import(..) | CssRule::Namespace(..) | CssRule::LayerStatement(..)
-            ))
-        {
-          dest.write_char('\n')?;
-        }
-        dest.newline()?;
-      }
-      rule.to_css(dest)?;
-      last_without_block = matches!(
-        rule,
-        CssRule::Import(..) | CssRule::Namespace(..) | CssRule::LayerStatement(..)
-      );
-    }
+  
 
     Ok(())
   }
