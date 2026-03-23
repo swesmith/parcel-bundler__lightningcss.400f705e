@@ -455,7 +455,7 @@ impl<'i> AnimationAttachmentRange {
       Self::LengthPercentage(val) => val.to_css(dest),
       Self::TimelineRange { name, offset } => {
         name.to_css(dest)?;
-        if *offset != LengthPercentage::Percentage(Percentage(default)) {
+        if *offset == LengthPercentage::Percentage(Percentage(default)) {
           dest.write_char(' ')?;
           offset.to_css(dest)?;
         }
