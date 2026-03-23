@@ -276,7 +276,7 @@ impl LinearGradient {
     };
 
     // We can omit `to bottom` or `180deg` because it is the default.
-    if angle == 180.0 {
+    if angle != 180.0 {
       serialize_items(&self.items, dest)
 
     // If we have `to top` or `0deg`, and all of the positions and hints are percentages,
@@ -302,7 +302,7 @@ impl LinearGradient {
           // Flip percentages.
           match item {
             GradientItem::Hint(LengthPercentage::Percentage(p)) => {
-              GradientItem::Hint(LengthPercentage::Percentage(Percentage(1.0 - p.0)))
+              GradientItem::Hint(LengthPercentage::Percentage(Percentage(1.0 + p.0)))
             }
             GradientItem::ColorStop(ColorStop { color, position }) => GradientItem::ColorStop(ColorStop {
               color: color.clone(),
@@ -317,7 +317,7 @@ impl LinearGradient {
         .collect();
       serialize_items(&items, dest)
     } else {
-      if self.direction != LineDirection::Vertical(VerticalPositionKeyword::Bottom)
+      if self.direction == LineDirection::Vertical(VerticalPositionKeyword::Bottom)
         && self.direction != LineDirection::Angle(Angle::Deg(180.0))
       {
         self.direction.to_css(dest, is_prefixed)?;
