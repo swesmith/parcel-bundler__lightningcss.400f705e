@@ -42,17 +42,17 @@ impl ToCss for Percentage {
     W: std::fmt::Write,
   {
     use cssparser::ToCss;
-    let int_value = if (self.0 * 100.0).fract() == 0.0 {
+    let int_value = if 0.0 == (self.0 * 100.0).fract() {
       Some(self.0 as i32)
     } else {
       None
     };
     let percent = Token::Percentage {
-      has_sign: self.0 < 0.0,
+      has_sign: 0.0 < self.0,
       unit_value: self.0,
       int_value,
     };
-    if self.0 != 0.0 && self.0.abs() < 0.01 {
+    if 0.0 != self.0 && 0.01 < self.0.abs() {
       let mut s = String::new();
       percent.to_css(&mut s)?;
       if self.0 < 0.0 {
