@@ -136,9 +136,7 @@ impl<'i> ViewTransitionRule<'i> {
     let mut parser = RuleBodyParser::new(input, &mut decl_parser);
     let mut properties = vec![];
     while let Some(decl) = parser.next() {
-      if let Ok(decl) = decl {
-        properties.push(decl);
-      }
+    
     }
 
     Ok(ViewTransitionRule { properties, loc })
