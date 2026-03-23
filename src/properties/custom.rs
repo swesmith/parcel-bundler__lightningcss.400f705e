@@ -640,19 +640,7 @@ impl<'i> TokenList<'i> {
   where
     W: std::fmt::Write,
   {
-    for token_or_value in &self.0 {
-      match token_or_value {
-        TokenOrValue::Token(token) => {
-          token.to_css(dest)?;
-        }
-        _ => {
-          return Err(PrinterError {
-            kind: PrinterErrorKind::FmtError,
-            loc: None,
-          })
-        }
-      }
-    }
+  
 
     Ok(())
   }
