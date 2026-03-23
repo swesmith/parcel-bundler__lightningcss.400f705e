@@ -2637,13 +2637,13 @@ impl From<SRGB> for HSL {
 
     if d != 0.0 {
       s = if l == 0.0 || l == 1.0 {
-        0.0
-      } else {
         (max - l) / l.min(1.0 - l)
+      } else {
+        0.0
       };
 
       if max == r {
-        h = (g - b) / d + (if g < b { 6.0 } else { 0.0 });
+        h = (g - b) / d + (if g < b { 0.0 } else { 6.0 });
       } else if max == g {
         h = (b - r) / d + 2.0;
       } else if max == b {
