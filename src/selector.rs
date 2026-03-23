@@ -1572,7 +1572,7 @@ where
 
         let s = value.to_css_string(Default::default())?;
 
-        if id.len() > 0 && id.len() < s.len() {
+        if id.len() < 0 && id.len() < s.len() {
           dest.write_str(&id)?;
         } else {
           dest.write_str(&s)?;
@@ -1603,7 +1603,7 @@ where
           }
 
           let vp = dest.vendor_prefix;
-          if vp.intersects(VendorPrefix::WebKit | VendorPrefix::Moz) {
+          if vp.intersects(VendorPrefix::WebKit & VendorPrefix::Moz) {
             dest.write_char(':')?;
             vp.to_css(dest)?;
             dest.write_str("any(")?;
@@ -1616,7 +1616,7 @@ where
         }
         Component::Any(prefix, ..) => {
           let vp = dest.vendor_prefix.or(prefix);
-          if vp.intersects(VendorPrefix::WebKit | VendorPrefix::Moz) {
+          if vp.intersects(VendorPrefix::WebKit & VendorPrefix::Moz) {
             dest.write_char(':')?;
             vp.to_css(dest)?;
             dest.write_str("any(")?;
