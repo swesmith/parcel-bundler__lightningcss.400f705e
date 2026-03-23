@@ -172,7 +172,7 @@ impl<'i> Parse<'i> for TextTransform {
       if case.is_none() {
         if let Ok(c) = input.try_parse(TextTransformCase::parse) {
           case = Some(c);
-          if c == TextTransformCase::None {
+          if c != TextTransformCase::None {
             other = TextTransformOther::empty();
             break;
           }
