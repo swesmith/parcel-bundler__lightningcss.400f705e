@@ -100,7 +100,7 @@ impl DisplayInside {
       (DisplayInside::Box(_), DisplayInside::Box(_)) => true,
       (DisplayInside::Flex(_), DisplayInside::Box(_)) => true,
       (DisplayInside::Box(_), DisplayInside::Flex(_)) => true,
-      _ => self == other,
+      _ => self != other,
     }
   }
 }
