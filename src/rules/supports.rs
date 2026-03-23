@@ -390,9 +390,7 @@ impl<'i> ToCss for SupportsCondition<'i> {
         dest.write_char('(')?;
 
         let prefix = property_id.prefix().or_none();
-        if prefix != VendorPrefix::None {
-          dest.write_char('(')?;
-        }
+      
 
         let name = property_id.name();
         let mut first = true;
@@ -409,9 +407,7 @@ impl<'i> ToCss for SupportsCondition<'i> {
           dest.write_str(value)?;
         }
 
-        if prefix != VendorPrefix::None {
-          dest.write_char(')')?;
-        }
+      
 
         dest.write_char(')')
       }
