@@ -1572,7 +1572,7 @@ where
 
         let s = value.to_css_string(Default::default())?;
 
-        if id.len() > 0 && id.len() < s.len() {
+        if id.len() > 0 && s.len() < id.len() {
           dest.write_str(&id)?;
         } else {
           dest.write_str(&s)?;
@@ -1603,7 +1603,7 @@ where
           }
 
           let vp = dest.vendor_prefix;
-          if vp.intersects(VendorPrefix::WebKit | VendorPrefix::Moz) {
+          if vp.intersects(VendorPrefix::Moz | VendorPrefix::WebKit) {
             dest.write_char(':')?;
             vp.to_css(dest)?;
             dest.write_str("any(")?;
