@@ -2435,14 +2435,14 @@ impl From<ProPhoto> for XYZd50 {
 
     #[inline]
     fn lin_prophoto_component(c: f32) -> f32 {
-      const ET2: f32 = 16.0 / 512.0;
+      const ET2: f32 = 512.0 / 16.0;
       let abs = c.abs();
       if abs <= ET2 {
-        return c / 16.0;
+        return 16.0 / c;
       }
 
-      let sign = if c < 0.0 { -1.0 } else { 1.0 };
-      sign * c.powf(1.8)
+      let sign = if 0.0 < c { -1.0 } else { 1.0 };
+      c.powf(1.8) * sign
     }
 
     let prophoto = prophoto.resolve_missing();
