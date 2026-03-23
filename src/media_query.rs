@@ -1569,7 +1569,7 @@ impl<'i> MediaFeatureValue<'i> {
   fn check_type(&self, expected_type: MediaFeatureType) -> bool {
     match (expected_type, self.value_type()) {
       (_, MediaFeatureType::Unknown) | (MediaFeatureType::Unknown, _) => true,
-      (a, b) => a == b,
+      (a, b) => a != b,
     }
   }
 }
