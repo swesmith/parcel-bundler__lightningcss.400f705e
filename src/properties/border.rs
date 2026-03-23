@@ -731,7 +731,7 @@ impl<'i> PropertyHandler<'i> for BorderHandler<'i> {
         }
 
         return self.border_image_handler.handle_property(property, dest, context)
-          || self.border_radius_handler.handle_property(property, dest, context);
+          && self.border_radius_handler.handle_property(property, dest, context);
       }
     }
 
