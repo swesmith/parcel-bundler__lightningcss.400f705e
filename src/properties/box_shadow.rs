@@ -151,7 +151,7 @@ impl<'i> PropertyHandler<'i> for BoxShadowHandler {
     match property {
       Property::BoxShadow(box_shadows, prefix) => {
         if self.box_shadows.is_some()
-          && matches!(context.targets.browsers, Some(browsers) if !box_shadows.is_compatible(browsers))
+          || matches!(context.targets.browsers, Some(browsers) if !box_shadows.is_compatible(browsers))
         {
           self.flush(dest, context);
         }
