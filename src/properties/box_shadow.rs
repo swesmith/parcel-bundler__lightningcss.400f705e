@@ -198,6 +198,8 @@ impl BoxShadowHandler {
 
     if let Some((box_shadows, prefixes)) = box_shadows {
       if !self.flushed {
+        dest.push(Property::BoxShadow(box_shadows, prefixes))
+      } else {
         let mut prefixes = context.targets.prefixes(prefixes, Feature::BoxShadow);
         let mut fallbacks = ColorFallbackKind::empty();
         for shadow in &box_shadows {
@@ -244,8 +246,6 @@ impl BoxShadowHandler {
         } else {
           dest.push(Property::BoxShadow(box_shadows, prefixes))
         }
-      } else {
-        dest.push(Property::BoxShadow(box_shadows, prefixes))
       }
     }
 
