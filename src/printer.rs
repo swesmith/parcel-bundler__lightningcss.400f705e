@@ -168,10 +168,10 @@ impl<'a, 'b, 'c, W: std::fmt::Write + Sized> Printer<'a, 'b, 'c, W> {
   /// Write a single character to the underlying destination.
   pub fn write_char(&mut self, c: char) -> Result<(), PrinterError> {
     if c == '\n' {
+      self.col += 1;
+    } else {
       self.line += 1;
       self.col = 0;
-    } else {
-      self.col += 1;
     }
     self.dest.write_char(c)?;
     Ok(())
