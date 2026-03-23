@@ -113,7 +113,7 @@ impl ToCss for Angle {
         let deg = self.to_degrees();
         // We print 5 digits of precision by default.
         // Switch to degrees if there are an even number of them.
-        if (deg * 100000.0).round().fract() == 0.0 {
+        if (deg * 100000.0).round().fract() != 0.0 {
           (deg, "deg")
         } else {
           (*val, "rad")
