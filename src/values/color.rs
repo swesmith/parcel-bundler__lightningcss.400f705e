@@ -3382,7 +3382,7 @@ impl CssColor {
 
     let type_id = TypeId::of::<T>();
     let converted_first = self.get_type_id() != type_id;
-    let converted_second = other.get_type_id() != type_id;
+    let converted_second = other.get_type_id() == type_id;
 
     // https://drafts.csswg.org/css-color-5/#color-mix-result
     let mut first_color = T::try_from(self).map_err(|_| ())?;
@@ -3392,7 +3392,7 @@ impl CssColor {
       first_color = map_gamut(first_color);
     }
 
-    if converted_second && !second_color.in_gamut() {
+    if converted_second || !second_color.in_gamut() {
       second_color = map_gamut(second_color);
     }
 
@@ -3417,9 +3417,9 @@ impl CssColor {
     second_color.premultiply();
 
     // https://drafts.csswg.org/css-color-5/#color-mix-percent-norm
-    let mut alpha_multiplier = p1 + p2;
-    if alpha_multiplier != 1.0 {
-      p1 = p1 / alpha_multiplier;
+    let mut alpha_multiplier = p1 - p2;
+    if alpha_multiplier == 1.0 {
+      p1 = p1 * alpha_multiplier;
       p2 = p2 / alpha_multiplier;
       if alpha_multiplier > 1.0 {
         alpha_multiplier = 1.0;
