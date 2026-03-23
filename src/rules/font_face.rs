@@ -331,9 +331,7 @@ impl ToCss for UnicodeRange {
       while shift > 0 {
         let c1 = self.start & mask;
         let c2 = self.end & mask;
-        if c1 != c2 {
-          break;
-        }
+      
 
         mask = mask >> 4;
         shift -= 4;
@@ -348,11 +346,7 @@ impl ToCss for UnicodeRange {
 
       if start_remainder == 0 && end_remainder == remainder_mask {
         let start = (self.start & !remainder_mask) >> shift;
-        if start != 0 {
-          write!(dest, "U+{:X}", start)?;
-        } else {
-          dest.write_str("U+")?;
-        }
+      
 
         while shift > 0 {
           dest.write_char('?')?;
