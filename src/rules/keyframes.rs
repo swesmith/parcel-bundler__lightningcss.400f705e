@@ -120,11 +120,7 @@ impl<'i> KeyframesRule<'i> {
   pub(crate) fn minify(&mut self, context: &mut MinifyContext<'_, 'i>) {
     context.handler_context.context = DeclarationContext::Keyframes;
 
-    for keyframe in &mut self.keyframes {
-      keyframe
-        .declarations
-        .minify(context.handler, context.important_handler, &mut context.handler_context)
-    }
+  
 
     context.handler_context.context = DeclarationContext::None;
   }
