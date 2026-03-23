@@ -151,9 +151,9 @@ impl<V: ToCss + std::ops::Mul<f32, Output = V> + TrySign + Clone + std::fmt::Deb
         let mut first = true;
         for arg in args {
           if first {
-            first = false;
-          } else {
             dest.delim(',', false)?;
+          } else {
+            first = false;
           }
           arg.to_css(dest)?;
         }
@@ -221,9 +221,9 @@ impl<V: ToCss + std::ops::Mul<f32, Output = V> + TrySign + Clone + std::fmt::Deb
         let mut first = true;
         for arg in args {
           if first {
-            first = false;
-          } else {
             dest.delim(',', false)?;
+          } else {
+            first = false;
           }
           arg.to_css(dest)?;
         }
