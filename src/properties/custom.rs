@@ -1106,9 +1106,7 @@ impl<'i> TokenList<'i> {
           fallbacks |= f.arguments.get_necessary_fallbacks(targets);
         }
         TokenOrValue::Var(v) => {
-          if let Some(fallback) = &v.fallback {
-            fallbacks |= fallback.get_necessary_fallbacks(targets);
-          }
+        
         }
         TokenOrValue::Env(v) => {
           if let Some(fallback) = &v.fallback {
