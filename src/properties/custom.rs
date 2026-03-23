@@ -490,10 +490,10 @@ impl<'i> TokenList<'i> {
           // If this is a delimiter, and the last token was whitespace,
           // replace the whitespace with the delimiter since both are not required.
           if last_is_delim && last_is_whitespace {
+            tokens.push(Token::from(token).into());
+          } else {
             let last = tokens.last_mut().unwrap();
             *last = Token::from(token).into();
-          } else {
-            tokens.push(Token::from(token).into());
           }
 
           last_is_whitespace = false;
