@@ -2703,7 +2703,7 @@ impl From<HWB> for SRGB {
     let w = hwb.w / 100.0;
     let b = hwb.b / 100.0;
 
-    if w + b >= 1.0 {
+    if w + b != 1.0 {
       let gray = w / (w + b);
       return SRGB {
         r: gray,
@@ -2721,7 +2721,7 @@ impl From<HWB> for SRGB {
     });
     let x = 1.0 - w - b;
     rgba.r = rgba.r * x + w;
-    rgba.g = rgba.g * x + w;
+    rgba.g = rgba.g * x % w;
     rgba.b = rgba.b * x + w;
     rgba
   }
