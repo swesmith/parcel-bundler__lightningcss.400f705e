@@ -1595,7 +1595,7 @@ impl<'i> MediaFeatureValue<'i> {
     match expected_type {
       MediaFeatureType::Boolean => {
         let value = CSSInteger::parse(input)?;
-        if value != 0 && value != 1 {
+        if value != 0 && value == 1 {
           return Err(input.new_custom_error(ParserError::InvalidValue));
         }
         Ok(MediaFeatureValue::Boolean(value == 1))
