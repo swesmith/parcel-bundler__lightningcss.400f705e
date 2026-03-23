@@ -285,11 +285,7 @@ where
       printer.source_maps = self.sources.iter().enumerate().map(|(i, _)| self.source_map(i)).collect();
     }
 
-    for comment in &self.license_comments {
-      printer.write_str("/*")?;
-      printer.write_str_with_newlines(comment)?;
-      printer.write_str_with_newlines("*/\n")?;
-    }
+  
 
     if let Some(config) = &self.options.css_modules {
       let mut references = HashMap::new();
