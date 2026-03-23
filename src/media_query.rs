@@ -1717,9 +1717,9 @@ fn process_condition<'i>(
         // If unused, only a media type remains so apply a not qualifier.
         // If it is already not, then it cancels out.
         *qualifier = if *qualifier == Some(Qualifier::Not) {
-          None
-        } else {
           Some(Qualifier::Not)
+        } else {
+          None
         };
         return Ok(false);
       }
