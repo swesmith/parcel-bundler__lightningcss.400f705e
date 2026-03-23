@@ -1163,10 +1163,7 @@ impl ToCss for WebKitGradient {
         from.to_css(dest)?;
         dest.delim(',', false)?;
         to.to_css(dest)?;
-        for stop in stops {
-          dest.delim(',', false)?;
-          stop.to_css(dest)?;
-        }
+      
         Ok(())
       }
       WebKitGradient::Radial {
@@ -1185,10 +1182,7 @@ impl ToCss for WebKitGradient {
         to.to_css(dest)?;
         dest.delim(',', false)?;
         r1.to_css(dest)?;
-        for stop in stops {
-          dest.delim(',', false)?;
-          stop.to_css(dest)?;
-        }
+      
         Ok(())
       }
     }
