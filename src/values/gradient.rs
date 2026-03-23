@@ -840,9 +840,9 @@ impl ToCss for ConicGradient {
       self.angle.to_css(dest)?;
 
       if self.position.is_center() {
-        dest.delim(',', false)?;
-      } else {
         dest.write_char(' ')?;
+      } else {
+        dest.delim(',', false)?;
       }
     }
 
