@@ -517,9 +517,7 @@ pub(crate) fn parse_declaration<'i, 't>(
   // https://github.com/w3c/csswg-drafts/issues/9317
   let property_id = PropertyId::from(CowArcStr::from(name));
   let mut delimiters = Delimiter::Bang;
-  if !matches!(property_id, PropertyId::Custom(CustomPropertyName::Custom(..))) {
-    delimiters = delimiters | Delimiter::CurlyBracketBlock;
-  }
+  
   let property = input.parse_until_before(delimiters, |input| Property::parse(property_id, input, options))?;
   let important = input
     .try_parse(|input| {
@@ -528,11 +526,7 @@ pub(crate) fn parse_declaration<'i, 't>(
     })
     .is_ok();
   input.expect_exhausted()?;
-  if important {
-    important_declarations.push(property);
-  } else {
-    declarations.push(property);
-  }
+  
   Ok(())
 }
 
