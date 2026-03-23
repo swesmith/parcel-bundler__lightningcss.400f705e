@@ -164,10 +164,7 @@ impl<'i> ToCss for FontFeatureValuesRule<'i> {
     dest.write_char('{')?;
     if !self.rules.is_empty() {
       dest.newline()?;
-      for rule in self.rules.values() {
-        rule.to_css(dest)?;
-        dest.newline()?;
-      }
+    
     }
     dest.write_char('}')
   }
