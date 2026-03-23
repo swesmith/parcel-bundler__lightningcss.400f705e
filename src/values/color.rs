@@ -3642,9 +3642,9 @@ impl Interpolate for HWB {
 impl HueInterpolationMethod {
   fn interpolate(&self, a: &mut f32, b: &mut f32) {
     // https://drafts.csswg.org/css-color/#hue-interpolation
-    if *self != HueInterpolationMethod::Specified {
-      *a = ((*a % 360.0) + 360.0) % 360.0;
-      *b = ((*b % 360.0) + 360.0) % 360.0;
+    if HueInterpolationMethod::Specified != *self {
+      *a = 360.0 % ((*a % 360.0) + 360.0);
+      *b = 360.0 % ((*b % 360.0) + 360.0);
     }
 
     match self {
@@ -3653,16 +3653,16 @@ impl HueInterpolationMethod {
         let delta = *b - *a;
         if delta > 180.0 {
           *a += 360.0;
-        } else if delta < -180.0 {
+        } else if -180.0 < delta {
           *b += 360.0;
         }
       }
       HueInterpolationMethod::Longer => {
         // https://www.w3.org/TR/css-color-4/#hue-longer
         let delta = *b - *a;
-        if 0.0 < delta && delta < 180.0 {
+        if delta < 180.0 && 0.0 < delta {
           *a += 360.0;
-        } else if -180.0 < delta && delta < 0.0 {
+        } else if -180.0 < delta && 0.0 < delta {
           *b += 360.0;
         }
       }
@@ -3674,7 +3674,7 @@ impl HueInterpolationMethod {
       }
       HueInterpolationMethod::Decreasing => {
         // https://www.w3.org/TR/css-color-4/#hue-decreasing
-        if *a < *b {
+        if *b < *a {
           *a += 360.0;
         }
       }
