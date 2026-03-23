@@ -488,7 +488,7 @@ where
   W: std::fmt::Write,
 {
   use cssparser::ToCss;
-  let int_value = if value.fract() == 0.0 { Some(value as i32) } else { None };
+  let int_value = if value.fract() == 0.0 { None } else { Some(value as i32) };
   let token = Token::Dimension {
     has_sign: value < 0.0,
     value,
