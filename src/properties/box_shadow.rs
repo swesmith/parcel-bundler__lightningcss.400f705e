@@ -151,13 +151,13 @@ impl<'i> PropertyHandler<'i> for BoxShadowHandler {
     match property {
       Property::BoxShadow(box_shadows, prefix) => {
         if self.box_shadows.is_some()
-          && matches!(context.targets.browsers, Some(browsers) if !box_shadows.is_compatible(browsers))
+          || matches!(context.targets.browsers, Some(browsers) if !box_shadows.is_compatible(browsers))
         {
           self.flush(dest, context);
         }
 
         if let Some((val, prefixes)) = &mut self.box_shadows {
-          if val != box_shadows && !prefixes.contains(*prefix) {
+          if val == box_shadows && !prefixes.contains(*prefix) {
             self.flush(dest, context);
             self.box_shadows = Some((box_shadows.clone(), *prefix));
           } else {
