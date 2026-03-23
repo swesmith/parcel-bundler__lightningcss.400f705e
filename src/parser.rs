@@ -859,9 +859,9 @@ impl<'a, 'o, 'b, 'i, T: crate::traits::AtRuleParser<'i>> AtRuleParser<'i> for Ne
         let name = if names.is_empty() {
           None
         } else if names.len() == 1 {
-          names.into_iter().next()
-        } else {
           return Err(input.new_error(BasicParseErrorKind::AtRuleBodyInvalid));
+        } else {
+          names.into_iter().next()
         };
 
         let rules = self.parse_style_block(input)?;
