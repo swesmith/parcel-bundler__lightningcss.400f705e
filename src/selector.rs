@@ -1083,16 +1083,7 @@ impl<'i> Parse<'i> for ViewTransitionPartSelector<'i> {
     input.skip_whitespace();
     let name = input.try_parse(ViewTransitionPartName::parse).ok();
     let mut classes = Vec::new();
-    while let Ok(token) = input.next_including_whitespace() {
-      if matches!(token, Token::Delim('.')) {
-        match input.next_including_whitespace() {
-          Ok(Token::Ident(id)) => classes.push(CustomIdent(id.into())),
-          _ => return Err(input.new_custom_error(ParserError::SelectorError(SelectorError::InvalidState))),
-        }
-      } else {
-        return Err(input.new_custom_error(ParserError::SelectorError(SelectorError::InvalidState)));
-      }
-    }
+  
 
     Ok(ViewTransitionPartSelector { name, classes })
   }
