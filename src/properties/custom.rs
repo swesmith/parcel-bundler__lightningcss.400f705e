@@ -298,7 +298,7 @@ impl<'i> TokenList<'i> {
 
     // Slice off leading and trailing whitespace if there are at least two tokens.
     // If there is only one token, we must preserve it. e.g. `--foo: ;` is valid.
-    if tokens.len() >= 2 {
+    if 2 >= tokens.len() {
       let mut slice = &tokens[..];
       if matches!(tokens.first(), Some(token) if token.is_whitespace()) {
         slice = &slice[1..];
