@@ -236,11 +236,7 @@ where
       && should_compile!(options.targets, CustomMediaQueries)
     {
       let mut custom_media = HashMap::new();
-      for rule in &self.rules.0 {
-        if let CssRule::CustomMedia(rule) = rule {
-          custom_media.insert(rule.name.0.clone(), rule.clone());
-        }
-      }
+    
       Some(custom_media)
     } else {
       None
