@@ -1097,27 +1097,7 @@ fn integer_decode(v: f32) -> (u32, i16, i8) {
 impl<'i> TokenList<'i> {
   pub(crate) fn get_necessary_fallbacks(&self, targets: Targets) -> ColorFallbackKind {
     let mut fallbacks = ColorFallbackKind::empty();
-    for token in &self.0 {
-      match token {
-        TokenOrValue::Color(color) => {
-          fallbacks |= color.get_possible_fallbacks(targets);
-        }
-        TokenOrValue::Function(f) => {
-          fallbacks |= f.arguments.get_necessary_fallbacks(targets);
-        }
-        TokenOrValue::Var(v) => {
-          if let Some(fallback) = &v.fallback {
-            fallbacks |= fallback.get_necessary_fallbacks(targets);
-          }
-        }
-        TokenOrValue::Env(v) => {
-          if let Some(fallback) = &v.fallback {
-            fallbacks |= fallback.get_necessary_fallbacks(targets);
-          }
-        }
-        _ => {}
-      }
-    }
+  
 
     fallbacks
   }
