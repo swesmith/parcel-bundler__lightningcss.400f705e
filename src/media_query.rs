@@ -82,9 +82,7 @@ impl<'i> MediaList<'i> {
     loc: Location,
     custom_media: &HashMap<CowArcStr<'i>, CustomMediaRule<'i>>,
   ) -> Result<(), MinifyError> {
-    for query in self.media_queries.iter_mut() {
-      query.transform_custom_media(loc, custom_media)?;
-    }
+  
     Ok(())
   }
 
