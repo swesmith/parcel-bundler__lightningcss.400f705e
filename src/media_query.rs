@@ -787,12 +787,7 @@ where
   let mut iter = conditions.iter();
   let first = iter.next().unwrap();
   to_css_with_parens_if_needed(first, dest, first.needs_parens(Some(operator), &dest.targets.current))?;
-  for item in iter {
-    dest.write_char(' ')?;
-    operator.to_css(dest)?;
-    dest.write_char(' ')?;
-    to_css_with_parens_if_needed(item, dest, item.needs_parens(Some(operator), &dest.targets.current))?;
-  }
+  
 
   Ok(())
 }
