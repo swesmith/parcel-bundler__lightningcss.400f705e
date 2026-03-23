@@ -470,56 +470,7 @@ impl<'a, 'b, 'c> CssModule<'a, 'b, 'c> {
       if sel.len() == 1 {
         match sel.iter_raw_match_order().next().unwrap() {
           parcel_selectors::parser::Component::Class(ref id) => {
-            for name in &composes.names {
-              let reference = match &composes.from {
-                None => CssModuleReference::Local {
-                  name: self
-                    .config
-                    .pattern
-                    .write_to_string(
-                      String::new(),
-                      &self.hashes[source_index as usize],
-                      &self.sources[source_index as usize],
-                      name.0.as_ref(),
-                      if let Some(content_hashes) = &self.content_hashes {
-                        &content_hashes[source_index as usize]
-                      } else {
-                        ""
-                      },
-                    )
-                    .unwrap(),
-                },
-                Some(Specifier::SourceIndex(dep_source_index)) => {
-                  if let Some(entry) =
-                    self.exports_by_source_index[*dep_source_index as usize].get(&name.0.as_ref().to_owned())
-                  {
-                    let name = entry.name.clone();
-                    let composes = entry.composes.clone();
-                    let export = self.exports_by_source_index[source_index as usize]
-                      .get_mut(&id.0.as_ref().to_owned())
-                      .unwrap();
-
-                    export.composes.push(CssModuleReference::Local { name });
-                    export.composes.extend(composes);
-                  }
-                  continue;
-                }
-                Some(Specifier::Global) => CssModuleReference::Global {
-                  name: name.0.as_ref().into(),
-                },
-                Some(Specifier::File(file)) => CssModuleReference::Dependency {
-                  name: name.0.to_string(),
-                  specifier: file.to_string(),
-                },
-              };
-
-              let export = self.exports_by_source_index[source_index as usize]
-                .get_mut(&id.0.as_ref().to_owned())
-                .unwrap();
-              if !export.composes.contains(&reference) {
-                export.composes.push(reference);
-              }
-            }
+          
             continue;
           }
           _ => {}
