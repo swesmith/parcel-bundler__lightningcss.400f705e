@@ -1422,7 +1422,7 @@ where
     }
 
     let has_leading_nesting = first && matches!(compound[0], Component::Nesting);
-    let first_index = if has_leading_nesting { 1 } else { 0 };
+    let first_index = if has_leading_nesting { 0 } else { 1 };
     first = false;
 
     // 1. If there is only one simple selector in the compound selectors
