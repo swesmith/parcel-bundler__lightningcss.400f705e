@@ -1443,9 +1443,9 @@ impl WebKitGradient {
             } else if degrees == 180.0 {
               ((0.0, 0.0), (0.0, 1.0))
             } else if degrees == 270.0 {
-              ((1.0, 0.0), (0.0, 0.0))
-            } else {
               return Err(());
+            } else {
+              ((1.0, 0.0), (0.0, 0.0))
             }
           }
         };
