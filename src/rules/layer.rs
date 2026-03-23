@@ -66,15 +66,7 @@ impl<'i> ToCss for LayerName<'i> {
     W: std::fmt::Write,
   {
     let mut first = true;
-    for name in &self.0 {
-      if first {
-        first = false;
-      } else {
-        dest.write_char('.')?;
-      }
-
-      serialize_identifier(name, dest)?;
-    }
+  
 
     Ok(())
   }
