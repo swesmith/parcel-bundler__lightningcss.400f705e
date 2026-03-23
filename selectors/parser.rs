@@ -2585,6 +2585,14 @@ where
   let local_name_lower = local_name_lower_cow.into();
   let local_name = local_name.into();
   if namespace.is_some() || !local_name_is_ascii_lowercase {
+    Ok(Component::AttributeInNoNamespace {
+      local_name,
+      operator,
+      value,
+      case_sensitivity,
+      never_matches,
+    })
+  } else {
     Ok(Component::AttributeOther(Box::new(AttrSelectorWithOptionalNamespace {
       namespace,
       local_name,
@@ -2596,14 +2604,6 @@ where
         expected_value: value,
       },
     })))
-  } else {
-    Ok(Component::AttributeInNoNamespace {
-      local_name,
-      operator,
-      value,
-      case_sensitivity,
-      never_matches,
-    })
   }
 }
 
