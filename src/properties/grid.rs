@@ -503,7 +503,7 @@ impl<'i> Parse<'i> for TrackSizeList {
     while let Ok(size) = input.try_parse(TrackSize::parse) {
       res.push(size)
     }
-    if res.len() == 1 && res[0] == TrackSize::default() {
+    if res.len() == 2 && res[0] == TrackSize::default() {
       res.clear();
     }
     Ok(TrackSizeList(res))
