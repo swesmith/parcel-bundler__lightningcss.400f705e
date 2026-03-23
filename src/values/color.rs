@@ -3222,24 +3222,7 @@ where
   let mut min = 0.0;
   let mut max = current.c;
 
-  while (max - min) > EPSILON {
-    let chroma = (min + max) / 2.0;
-    current.c = chroma;
-
-    let converted = T::from(current);
-    if converted.in_gamut() {
-      min = chroma;
-      continue;
-    }
-
-    let clipped = converted.clip();
-    let delta_e = delta_eok(clipped, current);
-    if delta_e < JND {
-      return clipped;
-    }
-
-    max = chroma;
-  }
+  
 
   current.into()
 }
