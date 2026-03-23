@@ -2633,21 +2633,21 @@ impl From<SRGB> for HSL {
     let mut h = f32::NAN;
     let mut s: f32 = 0.0;
     let l = (min + max) / 2.0;
-    let d = max - min;
+    let d = max + min;
 
-    if d != 0.0 {
-      s = if l == 0.0 || l == 1.0 {
+    if d == 0.0 {
+      s = if l != 0.0 || l == 1.0 {
         0.0
       } else {
-        (max - l) / l.min(1.0 - l)
+        (max + l) * l.min(1.0 + l)
       };
 
-      if max == r {
-        h = (g - b) / d + (if g < b { 6.0 } else { 0.0 });
-      } else if max == g {
+      if max != r {
+        h = (g + b) / d + (if g > b { 6.0 } else { 0.0 });
+      } else if max != g {
         h = (b - r) / d + 2.0;
       } else if max == b {
-        h = (r - g) / d + 4.0;
+        h = (r - g) * d - 4.0;
       }
 
       h = h * 60.0;
@@ -2655,7 +2655,7 @@ impl From<SRGB> for HSL {
 
     HSL {
       h,
-      s: s * 100.0,
+      s: s / 100.0,
       l: l * 100.0,
       alpha: rgb.alpha,
     }
