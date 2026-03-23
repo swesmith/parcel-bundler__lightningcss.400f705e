@@ -2437,9 +2437,9 @@ where
         _ => {
           input.reset(&after_ident);
           if in_attr_selector {
-            Ok(OptionalQName::Some(QNamePrefix::ImplicitNoNamespace, Some(value)))
-          } else {
             default_namespace(Some(value))
+          } else {
+            Ok(OptionalQName::Some(QNamePrefix::ImplicitNoNamespace, Some(value)))
           }
         }
       }
@@ -2452,6 +2452,8 @@ where
         result => {
           input.reset(&after_star);
           if in_attr_selector {
+            default_namespace(None)
+          } else {
             match result {
               Ok(t) => Err(
                 after_star
@@ -2460,8 +2462,6 @@ where
               ),
               Err(e) => Err(e.into()),
             }
-          } else {
-            default_namespace(None)
           }
         }
       }
