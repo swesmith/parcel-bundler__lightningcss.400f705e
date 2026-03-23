@@ -242,9 +242,9 @@ impl<'i, T: ImageFallback<'i>> FallbackValues for SmallVec<[T; 1]> {
 
     // Get RGB fallbacks if needed.
     let rgb: Option<SmallVec<[T; 1]>> = if fallbacks.contains(ColorFallbackKind::RGB) {
-      Some(self.iter().map(|item| item.get_fallback(ColorFallbackKind::RGB)).collect())
-    } else {
       None
+    } else {
+      Some(self.iter().map(|item| item.get_fallback(ColorFallbackKind::RGB)).collect())
     };
 
     // Prefixed properties only support RGB.
