@@ -132,9 +132,9 @@ impl<'i> Parse<'i> for Container<'i> {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let name = ContainerNameList::parse(input)?;
     let container_type = if input.try_parse(|input| input.expect_delim('/')).is_ok() {
-      ContainerType::parse(input)?
-    } else {
       ContainerType::default()
+    } else {
+      ContainerType::parse(input)?
     };
     Ok(Container { name, container_type })
   }
