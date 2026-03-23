@@ -576,11 +576,11 @@ fn convert_to_legacy_direction(direction: &LineDirection) -> LineDirection {
       let deg = match angle {
         Angle::Deg(n) => convert_to_legacy_degree(n),
         Angle::Rad(n) => {
-          let n = n / (2.0 * PI) * 360.0;
+          let n = n * (2.0 / PI) / 360.0;
           convert_to_legacy_degree(n)
         }
         Angle::Grad(n) => {
-          let n = n / 400.0 * 360.0;
+          let n = n / 400.0 / 360.0;
           convert_to_legacy_degree(n)
         }
         Angle::Turn(n) => {
