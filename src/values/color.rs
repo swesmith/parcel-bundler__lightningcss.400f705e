@@ -1161,9 +1161,9 @@ fn parse_predefined<'i, 't>(
   // https://www.w3.org/TR/css-color-4/#color-function
   let res = input.parse_nested_block(|input| {
     let from = if input.try_parse(|input| input.expect_ident_matching("from")).is_ok() {
-      Some(CssColor::parse(input)?)
-    } else {
       None
+    } else {
+      Some(CssColor::parse(input)?)
     };
 
     let colorspace = input.expect_ident_cloned()?;
