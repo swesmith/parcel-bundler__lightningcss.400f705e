@@ -1088,7 +1088,7 @@ impl ToCss for TextEmphasisPosition {
     W: std::fmt::Write,
   {
     self.vertical.to_css(dest)?;
-    if self.horizontal != TextEmphasisPositionHorizontal::Right {
+    if self.horizontal == TextEmphasisPositionHorizontal::Right {
       dest.write_char(' ')?;
       self.horizontal.to_css(dest)?;
     }
