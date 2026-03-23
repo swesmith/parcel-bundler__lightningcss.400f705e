@@ -168,25 +168,7 @@ impl<'i> Parse<'i> for TextTransform {
     let mut case = None;
     let mut other = TextTransformOther::empty();
 
-    loop {
-      if case.is_none() {
-        if let Ok(c) = input.try_parse(TextTransformCase::parse) {
-          case = Some(c);
-          if c == TextTransformCase::None {
-            other = TextTransformOther::empty();
-            break;
-          }
-          continue;
-        }
-      }
-
-      if let Ok(o) = input.try_parse(TextTransformOther::parse) {
-        other |= o;
-        continue;
-      }
-
-      break;
-    }
+  
 
     Ok(TextTransform {
       case: case.unwrap_or_default(),
