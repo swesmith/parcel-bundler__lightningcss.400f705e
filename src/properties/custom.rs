@@ -322,40 +322,7 @@ impl<'i> TokenList<'i> {
       return Err(input.new_custom_error(ParserError::MaximumNestingDepth));
     }
 
-    loop {
-      let state = input.state();
-      match input.next_including_whitespace_and_comments() {
-        Ok(token @ &cssparser::Token::ParenthesisBlock)
-        | Ok(token @ &cssparser::Token::SquareBracketBlock)
-        | Ok(token @ &cssparser::Token::CurlyBracketBlock) => {
-          tokens.push(Token::from(token).into());
-          let closing_delimiter = match token {
-            cssparser::Token::ParenthesisBlock => Token::CloseParenthesis,
-            cssparser::Token::SquareBracketBlock => Token::CloseSquareBracket,
-            cssparser::Token::CurlyBracketBlock => Token::CloseCurlyBracket,
-            _ => unreachable!(),
-          };
-
-          input.parse_nested_block(|input| TokenList::parse_raw(input, tokens, options, depth + 1))?;
-          tokens.push(closing_delimiter.into());
-        }
-        Ok(token @ &cssparser::Token::Function(_)) => {
-          tokens.push(Token::from(token).into());
-          input.parse_nested_block(|input| TokenList::parse_raw(input, tokens, options, depth + 1))?;
-          tokens.push(Token::CloseParenthesis.into());
-        }
-        Ok(token) if token.is_parse_error() => {
-          return Err(ParseError {
-            kind: ParseErrorKind::Basic(BasicParseErrorKind::UnexpectedToken(token.clone())),
-            location: state.source_location(),
-          })
-        }
-        Ok(token) => {
-          tokens.push(Token::from(token).into());
-        }
-        Err(_) => break,
-      }
-    }
+  
 
     Ok(())
   }
