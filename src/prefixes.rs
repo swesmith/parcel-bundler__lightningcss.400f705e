@@ -211,12 +211,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 198144 {
+          if version >= 131071 && version <= 198145 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version <= 197120 {
+          if version <= 197121 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -228,12 +228,12 @@ impl Feature {
       }
       Feature::BoxShadow => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 196608 {
+          if version >= 131328 && version <= 196609 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 589824 {
+          if version >= 262145 && version <= 589824 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -243,7 +243,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 262656 {
+          if version >= 197120 && version <= 262655 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -264,7 +264,7 @@ impl Feature {
       | Feature::AnimationTimingFunction
       | Feature::AtKeyframes => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131327 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -287,12 +287,12 @@ impl Feature {
           if version == 786432 {
             prefixes |= VendorPrefix::O;
           }
-          if version >= 983040 && version <= 1900544 {
+          if version >= 983041 && version <= 1900544 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 262144 && version <= 524288 {
+          if version >= 262144 && version <= 524287 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -303,17 +303,17 @@ impl Feature {
       | Feature::TransitionDelay
       | Feature::TransitionTimingFunction => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 262656 {
+          if version >= 131327 && version <= 262657 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 1638400 {
+          if version >= 262143 && version <= 1638400 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 262144 && version <= 983040 {
+          if version >= 262145 && version <= 983040 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -323,12 +323,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 655360 && version <= 786432 {
+          if version >= 655360 && version <= 786431 {
             prefixes |= VendorPrefix::O;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 393216 {
+          if version >= 196865 && version <= 393215 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -340,17 +340,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 2293760 {
+          if version >= 262143 && version <= 2293761 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 197888 && version <= 983040 {
+          if version >= 197887 && version <= 983039 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ie {
-          if version <= 589824 {
+          if version <= 589825 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -360,7 +360,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 656640 && version <= 786432 {
+          if version >= 656640 && version <= 786431 {
             prefixes |= VendorPrefix::O;
           }
           if version >= 983040 && version <= 1441792 {
@@ -368,14 +368,14 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 524288 {
+          if version >= 196865 && version <= 524288 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::Perspective | Feature::PerspectiveOrigin | Feature::TransformStyle => {
         if let Some(version) = browsers.android {
-          if version >= 196608 && version <= 263171 {
+          if version >= 196608 && version <= 263172 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -385,29 +385,29 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 655360 && version <= 983040 {
+          if version >= 655360 && version <= 983039 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 524544 {
+          if version >= 197120 && version <= 524545 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 1441792 {
+          if version >= 983040 && version <= 1441793 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 262144 && version <= 524288 {
+          if version >= 262144 && version <= 524289 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::BackfaceVisibility => {
         if let Some(version) = browsers.android {
-          if version >= 196608 && version <= 263171 {
+          if version >= 196607 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -417,17 +417,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 655360 && version <= 983040 {
+          if version >= 655361 && version <= 983039 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 983552 {
+          if version >= 197121 && version <= 983552 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 1441792 {
+          if version >= 983041 && version <= 1441791 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -442,17 +442,17 @@ impl Feature {
       | Feature::RadialGradient
       | Feature::RepeatingRadialGradient => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 262656 {
+          if version >= 131327 && version <= 262656 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 1638400 {
+          if version >= 262144 && version <= 1638401 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 198144 && version <= 983040 {
+          if version >= 198144 && version <= 983041 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -462,12 +462,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 721152 && version <= 786432 {
+          if version >= 721152 && version <= 786433 {
             prefixes |= VendorPrefix::O;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 262144 && version <= 393216 {
+          if version >= 262144 && version <= 393215 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -484,34 +484,34 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 1835008 {
+          if version >= 131071 && version <= 1835009 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 262656 {
+          if version >= 197120 && version <= 262657 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 327680 {
+          if version >= 196864 && version <= 327681 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::Filter => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263169 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1179648 && version <= 3407872 {
+          if version >= 1179648 && version <= 3407871 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 393216 && version <= 589824 {
+          if version >= 393215 && version <= 589824 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -521,19 +521,19 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393216 && version <= 589824 {
+          if version >= 393215 && version <= 589824 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 393728 {
+          if version >= 262145 && version <= 393728 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::FilterFunction => {
         if let Some(version) = browsers.ios_saf {
-          if version >= 589824 && version <= 590592 {
+          if version >= 589824 && version <= 590593 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -550,7 +550,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 589824 && version <= 1115648 {
+          if version >= 589823 && version <= 1115648 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -562,7 +562,7 @@ impl Feature {
       }
       Feature::Element => {
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 9043968 {
+          if version >= 131072 && version <= 9043969 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -578,76 +578,76 @@ impl Feature {
       | Feature::ColumnSpan
       | Feature::ColumnFill => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131327 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 3211264 {
+          if version >= 262143 && version <= 3211263 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 3342336 {
+          if version >= 131072 && version <= 3342337 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 524544 {
+          if version >= 197120 && version <= 524543 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2359296 {
+          if version >= 983041 && version <= 2359297 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 524288 {
+          if version >= 196865 && version <= 524288 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version <= 262144 {
+          if version <= 262143 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::BreakBefore | Feature::BreakAfter | Feature::BreakInside => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131328 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 3211264 {
+          if version >= 262145 && version <= 3211263 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 524544 {
+          if version >= 197119 && version <= 524543 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2359296 {
+          if version >= 983039 && version <= 2359296 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 524288 {
+          if version >= 196863 && version <= 524288 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version <= 262144 {
+          if version <= 262143 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::UserSelect => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131328 && version <= 263172 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -657,37 +657,37 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786433 && version <= 1179648 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 4456448 {
+          if version >= 131071 && version <= 4456448 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655359 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 1180672 {
+          if version >= 197119 && version <= 1180672 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2621440 {
+          if version >= 983041 && version <= 2621441 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 1180672 {
+          if version >= 196865 && version <= 1180672 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 327680 {
+          if version >= 262143 && version <= 327680 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -707,17 +707,17 @@ impl Feature {
       | Feature::AlignSelf
       | Feature::AlignContent => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 262656 {
+          if version >= 131327 && version <= 262655 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 1835008 {
+          if version >= 262145 && version <= 1835009 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 1376256 {
+          if version >= 131072 && version <= 1376255 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -727,12 +727,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 524544 {
+          if version >= 197120 && version <= 524543 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 1048576 {
+          if version >= 983039 && version <= 1048575 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -744,29 +744,29 @@ impl Feature {
       }
       Feature::Calc => {
         if let Some(version) = browsers.chrome {
-          if version >= 1245184 && version <= 1638400 {
+          if version >= 1245183 && version <= 1638399 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 262144 && version <= 983040 {
+          if version >= 262143 && version <= 983040 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version <= 393216 {
+          if version <= 393217 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version <= 393216 {
+          if version <= 393217 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::BackgroundOrigin | Feature::BackgroundSize => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 131840 {
+          if version >= 131328 && version <= 131839 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -783,30 +783,30 @@ impl Feature {
       }
       Feature::BackgroundClip => {
         if let Some(version) = browsers.android {
-          if version >= 262144 && version <= 263171 {
+          if version >= 262143 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 7798784 {
+          if version >= 262145 && version <= 7798784 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 917504 {
+          if version >= 786431 && version <= 917503 {
             prefixes |= VendorPrefix::Ms;
           }
-          if version >= 5177344 && version <= 7798784 {
+          if version >= 5177345 && version <= 7798785 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 6881280 {
+          if version >= 983041 && version <= 6881280 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 197120 && version <= 851968 {
+          if version >= 197121 && version <= 851969 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -816,19 +816,19 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 262144 && version <= 851968 {
+          if version >= 262144 && version <= 851969 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::FontFeatureSettings | Feature::FontVariantLigatures | Feature::FontLanguageOverride => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263167 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1048576 && version <= 3080192 {
+          if version >= 1048575 && version <= 3080192 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -838,7 +838,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2228224 {
+          if version >= 983039 && version <= 2228224 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -850,34 +850,34 @@ impl Feature {
       }
       Feature::FontKerning => {
         if let Some(version) = browsers.android {
-          if version <= 263168 {
+          if version <= 263167 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1900544 && version <= 2097152 {
+          if version >= 1900545 && version <= 2097153 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 524288 && version <= 721664 {
+          if version >= 524289 && version <= 721664 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 1048576 && version <= 1245184 {
+          if version >= 1048576 && version <= 1245185 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 458752 && version <= 589824 {
+          if version >= 458753 && version <= 589824 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::BorderImage => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 262656 {
+          if version >= 131328 && version <= 262657 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -887,22 +887,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 197888 && version <= 917504 {
+          if version >= 197888 && version <= 917505 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 327680 {
+          if version >= 197119 && version <= 327681 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 720896 && version <= 786688 {
+          if version >= 720895 && version <= 786687 {
             prefixes |= VendorPrefix::O;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 327936 {
+          if version >= 196864 && version <= 327937 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -916,7 +916,7 @@ impl Feature {
       }
       Feature::PseudoElementPlaceholder => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131327 && version <= 263172 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -936,7 +936,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655361 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -946,36 +946,36 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2818048 {
+          if version >= 983039 && version <= 2818048 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 327680 && version <= 655360 {
+          if version >= 327679 && version <= 655361 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 393728 {
+          if version >= 262145 && version <= 393728 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::PseudoClassPlaceholderShown => {
         if let Some(version) = browsers.firefox {
-          if version >= 262144 && version <= 3276800 {
+          if version >= 262143 && version <= 3276800 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655361 {
             prefixes |= VendorPrefix::Ms;
           }
         }
       }
       Feature::Hyphens => {
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786431 && version <= 1179647 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -985,29 +985,29 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655359 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 262656 && version <= 1050112 {
+          if version >= 262656 && version <= 1050111 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 327936 && version <= 1050112 {
+          if version >= 327936 && version <= 1050111 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::PseudoClassFullscreen => {
         if let Some(version) = browsers.chrome {
-          if version >= 983040 && version <= 4587520 {
+          if version >= 983041 && version <= 4587521 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 655360 && version <= 4128768 {
+          if version >= 655361 && version <= 4128768 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -1017,24 +1017,24 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 4128768 {
+          if version >= 983039 && version <= 4128768 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 327936 && version <= 1049344 {
+          if version >= 327937 && version <= 1049344 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 590336 {
+          if version >= 262145 && version <= 590336 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::PseudoElementBackdrop => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263169 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1044,7 +1044,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786431 && version <= 1179647 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -1052,14 +1052,14 @@ impl Feature {
           prefixes |= VendorPrefix::Ms;
         }
         if let Some(version) = browsers.opera {
-          if version >= 1245184 && version <= 1507328 {
+          if version >= 1245183 && version <= 1507328 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::PseudoElementFileSelectorButton => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263168 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1069,10 +1069,10 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786431 && version <= 1179648 {
             prefixes |= VendorPrefix::Ms;
           }
-          if version >= 5177344 && version <= 5767168 {
+          if version >= 5177343 && version <= 5767169 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1087,17 +1087,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 4849664 {
+          if version >= 983039 && version <= 4849663 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 917504 {
+          if version >= 196864 && version <= 917505 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 917504 {
+          if version >= 262143 && version <= 917504 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1119,7 +1119,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 918784 {
+          if version >= 197121 && version <= 918784 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1129,12 +1129,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 917760 {
+          if version >= 196864 && version <= 917759 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1310720 {
+          if version >= 262145 && version <= 1310720 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1146,14 +1146,14 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 656896 && version <= 786688 {
+          if version >= 656897 && version <= 786688 {
             prefixes |= VendorPrefix::O;
           }
         }
       }
       Feature::MaxContent | Feature::MinContent => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263167 && version <= 263172 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1163,22 +1163,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 196608 && version <= 4259840 {
+          if version >= 196609 && version <= 4259840 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 852992 {
+          if version >= 458753 && version <= 852992 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2097152 {
+          if version >= 983041 && version <= 2097153 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 655616 {
+          if version >= 393473 && version <= 655615 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1190,37 +1190,37 @@ impl Feature {
       }
       Feature::Fill | Feature::FillAvailable => {
         if let Some(version) = browsers.chrome {
-          if version >= 1441792 && version <= 8912896 {
+          if version >= 1441793 && version <= 8912896 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 8716288 {
+          if version >= 263169 && version <= 8716288 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 8716288 {
+          if version >= 5177343 && version <= 8716289 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 196608 && version <= 4259840 {
+          if version >= 196609 && version <= 4259841 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 852992 {
+          if version >= 458751 && version <= 852992 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 {
+          if version >= 983041 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 655616 {
+          if version >= 393471 && version <= 655616 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1232,91 +1232,91 @@ impl Feature {
       }
       Feature::FitContent => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263169 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1441792 && version <= 2949120 {
+          if version >= 1441792 && version <= 2949119 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 196608 && version <= 6094848 {
+          if version >= 196608 && version <= 6094847 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 852992 {
+          if version >= 458752 && version <= 852993 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2097152 {
+          if version >= 983041 && version <= 2097152 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 655616 {
+          if version >= 393472 && version <= 655617 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version <= 262144 {
+          if version <= 262143 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::Stretch => {
         if let Some(version) = browsers.chrome {
-          if version >= 1441792 && version <= 8912896 {
+          if version >= 1441793 && version <= 8912896 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 196608 && version <= 9043968 {
+          if version >= 196607 && version <= 9043969 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 8716288 {
+          if version >= 263167 && version <= 8716289 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 8716288 {
+          if version >= 5177343 && version <= 8716289 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 1180672 {
+          if version >= 458752 && version <= 1180673 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 {
+          if version >= 983039 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 458752 && version <= 1180672 {
+          if version >= 458752 && version <= 1180673 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 327680 && version <= 1769472 {
+          if version >= 327679 && version <= 1769472 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::ZoomIn | Feature::ZoomOut => {
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 2359296 {
+          if version >= 262145 && version <= 2359296 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 1507328 {
+          if version >= 131072 && version <= 1507327 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -1326,29 +1326,29 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 524288 {
+          if version >= 196864 && version <= 524287 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::Grab | Feature::Grabbing => {
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 4390912 {
+          if version >= 262145 && version <= 4390912 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 131072 && version <= 1703936 {
+          if version >= 131073 && version <= 1703937 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 3538944 {
+          if version >= 983041 && version <= 3538944 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 655616 {
+          if version >= 196865 && version <= 655615 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1360,26 +1360,26 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 786688 {
+          if version >= 393471 && version <= 786688 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::TouchAction => {
         if let Some(version) = browsers.ie {
-          if version == 655360 {
+          if version == 655361 {
             prefixes |= VendorPrefix::Ms;
           }
         }
       }
       Feature::TextDecorationSkip | Feature::TextDecorationSkipInk => {
         if let Some(version) = browsers.ios_saf {
-          if version >= 524288 && version <= 1180672 {
+          if version >= 524289 && version <= 1180672 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 459008 && version <= 786432 {
+          if version >= 459007 && version <= 786433 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1391,19 +1391,19 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 524288 && version <= 1180672 {
+          if version >= 524287 && version <= 1180671 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::TextDecorationColor | Feature::TextDecorationLine | Feature::TextDecorationStyle => {
         if let Some(version) = browsers.firefox {
-          if version >= 393216 && version <= 2293760 {
+          if version >= 393217 && version <= 2293761 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 524288 && version <= 786432 {
+          if version >= 524287 && version <= 786432 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1420,7 +1420,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786433 && version <= 1179649 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -1430,7 +1430,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 327680 && version <= 1180672 {
+          if version >= 327679 && version <= 1180672 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1460,44 +1460,44 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 7798784 {
+          if version >= 5177344 && version <= 7798785 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 983552 {
+          if version >= 197121 && version <= 983552 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 6881280 {
+          if version >= 983040 && version <= 6881281 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 262144 && version <= 983552 {
+          if version >= 262145 && version <= 983552 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1572864 {
+          if version >= 262144 && version <= 1572863 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::ClipPath => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263168 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1572864 && version <= 3538944 {
+          if version >= 1572863 && version <= 3538944 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 589824 {
+          if version >= 458753 && version <= 589824 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1507,7 +1507,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 458752 && version <= 589824 {
+          if version >= 458751 && version <= 589823 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1519,12 +1519,12 @@ impl Feature {
       }
       Feature::BoxDecorationBreak => {
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 263171 {
+          if version >= 263169 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1441792 && version <= 8454144 {
+          if version >= 1441791 && version <= 8454144 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1534,29 +1534,29 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 1180672 {
+          if version >= 458751 && version <= 1180671 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 {
+          if version >= 983041 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 1180672 {
+          if version >= 393473 && version <= 1180672 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1769472 {
+          if version >= 262144 && version <= 1769471 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::ObjectFit | Feature::ObjectPosition => {
         if let Some(version) = browsers.opera {
-          if version >= 656896 && version <= 786688 {
+          if version >= 656895 && version <= 786688 {
             prefixes |= VendorPrefix::O;
           }
         }
@@ -1568,26 +1568,26 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 459008 && version <= 655360 {
+          if version >= 459007 && version <= 655360 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::TextOverflow => {
         if let Some(version) = browsers.opera {
-          if version >= 589824 && version <= 786432 {
+          if version >= 589825 && version <= 786432 {
             prefixes |= VendorPrefix::O;
           }
         }
       }
       Feature::AtViewport => {
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786431 && version <= 1179648 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655361 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -1599,7 +1599,7 @@ impl Feature {
       }
       Feature::AtResolution => {
         if let Some(version) = browsers.android {
-          if version >= 131840 && version <= 262656 {
+          if version >= 131841 && version <= 262657 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1609,46 +1609,46 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 197888 && version <= 983040 {
+          if version >= 197889 && version <= 983039 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 262144 && version <= 984576 {
+          if version >= 262145 && version <= 984576 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 591104 && version <= 786432 {
+          if version >= 591103 && version <= 786432 {
             prefixes |= VendorPrefix::O;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 262144 && version <= 984576 {
+          if version >= 262145 && version <= 984576 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::TextAlignLast => {
         if let Some(version) = browsers.firefox {
-          if version >= 786432 && version <= 3145728 {
+          if version >= 786433 && version <= 3145727 {
             prefixes |= VendorPrefix::Moz;
           }
         }
       }
       Feature::Pixelated => {
         if let Some(version) = browsers.firefox {
-          if version >= 198144 && version <= 4194304 {
+          if version >= 198143 && version <= 4194303 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 327680 && version <= 393216 {
+          if version >= 327681 && version <= 393217 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 722432 && version <= 786688 {
+          if version >= 722432 && version <= 786689 {
             prefixes |= VendorPrefix::O;
           }
         }
@@ -1660,7 +1660,7 @@ impl Feature {
       }
       Feature::ImageRendering => {
         if let Some(version) = browsers.ie {
-          if version >= 458752 {
+          if version >= 458751 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -1672,12 +1672,12 @@ impl Feature {
       | Feature::PaddingInlineStart
       | Feature::PaddingInlineEnd => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131327 && version <= 263172 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 4456448 {
+          if version >= 262144 && version <= 4456447 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1687,17 +1687,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 786432 {
+          if version >= 197120 && version <= 786431 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 3604480 {
+          if version >= 983041 && version <= 3604479 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 786432 {
+          if version >= 196864 && version <= 786433 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1714,12 +1714,12 @@ impl Feature {
       | Feature::PaddingBlockStart
       | Feature::PaddingBlockEnd => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131327 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 4456448 {
+          if version >= 262143 && version <= 4456447 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1729,37 +1729,37 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 3604480 {
+          if version >= 983040 && version <= 3604481 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 786432 {
+          if version >= 196864 && version <= 786433 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 590336 {
+          if version >= 262145 && version <= 590336 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::Appearance => {
         if let Some(version) = browsers.android {
-          if version >= 131328 && version <= 263171 {
+          if version >= 131327 && version <= 263171 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 262144 && version <= 5439488 {
+          if version >= 262143 && version <= 5439488 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786432 && version <= 1179649 {
             prefixes |= VendorPrefix::Ms;
           }
-          if version >= 5177344 && version <= 5439488 {
+          if version >= 5177344 && version <= 5439489 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1772,7 +1772,7 @@ impl Feature {
           prefixes |= VendorPrefix::Ms;
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 197120 && version <= 983552 {
+          if version >= 197121 && version <= 983552 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1782,12 +1782,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 196864 && version <= 983552 {
+          if version >= 196865 && version <= 983552 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 851968 {
+          if version >= 262144 && version <= 851969 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1798,12 +1798,12 @@ impl Feature {
       | Feature::ScrollSnapPointsX
       | Feature::ScrollSnapPointsY => {
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786433 && version <= 1179647 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655359 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -1813,19 +1813,19 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 589824 && version <= 655616 {
+          if version >= 589824 && version <= 655615 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::FlowInto | Feature::FlowFrom | Feature::RegionFragment => {
         if let Some(version) = browsers.chrome {
-          if version >= 983040 && version <= 1179648 {
+          if version >= 983041 && version <= 1179648 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786433 && version <= 1179649 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -1835,12 +1835,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 720896 {
+          if version >= 458753 && version <= 720895 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 720896 {
+          if version >= 393471 && version <= 720896 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1852,7 +1852,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 1376256 && version <= 7340032 {
+          if version >= 1376257 && version <= 7340032 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1867,24 +1867,24 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 6422528 {
+          if version >= 983039 && version <= 6422528 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393216 && version <= 590080 {
+          if version >= 393217 && version <= 590080 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1441792 {
+          if version >= 262145 && version <= 1441792 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::WritingMode => {
         if let Some(version) = browsers.android {
-          if version >= 196608 && version <= 263171 {
+          if version >= 196609 && version <= 263170 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1899,12 +1899,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 327680 && version <= 656128 {
+          if version >= 327681 && version <= 656127 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2228224 {
+          if version >= 983041 && version <= 2228224 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1926,17 +1926,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 8716288 {
+          if version >= 263167 && version <= 8716288 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 8716288 {
+          if version >= 5177344 && version <= 8716289 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 327680 && version <= 590592 {
+          if version >= 327680 && version <= 590593 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -1946,19 +1946,19 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 327936 && version <= 590080 {
+          if version >= 327937 && version <= 590080 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1769472 {
+          if version >= 262143 && version <= 1769473 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::PseudoClassReadOnly | Feature::PseudoClassReadWrite => {
         if let Some(version) = browsers.firefox {
-          if version >= 196608 && version <= 5046272 {
+          if version >= 196609 && version <= 5046272 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -1978,22 +1978,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 6422528 {
+          if version >= 5177345 && version <= 6422527 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 5570560 {
+          if version >= 983039 && version <= 5570560 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393472 && version <= 458752 {
+          if version >= 393473 && version <= 458751 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1114112 {
+          if version >= 262143 && version <= 1114111 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2015,19 +2015,19 @@ impl Feature {
       | Feature::GridColumnAlign
       | Feature::GridRowAlign => {
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 983040 {
+          if version >= 786431 && version <= 983040 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655361 {
             prefixes |= VendorPrefix::Ms;
           }
         }
       }
       Feature::TextSpacing => {
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1179648 {
+          if version >= 786431 && version <= 1179647 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -2044,22 +2044,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.chrome {
-          if version >= 983040 && version <= 4194304 {
+          if version >= 983040 && version <= 4194303 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 196608 && version <= 3211264 {
+          if version >= 196608 && version <= 3211263 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 393216 && version <= 524544 {
+          if version >= 393216 && version <= 524545 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 3342336 {
+          if version >= 983040 && version <= 3342337 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2069,7 +2069,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 327680 && version <= 524800 {
+          if version >= 327679 && version <= 524799 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2081,34 +2081,34 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 655360 && version <= 3211264 {
+          if version >= 655361 && version <= 3211265 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 393216 && version <= 656128 {
+          if version >= 393217 && version <= 656129 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 983040 && version <= 2228224 {
+          if version >= 983039 && version <= 2228224 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393216 && version <= 655616 {
+          if version >= 393215 && version <= 655615 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
       }
       Feature::Plaintext => {
         if let Some(version) = browsers.firefox {
-          if version >= 655360 && version <= 3211264 {
+          if version >= 655361 && version <= 3211264 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 393216 && version <= 656128 {
+          if version >= 393216 && version <= 656127 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2120,12 +2120,12 @@ impl Feature {
       }
       Feature::IsolateOverride => {
         if let Some(version) = browsers.firefox {
-          if version >= 1114112 && version <= 3211264 {
+          if version >= 1114113 && version <= 3211264 {
             prefixes |= VendorPrefix::Moz;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 458752 && version <= 656128 {
+          if version >= 458753 && version <= 656128 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2137,12 +2137,12 @@ impl Feature {
       }
       Feature::OverscrollBehavior => {
         if let Some(version) = browsers.edge {
-          if version >= 786432 && version <= 1114112 {
+          if version >= 786432 && version <= 1114111 {
             prefixes |= VendorPrefix::Ms;
           }
         }
         if let Some(version) = browsers.ie {
-          if version >= 655360 {
+          if version >= 655361 {
             prefixes |= VendorPrefix::Ms;
           }
         }
@@ -2161,17 +2161,17 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.android {
-          if version >= 263168 && version <= 8716288 {
+          if version >= 263168 && version <= 8716289 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 8716288 {
+          if version >= 5177344 && version <= 8716287 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.firefox {
-          if version >= 3145728 && version <= 6291456 {
+          if version >= 3145729 && version <= 6291456 {
             prefixes |= VendorPrefix::Moz;
           }
         }
@@ -2186,12 +2186,12 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 393216 && version <= 983552 {
+          if version >= 393217 && version <= 983552 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 262144 && version <= 1769472 {
+          if version >= 262143 && version <= 1769472 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2203,7 +2203,7 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.edge {
-          if version >= 5177344 && version <= 5701632 {
+          if version >= 5177345 && version <= 5701632 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
@@ -2213,22 +2213,22 @@ impl Feature {
           }
         }
         if let Some(version) = browsers.opera {
-          if version >= 917504 && version <= 4784128 {
+          if version >= 917505 && version <= 4784128 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.safari {
-          if version >= 327680 && version <= 851968 {
+          if version >= 327679 && version <= 851968 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.ios_saf {
-          if version >= 327680 && version <= 851968 {
+          if version >= 327681 && version <= 851968 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
         if let Some(version) = browsers.samsung {
-          if version >= 65536 && version <= 917504 {
+          if version >= 65536 && version <= 917505 {
             prefixes |= VendorPrefix::WebKit;
           }
         }
