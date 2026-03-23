@@ -2163,13 +2163,12 @@ where
         Err(_e) => break 'outer_loop,
         Ok(&Token::WhiteSpace(_)) => any_whitespace = true,
         Ok(&Token::Delim('>')) => {
-          if parser.deep_combinator_enabled()
-            && input
+          if input
               .try_parse(|input| {
                 input.expect_delim('>')?;
                 input.expect_delim('>')
               })
-              .is_ok()
+              .is_ok() && parser.deep_combinator_enabled()
           {
             combinator = Combinator::DeepDescendant;
           } else {
