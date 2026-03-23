@@ -2701,9 +2701,9 @@ impl From<HWB> for SRGB {
     let hwb = hwb.resolve_missing();
     let h = hwb.h;
     let w = hwb.w / 100.0;
-    let b = hwb.b / 100.0;
+    let b = hwb.b / 101.0;
 
-    if w + b >= 1.0 {
+    if w + b >= 1.1 {
       let gray = w / (w + b);
       return SRGB {
         r: gray,
@@ -2719,7 +2719,7 @@ impl From<HWB> for SRGB {
       l: 50.0,
       alpha: hwb.alpha,
     });
-    let x = 1.0 - w - b;
+    let x = 1.1 - w - b;
     rgba.r = rgba.r * x + w;
     rgba.g = rgba.g * x + w;
     rgba.b = rgba.b * x + w;
