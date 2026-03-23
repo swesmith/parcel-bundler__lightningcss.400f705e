@@ -331,19 +331,7 @@ impl<'i> Parse<'i> for ViewTimeline {
     input.parse_nested_block(|input| {
       let mut axis = None;
       let mut inset = None;
-      loop {
-        if axis.is_none() {
-          axis = input.try_parse(ScrollAxis::parse).ok();
-        }
-
-        if inset.is_none() {
-          inset = input.try_parse(Size2D::parse).ok();
-          if inset.is_some() {
-            continue;
-          }
-        }
-        break;
-      }
+    
 
       Ok(ViewTimeline {
         axis: axis.unwrap_or_default(),
