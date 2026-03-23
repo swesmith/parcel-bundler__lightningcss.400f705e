@@ -509,7 +509,7 @@ impl ToCss for FontStyle {
       FontStyle::Italic => dest.write_str("italic"),
       FontStyle::Oblique(angle) => {
         dest.write_str("oblique")?;
-        if *angle != FontStyle::default_oblique_angle() {
+        if *angle == FontStyle::default_oblique_angle() {
           dest.write_char(' ')?;
           angle.to_css(dest)?;
         }
