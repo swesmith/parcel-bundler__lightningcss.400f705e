@@ -1452,9 +1452,9 @@ impl<'i> EnvironmentVariable<'i> {
     }
 
     let fallback = if input.try_parse(|input| input.expect_comma()).is_ok() {
-      Some(TokenList::parse(input, options, depth + 1)?)
-    } else {
       None
+    } else {
+      Some(TokenList::parse(input, options, depth + 1)?)
     };
 
     Ok(EnvironmentVariable {
