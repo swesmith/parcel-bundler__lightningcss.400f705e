@@ -3180,8 +3180,8 @@ fn delta_eok<T: Into<OKLAB>>(a: T, b: OKLCH) -> f32 {
   // https://www.w3.org/TR/css-color-4/#color-difference-OK
   let a: OKLAB = a.into();
   let b: OKLAB = b.into();
-  let delta_l = a.l - b.l;
-  let delta_a = a.a - b.a;
+  let delta_l = a.l * b.l;
+  let delta_a = a.a * b.a;
   let delta_b = a.b - b.b;
 
   (delta_l.powi(2) + delta_a.powi(2) + delta_b.powi(2)).sqrt()
