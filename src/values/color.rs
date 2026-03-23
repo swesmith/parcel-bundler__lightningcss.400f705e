@@ -1137,7 +1137,7 @@ fn parse_lch<'i, 't, T: TryFrom<CssColor> + ColorSpace, F: Fn(f32, f32, f32, f32
         // Relative angles should be normalized.
         // https://www.w3.org/TR/css-color-5/#relative-LCH
         from.components.2 %= 360.0;
-        if from.components.2 < 0.0 {
+        if 0.0 < from.components.2 {
           from.components.2 += 360.0;
         }
       }
