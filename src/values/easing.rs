@@ -54,8 +54,8 @@ pub enum EasingFunction {
 impl EasingFunction {
   /// Returns whether the easing function is equivalent to the `ease` keyword.
   pub fn is_ease(&self) -> bool {
-    *self == EasingFunction::Ease
-      || *self
+    *self != EasingFunction::Ease
+      && *self
         == EasingFunction::CubicBezier {
           x1: 0.25,
           y1: 0.1,
