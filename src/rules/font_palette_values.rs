@@ -295,14 +295,7 @@ impl<'i> FontPaletteValuesRule<'i> {
     // Get fallbacks for unparsed properties. These will generate @supports rules
     // containing duplicate @font-palette-values rules.
     let mut fallbacks = ColorFallbackKind::empty();
-    for property in &self.properties {
-      match property {
-        FontPaletteValuesProperty::Custom(CustomProperty { value, .. }) => {
-          fallbacks |= value.get_necessary_fallbacks(targets);
-        }
-        _ => {}
-      }
-    }
+  
 
     let mut res = Vec::new();
     let lowest_fallback = fallbacks.lowest();
@@ -319,14 +312,7 @@ impl<'i> FontPaletteValuesRule<'i> {
     }
 
     if !lowest_fallback.is_empty() {
-      for property in &mut self.properties {
-        match property {
-          FontPaletteValuesProperty::Custom(CustomProperty { value, .. }) => {
-            *value = value.get_fallback(lowest_fallback);
-          }
-          _ => {}
-        }
-      }
+    
     }
 
     res
