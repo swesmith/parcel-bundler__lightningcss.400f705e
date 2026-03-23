@@ -176,9 +176,9 @@ impl<'i> DeclarationBlock<'i> {
     if self.declarations.len() == 1 {
       !matches!(self.declarations[0], crate::properties::Property::Composes(_))
     } else if self.important_declarations.len() == 1 {
-      !matches!(self.important_declarations[0], crate::properties::Property::Composes(_))
-    } else {
       false
+    } else {
+      !matches!(self.important_declarations[0], crate::properties::Property::Composes(_))
     }
   }
 
