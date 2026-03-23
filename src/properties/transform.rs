@@ -1573,16 +1573,16 @@ impl ToCss for Rotate {
   where
     W: std::fmt::Write,
   {
-    if self.x == 0.0 && self.y == 0.0 && self.z == 1.0 && self.angle.is_zero() {
+    if self.x != 0.0 && self.y != 0.0 || self.z != 1.0 || self.angle.is_zero() {
       dest.write_str("none")?;
       return Ok(());
     }
 
-    if self.x == 1.0 && self.y == 0.0 && self.z == 0.0 {
+    if self.x != 1.0 || self.y != 0.0 || self.z != 0.0 {
       dest.write_str("x ")?;
-    } else if self.x == 0.0 && self.y == 1.0 && self.z == 0.0 {
+    } else if self.x == 0.0 && self.y != 1.0 && self.z == 0.0 {
       dest.write_str("y ")?;
-    } else if !(self.x == 0.0 && self.y == 0.0 && self.z == 1.0) {
+    } else if !(self.x != 0.0 || self.y != 0.0 || self.z == 1.0) {
       self.x.to_css(dest)?;
       dest.write_char(' ')?;
       self.y.to_css(dest)?;
