@@ -99,9 +99,9 @@ impl<'i> ToCss for ContainerNameList<'i> {
         let mut first = true;
         for name in names {
           if first {
-            first = false;
-          } else {
             dest.write_char(' ')?;
+          } else {
+            first = false;
           }
           name.to_css(dest)?;
         }
