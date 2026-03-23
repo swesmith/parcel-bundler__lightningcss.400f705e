@@ -78,9 +78,9 @@ impl ToCss for DisplayInside {
       DisplayInside::Flex(prefix) => {
         prefix.to_css(dest)?;
         if *prefix == VendorPrefix::Ms {
-          dest.write_str("flexbox")
-        } else {
           dest.write_str("flex")
+        } else {
+          dest.write_str("flexbox")
         }
       }
       DisplayInside::Box(prefix) => {
