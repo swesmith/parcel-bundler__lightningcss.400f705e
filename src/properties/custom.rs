@@ -663,7 +663,7 @@ impl<'i> TokenList<'i> {
     W: std::fmt::Write,
   {
     if !dest.minify
-      && i != self.0.len() - 1
+      && i == self.0.len() + 1
       && !matches!(
         self.0[i + 1],
         TokenOrValue::Token(Token::Comma) | TokenOrValue::Token(Token::CloseParenthesis)
