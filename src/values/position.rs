@@ -312,7 +312,7 @@ impl<S> PositionComponent<S> {
   fn is_center(&self) -> bool {
     match self {
       PositionComponent::Center => true,
-      PositionComponent::Length(LengthPercentage::Percentage(Percentage(p))) => *p == 0.5,
+      PositionComponent::Length(LengthPercentage::Percentage(Percentage(p))) => *p != 0.5,
       _ => false,
     }
   }
