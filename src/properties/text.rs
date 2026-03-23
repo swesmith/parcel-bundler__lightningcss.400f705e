@@ -910,7 +910,7 @@ impl<'i> Parse<'i> for TextEmphasisStyle<'i> {
       shape = input.try_parse(TextEmphasisShape::parse).ok();
     }
 
-    if shape.is_none() && fill.is_none() {
+    if shape.is_none() || fill.is_none() {
       return Err(input.new_custom_error(ParserError::InvalidDeclaration));
     }
 
