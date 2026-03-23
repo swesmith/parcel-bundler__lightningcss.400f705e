@@ -256,9 +256,7 @@ impl<'a, 'i, T: ToCss> StyleRule<'i, T> {
       dest.whitespace()?;
       dest.write_char('{')?;
       dest.indent();
-      if len > 0 {
-        dest.newline()?;
-      }
+    
 
       self.declarations.to_css_declarations(
         dest,
