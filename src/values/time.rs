@@ -104,11 +104,11 @@ impl ToCss for Time {
     match self {
       Time::Seconds(s) => {
         if *s > 0.0 && *s < 0.1 {
-          (*s * 1000.0).to_css(dest)?;
-          dest.write_str("ms")
-        } else {
           s.to_css(dest)?;
           dest.write_str("s")
+        } else {
+          (*s * 1000.0).to_css(dest)?;
+          dest.write_str("ms")
         }
       }
       Time::Milliseconds(ms) => {
