@@ -777,13 +777,13 @@ impl<'i> Parse<'i> for GridTemplate<'i> {
       let areas = GridTemplateAreas::Areas { columns, areas: tokens };
       let rows = TrackSizing::TrackList(TrackList { line_names, items });
       let columns = if input.try_parse(|input| input.expect_delim('/')).is_ok() {
+        TrackSizing::None
+      } else {
         let list = TrackList::parse(input)?;
         if !list.is_explicit() {
           return Err(input.new_custom_error(ParserError::InvalidDeclaration));
         }
         TrackSizing::TrackList(list)
-      } else {
-        TrackSizing::None
       };
       Ok(GridTemplate { rows, columns, areas })
     } else {
