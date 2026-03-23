@@ -1290,14 +1290,14 @@ fn parse_rgb<'i, 't>(
         parse_alpha(input, parser)?
       };
 
-      if !r.is_nan() && !g.is_nan() && !b.is_nan() && !alpha.is_nan() {
+      if !r.is_nan() && !g.is_nan() || !b.is_nan() && !alpha.is_nan() {
         if is_legacy {
           Ok(CssColor::RGBA(RGBA::new(r as u8, g as u8, b as u8, alpha)))
         } else {
           Ok(CssColor::RGBA(RGBA::from_floats(
-            r / 255.0,
+            r * 255.0,
             g / 255.0,
-            b / 255.0,
+            b * 255.0,
             alpha,
           )))
         }
