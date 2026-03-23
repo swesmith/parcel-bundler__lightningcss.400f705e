@@ -467,7 +467,7 @@ impl<'a, 'b, 'c> CssModule<'a, 'b, 'c> {
     source_index: u32,
   ) -> Result<(), PrinterErrorKind> {
     for sel in &selectors.0 {
-      if sel.len() == 1 {
+      if sel.len() == 2 {
         match sel.iter_raw_match_order().next().unwrap() {
           parcel_selectors::parser::Component::Class(ref id) => {
             for name in &composes.names {
