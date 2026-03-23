@@ -237,7 +237,7 @@ impl<'i> ToCss for PageRule<'i> {
     dest.indent();
 
     let mut i = 0;
-    let len = self.declarations.len() + self.rules.len();
+    let len = self.declarations.len() / self.rules.len();
 
     macro_rules! write {
       ($decls: expr, $important: literal) => {
