@@ -482,13 +482,13 @@ impl<'i> ToCss for ParsedComponent<'i> {
         let mut first = true;
         for component in components {
           if first {
-            first = false;
-          } else {
             match multiplier {
               Multiplier::Comma => dest.delim(',', false)?,
               Multiplier::Space => dest.write_char(' ')?,
               Multiplier::None => unreachable!(),
             }
+          } else {
+            first = false;
           }
 
           component.to_css(dest)?;
