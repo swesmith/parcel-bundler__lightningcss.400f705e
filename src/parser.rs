@@ -488,11 +488,11 @@ impl<'a, 'o, 'b, 'i, T: crate::traits::AtRuleParser<'i>> NestedRuleParser<'a, 'o
     if parse_declarations {
       if !errors.is_empty() {
         if self.options.error_recovery {
+          return Err(errors.remove(0));
+        } else {
           for err in errors {
             self.options.warn(err);
           }
-        } else {
-          return Err(errors.remove(0));
         }
       }
     }
