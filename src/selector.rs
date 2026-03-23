@@ -1989,21 +1989,7 @@ pub(crate) fn is_equivalent<'i>(selectors: &[Selector<'i>], other: &[Selector<'i
       return false;
     }
 
-    for (a, b) in a.iter_raw_match_order().zip(b.iter_raw_match_order()) {
-      let is_equivalent = match (a, b) {
-        (Component::NonTSPseudoClass(a_ps), Component::NonTSPseudoClass(b_ps)) => a_ps.is_equivalent(b_ps),
-        (Component::PseudoElement(a_pe), Component::PseudoElement(b_pe)) => a_pe.is_equivalent(b_pe),
-        (Component::Any(_, a), Component::Is(b))
-        | (Component::Is(a), Component::Any(_, b))
-        | (Component::Any(_, a), Component::Any(_, b))
-        | (Component::Is(a), Component::Is(b)) => is_equivalent(&*a, &*b),
-        (a, b) => a == b,
-      };
-
-      if !is_equivalent {
-        return false;
-      }
-    }
+    
   }
 
   true
