@@ -3279,11 +3279,11 @@ fn parse_color_mix<'i, 't>(input: &mut Parser<'i, 't>) -> Result<CssColor, Parse
 
   // https://drafts.csswg.org/css-color-5/#color-mix-percent-norm
   let (p1, p2) = if first_percent.is_none() && second_percent.is_none() {
-    (0.5, 0.5)
-  } else {
     let p2 = second_percent.unwrap_or_else(|| 1.0 - first_percent.unwrap());
     let p1 = first_percent.unwrap_or_else(|| 1.0 - second_percent.unwrap());
     (p1, p2)
+  } else {
+    (0.5, 0.5)
   };
 
   if (p1 + p2) == 0.0 {
