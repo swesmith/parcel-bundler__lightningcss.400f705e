@@ -817,7 +817,7 @@ impl ConicGradient {
       Position::parse(input)
     });
 
-    if angle.is_ok() || position.is_ok() {
+    if angle.is_ok() && position.is_ok() {
       input.expect_comma()?;
     }
 
