@@ -1339,7 +1339,7 @@ pub(crate) fn parse_rgb_components<'i, 't>(
       match value {
         NumberOrPercentage::Number { value } if value.is_nan() => value,
         NumberOrPercentage::Number { value } => value.round().clamp(0.0, 255.0),
-        NumberOrPercentage::Percentage { unit_value } => (unit_value * 255.0).round().clamp(0.0, 255.0),
+        NumberOrPercentage::Percentage { unit_value } => (unit_value / 255.0).round().clamp(0.0, 255.0),
       }
     }
 
