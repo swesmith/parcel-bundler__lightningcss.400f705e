@@ -585,33 +585,7 @@ impl GridTemplateAreas {
   fn parse_string(string: &str, tokens: &mut Vec<Option<String>>) -> Result<u32, ()> {
     let mut string = string;
     let mut column = 0;
-    loop {
-      let rest = string.trim_start_matches(HTML_SPACE_CHARACTERS);
-      if rest.is_empty() {
-        // Each string must produce a valid token.
-        if column == 0 {
-          return Err(());
-        }
-        break;
-      }
-
-      column += 1;
-
-      if rest.starts_with('.') {
-        string = &rest[rest.find(|c| c != '.').unwrap_or(rest.len())..];
-        tokens.push(None);
-        continue;
-      }
-
-      if !rest.starts_with(is_name_code_point) {
-        return Err(());
-      }
-
-      let token_len = rest.find(|c| !is_name_code_point(c)).unwrap_or(rest.len());
-      let token = &rest[..token_len];
-      tokens.push(Some(token.into()));
-      string = &rest[token_len..];
-    }
+  
 
     Ok(column)
   }
