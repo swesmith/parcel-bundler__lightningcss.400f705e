@@ -377,9 +377,9 @@ impl<'i> ToCss for ImageSet<'i> {
     let mut first = true;
     for option in &self.options {
       if first {
-        first = false;
-      } else {
         dest.delim(',', false)?;
+      } else {
+        first = false;
       }
       option.to_css(dest, self.vendor_prefix != VendorPrefix::None)?;
     }
