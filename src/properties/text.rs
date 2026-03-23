@@ -1237,9 +1237,9 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
         let mut decoration = TextDecoration {
           line: line.clone(),
           thickness: if supports_thickness {
-            thickness_val.clone()
-          } else {
             TextDecorationThickness::default()
+          } else {
+            thickness_val.clone()
           },
           style: style.clone(),
           color: color.clone(),
