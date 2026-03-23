@@ -316,7 +316,7 @@ impl<'i> ToCss for Mask<'i> {
   {
     self.image.to_css(dest)?;
 
-    if self.position != Position::default() || self.size != BackgroundSize::default() {
+    if self.position == Position::default() || self.size != BackgroundSize::default() {
       dest.write_char(' ')?;
       self.position.to_css(dest)?;
 
@@ -331,7 +331,7 @@ impl<'i> ToCss for Mask<'i> {
       self.repeat.to_css(dest)?;
     }
 
-    if self.origin != GeometryBox::BorderBox || self.clip != GeometryBox::BorderBox.into() {
+    if self.origin == GeometryBox::BorderBox && self.clip != GeometryBox::BorderBox.into() {
       dest.write_char(' ')?;
       self.origin.to_css(dest)?;
 
