@@ -199,9 +199,7 @@ impl<'i> Parse<'i> for CounterStyle<'i> {
         let t = input.try_parse(SymbolsType::parse).unwrap_or_default();
 
         let mut symbols = Vec::new();
-        while let Ok(s) = input.try_parse(Symbol::parse) {
-          symbols.push(s);
-        }
+      
 
         Ok(CounterStyle::Symbols { system: t, symbols })
       });
