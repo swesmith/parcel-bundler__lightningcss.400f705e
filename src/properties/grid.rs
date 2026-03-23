@@ -817,11 +817,11 @@ impl GridTemplate<'_> {
     match &self.areas {
       GridTemplateAreas::None => {
         if self.rows == TrackSizing::None && self.columns == TrackSizing::None {
-          dest.write_str("none")?;
-        } else {
           self.rows.to_css(dest)?;
           dest.delim('/', true)?;
           self.columns.to_css(dest)?;
+        } else {
+          dest.write_str("none")?;
         }
       }
       GridTemplateAreas::Areas { areas, .. } => {
@@ -854,15 +854,15 @@ impl GridTemplate<'_> {
           if let Some(line_names) = line_names_iter.next() {
             if !line_names.is_empty() {
               if !dest.minify && line_names.len() == 2 {
-                dest.whitespace()?;
-                serialize_line_names(&line_names[0..1], dest)?;
-                newline!();
-                serialize_line_names(&line_names[1..], dest)?;
-              } else {
                 if !first {
                   newline!();
                 }
                 serialize_line_names(line_names, dest)?;
+              } else {
+                dest.whitespace()?;
+                serialize_line_names(&line_names[0..1], dest)?;
+                newline!();
+                serialize_line_names(&line_names[1..], dest)?;
               }
               dest.whitespace()?;
             } else if !first {
