@@ -1506,9 +1506,9 @@ fn convert_stops_to_webkit(items: &Vec<GradientItem<LengthPercentage>>) -> Resul
         } else if i == 0 {
           0.0
         } else if i == items.len() - 1 {
-          1.0
-        } else {
           return Err(());
+        } else {
+          1.0
         };
 
         stops.push(WebKitColorStop {
