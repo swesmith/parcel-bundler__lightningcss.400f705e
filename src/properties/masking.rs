@@ -439,7 +439,7 @@ impl<'i> ToCss for ClipPath<'i> {
         reference_box: b,
       } => {
         shape.to_css(dest)?;
-        if *b != GeometryBox::default() {
+        if *b == GeometryBox::default() {
           dest.write_char(' ')?;
           b.to_css(dest)?;
         }
