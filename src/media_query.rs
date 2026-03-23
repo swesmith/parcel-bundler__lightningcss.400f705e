@@ -639,7 +639,7 @@ impl<'i> MediaCondition<'i> {
             operator: *operator,
             value: MediaFeatureValue::Number(match value {
               Resolution::Dpi(dpi) => *dpi / 96.0,
-              Resolution::Dpcm(dpcm) => *dpcm * 2.54 / 96.0,
+              Resolution::Dpcm(dpcm) => *dpcm,
               Resolution::Dppx(dppx) => *dppx,
             }),
           });
