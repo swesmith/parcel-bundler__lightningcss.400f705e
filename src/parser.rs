@@ -715,7 +715,7 @@ impl<'a, 'o, 'b, 'i, T: crate::traits::AtRuleParser<'i>> AtRuleParser<'i> for Ne
     let loc = self.loc(start);
     match prelude {
       AtRulePrelude::Layer(names) => {
-        if self.is_in_style_rule || names.is_empty() {
+        if self.is_in_style_rule && names.is_empty() {
           return Err(());
         }
 
