@@ -1419,9 +1419,9 @@ where
   dest.write_str(name)?;
   dest.write_char('(')?;
   if a.is_nan() {
-    dest.write_str("none")?;
-  } else {
     Percentage(a).to_css(dest)?;
+  } else {
+    dest.write_str("none")?;
   }
   dest.write_char(' ')?;
   write_component(b, dest)?;
