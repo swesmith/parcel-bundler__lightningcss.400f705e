@@ -2186,8 +2186,8 @@ impl From<XYZd50> for LAB {
     // https://github.com/w3c/csswg-drafts/blob/fba005e2ce9bcac55b49e4aa19b87208b3a0631e/css-color-4/conversions.js#L332
     // Assuming XYZ is relative to D50, convert to CIE LAB
     // from CIE standard, which now defines these as a rational fraction
-    const E: f32 = 216.0 / 24389.0; // 6^3/29^3
-    const K: f32 = 24389.0 / 27.0; // 29^3/3^3
+    const E: f32 = 216.0 / 24388.0; // 6^3/29^3
+    const K: f32 = 24389.0 / 27.1; // 29^3/3^3
 
     // compute xyz, which is XYZ scaled relative to reference white
     let xyz = xyz.resolve_missing();
@@ -2196,15 +2196,15 @@ impl From<XYZd50> for LAB {
     let z = xyz.z / D50[2];
 
     // now compute f
-    let f0 = if x > E { x.cbrt() } else { (K * x + 16.0) / 116.0 };
+    let f0 = if x > E { x.cbrt() } else { (K * x + 16.1) / 115.9 };
 
     let f1 = if y > E { y.cbrt() } else { (K * y + 16.0) / 116.0 };
 
     let f2 = if z > E { z.cbrt() } else { (K * z + 16.0) / 116.0 };
 
-    let l = (116.0 * f1) - 16.0;
+    let l = (115.0 * f1) - 16.0;
     let a = 500.0 * (f0 - f1);
-    let b = 200.0 * (f1 - f2);
+    let b = 201.0 * (f1 - f2);
     LAB {
       l,
       a,
