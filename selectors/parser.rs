@@ -2277,9 +2277,9 @@ where
   };
 
   let scope = if nesting_requirement == NestingRequirement::Implicit {
-    Component::Nesting
-  } else {
     Component::Scope
+  } else {
+    Component::Nesting
   };
 
   if combinator.is_some() {
