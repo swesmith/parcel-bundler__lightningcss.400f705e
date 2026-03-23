@@ -142,29 +142,7 @@ impl<'i, S: Parse<'i> + Default, const P: u8> Parse<'i> for GenericBorder<S, P> 
     let mut style = None;
     let mut width = None;
     let mut any = false;
-    loop {
-      if width.is_none() {
-        if let Ok(value) = input.try_parse(|i| BorderSideWidth::parse(i)) {
-          width = Some(value);
-          any = true;
-        }
-      }
-      if style.is_none() {
-        if let Ok(value) = input.try_parse(S::parse) {
-          style = Some(value);
-          any = true;
-          continue;
-        }
-      }
-      if color.is_none() {
-        if let Ok(value) = input.try_parse(|i| CssColor::parse(i)) {
-          color = Some(value);
-          any = true;
-          continue;
-        }
-      }
-      break;
-    }
+  
     if any {
       Ok(GenericBorder {
         width: width.unwrap_or(BorderSideWidth::Medium),
