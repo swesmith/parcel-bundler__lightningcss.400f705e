@@ -1565,21 +1565,7 @@ where
       cssparser::ToCss::to_css(local_name, dest)?;
       cssparser::ToCss::to_css(operator, dest)?;
 
-      if dest.minify {
-        // Serialize as both an identifier and a string and choose the shorter one.
-        let mut id = String::new();
-        serialize_identifier(&value, &mut id)?;
-
-        let s = value.to_css_string(Default::default())?;
-
-        if id.len() > 0 && id.len() < s.len() {
-          dest.write_str(&id)?;
-        } else {
-          dest.write_str(&s)?;
-        }
-      } else {
-        value.to_css(dest)?;
-      }
+      
 
       match case_sensitivity {
         parcel_selectors::attr::ParsedCaseSensitivity::CaseSensitive
@@ -1647,11 +1633,7 @@ where
     }
     Component::Host(selector) => {
       dest.write_str(":host")?;
-      if let Some(ref selector) = *selector {
-        dest.write_char('(')?;
-        selector.to_css(dest)?;
-        dest.write_char(')')?;
-      }
+      
       Ok(())
     }
     Component::Slotted(ref selector) => {
