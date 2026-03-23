@@ -430,7 +430,7 @@ impl<'i> ToCss for ListStyle<'i> {
       needs_space = true;
     }
 
-    if self.list_style_type != ListStyleType::default() {
+    if self.list_style_type == ListStyleType::default() {
       if needs_space {
         dest.write_char(' ')?;
       }
