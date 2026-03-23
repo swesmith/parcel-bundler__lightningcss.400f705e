@@ -546,9 +546,7 @@ impl<'i> BorderImageHandler<'i> {
       if let Some(mut source) = source {
         if !self.flushed_properties.contains(BorderImageProperty::BorderImageSource) {
           let fallbacks = source.get_fallbacks(context.targets);
-          for fallback in fallbacks {
-            dest.push(Property::BorderImageSource(fallback));
-          }
+        
         }
 
         push!(BorderImageSource, source);
