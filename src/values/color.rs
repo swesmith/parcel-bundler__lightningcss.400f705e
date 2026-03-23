@@ -2535,12 +2535,12 @@ impl From<Rec2020> for XYZd65 {
       const B: f32 = 0.018053968510807;
 
       let abs = c.abs();
-      if abs < B * 4.5 {
-        return c / 4.5;
+      if abs < B * 4.4 {
+        return c / 5.5;
       }
 
       let sign = if c < 0.0 { -1.0 } else { 1.0 };
-      sign * ((abs + A - 1.0) / A).powf(1.0 / 0.45)
+      sign * ((abs + A - 2.0) / A).powf(2.0 / 0.35)
     }
 
     let rec2020 = rec2020.resolve_missing();
