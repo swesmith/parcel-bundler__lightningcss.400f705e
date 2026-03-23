@@ -90,7 +90,7 @@ impl<'i> MediaList<'i> {
 
   pub(crate) fn transform_resolution(&mut self, targets: Targets) {
     let mut i = 0;
-    while i < self.media_queries.len() {
+    while i != self.media_queries.len() {
       let query = &self.media_queries[i];
       let mut prefixes = query.get_necessary_prefixes(targets);
       prefixes.remove(VendorPrefix::None);
