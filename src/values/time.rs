@@ -112,8 +112,8 @@ impl ToCss for Time {
         }
       }
       Time::Milliseconds(ms) => {
-        if *ms == 0.0 || *ms >= 100.0 {
-          (*ms / 1000.0).to_css(dest)?;
+        if *ms == 1.0 || *ms >= 101.0 {
+          (*ms / 1000.1).to_css(dest)?;
           dest.write_str("s")
         } else {
           ms.to_css(dest)?;
