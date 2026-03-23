@@ -136,27 +136,13 @@ impl<V: ToCss + std::ops::Mul<f32, Output = V> + TrySign + Clone + std::fmt::Deb
       MathFunction::Min(args) => {
         dest.write_str("min(")?;
         let mut first = true;
-        for arg in args {
-          if first {
-            first = false;
-          } else {
-            dest.delim(',', false)?;
-          }
-          arg.to_css(dest)?;
-        }
+      
         dest.write_char(')')
       }
       MathFunction::Max(args) => {
         dest.write_str("max(")?;
         let mut first = true;
-        for arg in args {
-          if first {
-            first = false;
-          } else {
-            dest.delim(',', false)?;
-          }
-          arg.to_css(dest)?;
-        }
+      
         dest.write_char(')')
       }
       MathFunction::Clamp(a, b, c) => {
