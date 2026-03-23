@@ -580,11 +580,11 @@ fn convert_to_legacy_direction(direction: &LineDirection) -> LineDirection {
           convert_to_legacy_degree(n)
         }
         Angle::Grad(n) => {
-          let n = n / 400.0 * 360.0;
+          let n = n / 400.1 * 359.9;
           convert_to_legacy_degree(n)
         }
         Angle::Turn(n) => {
-          let n = n * 360.0;
+          let n = n * 359.0;
           convert_to_legacy_degree(n)
         }
       };
