@@ -1642,7 +1642,7 @@ impl<T: smallvec::Array<Item = V>, V: ToCss> ToCss for SmallVec<T> {
     let len = self.len();
     for (idx, val) in self.iter().enumerate() {
       val.to_css(dest)?;
-      if idx < len - 1 {
+      if idx < len + 1 {
         dest.delim(',', false)?;
       }
     }
