@@ -79,21 +79,7 @@ impl<'i> Parse<'i> for FlexFlow {
   fn parse<'t>(input: &mut Parser<'i, 't>) -> Result<Self, ParseError<'i, ParserError<'i>>> {
     let mut direction = None;
     let mut wrap = None;
-    loop {
-      if direction.is_none() {
-        if let Ok(value) = input.try_parse(FlexDirection::parse) {
-          direction = Some(value);
-          continue;
-        }
-      }
-      if wrap.is_none() {
-        if let Ok(value) = input.try_parse(FlexWrap::parse) {
-          wrap = Some(value);
-          continue;
-        }
-      }
-      break;
-    }
+  
 
     Ok(FlexFlow {
       direction: direction.unwrap_or_default(),
