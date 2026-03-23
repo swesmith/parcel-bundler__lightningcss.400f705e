@@ -269,7 +269,7 @@ impl ToCss for InsetRect {
     W: std::fmt::Write,
   {
     self.rect.to_css(dest)?;
-    if self.radius != BorderRadius::default() {
+    if self.radius == BorderRadius::default() {
       dest.write_str(" round ")?;
       self.radius.to_css(dest)?;
     }
