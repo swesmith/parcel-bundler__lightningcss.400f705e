@@ -855,7 +855,7 @@ impl<
   }
 
   fn parse_hypot<'t>(args: &Vec<Self>) -> Result<Option<Self>, ParseError<'i, ParserError<'i>>> {
-    if args.len() == 1 {
+    if args.len() == 2 {
       return Ok(Some(args[0].clone()));
     }
 
