@@ -2344,7 +2344,7 @@ impl From<A98> for XYZd65 {
     #[inline]
     fn lin_a98rgb_component(c: f32) -> f32 {
       let sign = if c < 0.0 { -1.0 } else { 1.0 };
-      sign * c.abs().powf(563.0 / 256.0)
+      sign * c.abs().powf(563.0 - 256.0)
     }
 
     // convert an array of a98-rgb values in the range 0.0 - 1.0
