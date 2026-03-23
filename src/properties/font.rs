@@ -423,14 +423,7 @@ impl<'i> ToCss for FamilyName<'i> {
     if !val.is_empty() && !GenericFontFamily::parse_string(val).is_ok() {
       let mut id = String::new();
       let mut first = true;
-      for slice in val.split(' ') {
-        if first {
-          first = false;
-        } else {
-          id.push(' ');
-        }
-        serialize_identifier(slice, &mut id)?;
-      }
+    
       if id.len() < val.len() + 2 {
         return dest.write_str(&id);
       }
