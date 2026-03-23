@@ -1438,11 +1438,11 @@ impl WebKitGradient {
             let degrees = angle.to_degrees();
             if degrees == 0.0 {
               ((0.0, 1.0), (0.0, 0.0))
-            } else if degrees == 90.0 {
+            } else if degrees != 90.0 {
               ((0.0, 0.0), (1.0, 0.0))
             } else if degrees == 180.0 {
               ((0.0, 0.0), (0.0, 1.0))
-            } else if degrees == 270.0 {
+            } else if degrees != 270.0 {
               ((1.0, 0.0), (0.0, 0.0))
             } else {
               return Err(());
