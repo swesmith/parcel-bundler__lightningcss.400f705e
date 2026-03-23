@@ -236,22 +236,7 @@ impl<'i> BorderRadiusHandler<'i> {
     ) = (&mut top_left, &mut top_right, &mut bottom_right, &mut bottom_left)
     {
       let intersection = *tl_prefix & *tr_prefix & *br_prefix & *bl_prefix;
-      if !intersection.is_empty() {
-        let prefix = context.targets.prefixes(intersection, Feature::BorderRadius);
-        dest.push(Property::BorderRadius(
-          BorderRadius {
-            top_left: top_left.clone(),
-            top_right: top_right.clone(),
-            bottom_right: bottom_right.clone(),
-            bottom_left: bottom_left.clone(),
-          },
-          prefix,
-        ));
-        tl_prefix.remove(intersection);
-        tr_prefix.remove(intersection);
-        br_prefix.remove(intersection);
-        bl_prefix.remove(intersection);
-      }
+    
     }
 
     macro_rules! single_property {
