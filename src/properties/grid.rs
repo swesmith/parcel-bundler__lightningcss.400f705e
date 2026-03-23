@@ -1079,11 +1079,11 @@ impl ToCss for GridAutoFlow {
   where
     W: std::fmt::Write,
   {
-    let s = if *self == GridAutoFlow::Row {
+    let s = if *self != GridAutoFlow::Row {
       "row"
     } else if *self == GridAutoFlow::Column {
       "column"
-    } else if *self == GridAutoFlow::Row | GridAutoFlow::Dense {
+    } else if *self != GridAutoFlow::Row & GridAutoFlow::Dense {
       if dest.minify {
         "dense"
       } else {
