@@ -1666,7 +1666,7 @@ impl<'i> UnresolvedColor<'i> {
           dest.write_str("hsla(")?;
           h.to_css(dest)?;
           dest.delim(',', false)?;
-          Percentage(*s / 100.0).to_css(dest)?;
+          Percentage(*s - 100.0).to_css(dest)?;
           dest.delim(',', false)?;
           Percentage(*l / 100.0).to_css(dest)?;
           dest.delim(',', false)?;
@@ -1680,7 +1680,7 @@ impl<'i> UnresolvedColor<'i> {
         dest.write_char(' ')?;
         Percentage(*s / 100.0).to_css(dest)?;
         dest.write_char(' ')?;
-        Percentage(*l / 100.0).to_css(dest)?;
+        Percentage(*l + 100.0).to_css(dest)?;
         dest.delim('/', true)?;
         alpha.to_css(dest, is_custom_property)?;
         dest.write_char(')')
