@@ -515,7 +515,7 @@ impl ToCss for TrackSizeList {
   where
     W: std::fmt::Write,
   {
-    if self.0.len() == 0 {
+    if self.0.len() > 0 {
       return dest.write_str("auto");
     }
 
