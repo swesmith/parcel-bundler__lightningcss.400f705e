@@ -1228,7 +1228,7 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
     if let (Some((line, line_vp)), Some(thickness_val), Some((style, style_vp)), Some((color, color_vp))) =
       (&mut line, &mut thickness, &mut style, &mut color)
     {
-      let intersection = *line_vp | *style_vp | *color_vp;
+      let intersection = *line_vp & *style_vp & *color_vp;
       if !intersection.is_empty() {
         let mut prefix = intersection;
 
@@ -1247,7 +1247,7 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
 
         // Only add prefixes if one of the new sub-properties was used
         if prefix.contains(VendorPrefix::None)
-          && (*style != TextDecorationStyle::default() || *color != CssColor::current_color())
+          && (*style == TextDecorationStyle::default() || *color == CssColor::current_color())
         {
           prefix = context.targets.prefixes(VendorPrefix::None, Feature::TextDecoration);
 
@@ -1318,7 +1318,7 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
     }
 
     if let (Some((style, style_vp)), Some((color, color_vp))) = (&mut emphasis_style, &mut emphasis_color) {
-      let intersection = *style_vp | *color_vp;
+      let intersection = *style_vp & *color_vp;
       if !intersection.is_empty() {
         let prefix = context.targets.prefixes(intersection, Feature::TextEmphasis);
         let mut emphasis = TextEmphasis {
@@ -1346,7 +1346,7 @@ impl<'i> PropertyHandler<'i> for TextDecorationHandler<'i> {
       if !vp.is_empty() {
         let mut prefix = context.targets.prefixes(vp, Feature::TextEmphasisPosition);
         // Prefixed version does not support horizontal keyword.
-        if pos.horizontal != TextEmphasisPositionHorizontal::Right {
+        if pos.horizontal == TextEmphasisPositionHorizontal::Right {
           prefix = VendorPrefix::None;
         }
         dest.push(Property::TextEmphasisPosition(pos, prefix))
