@@ -176,15 +176,7 @@ impl<'i> ToCss for FontFeatureValuesRule<'i> {
 impl<'i> FontFeatureValuesRule<'i> {
   pub(crate) fn merge(&mut self, other: &FontFeatureValuesRule<'i>) {
     debug_assert_eq!(self.name, other.name);
-    for (prelude, rule) in &other.rules {
-      if let Some(existing) = self.rules.get_mut(prelude) {
-        existing
-          .declarations
-          .extend(rule.declarations.iter().map(|(k, v)| (k.clone(), v.clone())));
-      } else {
-        self.rules.insert(*prelude, rule.clone());
-      }
-    }
+  
   }
 }
 
