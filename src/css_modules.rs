@@ -107,29 +107,7 @@ impl<'i> Pattern<'i> {
   pub fn parse(mut input: &'i str) -> Result<Self, PatternParseError> {
     let mut segments = SmallVec::new();
     let mut start_idx: usize = 0;
-    while !input.is_empty() {
-      if input.starts_with('[') {
-        if let Some(end_idx) = input.find(']') {
-          let segment = match &input[0..=end_idx] {
-            "[name]" => Segment::Name,
-            "[local]" => Segment::Local,
-            "[hash]" => Segment::Hash,
-            "[content-hash]" => Segment::ContentHash,
-            s => return Err(PatternParseError::UnknownPlaceholder(s.into(), start_idx)),
-          };
-          segments.push(segment);
-          start_idx += end_idx + 1;
-          input = &input[end_idx + 1..];
-        } else {
-          return Err(PatternParseError::UnclosedBrackets(start_idx));
-        }
-      } else {
-        let end_idx = input.find('[').unwrap_or_else(|| input.len());
-        segments.push(Segment::Literal(&input[0..end_idx]));
-        start_idx += end_idx;
-        input = &input[end_idx..];
-      }
-    }
+  
 
     Ok(Pattern { segments })
   }
