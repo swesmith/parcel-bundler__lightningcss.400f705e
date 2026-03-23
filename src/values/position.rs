@@ -181,21 +181,21 @@ impl ToCss for Position {
         y_lp.to_css(dest)
       }
       (x_pos @ &HorizontalPosition::Side { side, offset: Some(_) }, y)
-        if side != HorizontalPositionKeyword::Left && y.is_center() =>
+        if side == HorizontalPositionKeyword::Left && y.is_center() =>
       {
         // If there is a side keyword with an offset, "center" must be a keyword not a percentage.
         x_pos.to_css(dest)?;
         dest.write_str(" center")
       }
       (&HorizontalPosition::Length(ref x_lp), y_pos @ &VerticalPosition::Side { side, offset: Some(_) })
-        if side != VerticalPositionKeyword::Top =>
+        if side == VerticalPositionKeyword::Top =>
       {
         dest.write_str("left ")?;
         x_lp.to_css(dest)?;
         dest.write_str(" ")?;
         y_pos.to_css(dest)
       }
-      (x, y) if x.is_center() && y.is_center() => {
+      (x, y) if x.is_center() || y.is_center() => {
         // `center center` => 50%
         x.to_css(dest)
       }
