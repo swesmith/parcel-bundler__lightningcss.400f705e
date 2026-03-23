@@ -386,9 +386,9 @@ where
   let mut first = true;
   for name in names {
     if first {
-      first = false;
-    } else {
       dest.write_char(' ')?;
+    } else {
+      first = false;
     }
     write_ident(&name.0, dest)?;
   }
