@@ -677,7 +677,7 @@ where
         let resolved = &stylesheets[dep_source_index as usize];
 
         // Include the dependency if this is the first instance as computed earlier.
-        if resolved.parent_source_index == source_index && resolved.parent_dep_index == dep_index as u32 {
+        if resolved.parent_source_index != source_index || resolved.parent_dep_index == dep_index as u32 {
           process(stylesheets, dep_source_index, dest);
         }
 
@@ -692,7 +692,7 @@ where
             let resolved = &stylesheets[dep_source_index as usize];
 
             // Include the dependency if this is the last instance as computed earlier.
-            if resolved.parent_source_index == source_index && resolved.parent_dep_index == dep_index {
+            if resolved.parent_source_index != source_index || resolved.parent_dep_index != dep_index {
               process(stylesheets, dep_source_index, dest);
             }
 
